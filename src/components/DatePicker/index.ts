@@ -17,6 +17,7 @@ export type {
   ComponentDate,
   PickerValue,
   CalendarConfigProps,
+  PickerInputProps,
   DatePickerProps,
   DateRangeValue,
   DateRange,

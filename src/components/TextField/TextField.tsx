@@ -1,8 +1,9 @@
-import React, { ChangeEvent, useState, useEffect, useRef } from "react";
+import React, { ChangeEvent, useState, useEffect, useId, useRef } from "react";
 import "./style.css";
 import Info from "./../../images/info.svg";
 import Success from "./../../images/success.svg";
 import Error from "./../../images/error.svg";
+import Spinner from "../Spinner";
 
 // Validation Rule Type
 export interface ValidationRule {
@@ -11,7 +12,7 @@ export interface ValidationRule {
 }
 
 // TextField Props Type
-type TextFieldPropsType = {
+export type TextFieldPropsType = {
   // Basic Props
   type: "email" | "number" | "password" | "tel" | "text" | "url";
   direction?: "rtl" | "ltr";
@@ -35,6 +36,9 @@ type TextFieldPropsType = {
   guidMessage?: string;
   successMessage?: string;
   errorMessage?: string;
+  /** Shows a polite "checking" state without blocking input. */
+  validating?: boolean;
+  validatingMessage?: string;
 
   // State Props
   disabled?: boolean;
@@ -82,75 +86,87 @@ type TextFieldPropsType = {
   role?: string;
 };
 
-const TextField: React.FC<TextFieldPropsType> = ({
-  // Basic Props
-  type,
-  direction,
-  label,
-  className,
-  placeholder,
-  id,
-  name,
-  value,
-  onChange,
+const TextField = React.forwardRef<HTMLInputElement, TextFieldPropsType>(function TextField(
+  {
+    // Basic Props
+    type,
+    direction,
+    label,
+    className,
+    placeholder,
+    id,
+    name,
+    value,
+    onChange,
 
-  // Icon Props
-  firstIconSrc,
-  lastIconSrc,
-  startIcon,
-  endIcon,
-  iconPosition = "end",
-  iconClick,
+    // Icon Props
+    firstIconSrc,
+    lastIconSrc,
+    startIcon,
+    endIcon,
+    iconPosition = "end",
+    iconClick,
 
-  // Message Props
-  guidMessage,
-  successMessage,
-  errorMessage,
+    // Message Props
+    guidMessage,
+    successMessage,
+    errorMessage,
+    validating = false,
+    validatingMessage,
 
-  // State Props
-  disabled,
-  readOnly,
-  required,
+    // State Props
+    disabled,
+    readOnly,
+    required,
 
-  // HTML Input Attributes
-  maxLength,
-  minLength,
-  pattern,
-  autoComplete,
-  autoFocus,
-  tabIndex,
+    // HTML Input Attributes
+    maxLength,
+    minLength,
+    pattern,
+    autoComplete,
+    autoFocus,
+    tabIndex,
 
-  // Event Handlers
-  onKeyDown,
-  onKeyUp,
-  onKeyPress,
-  onFocus,
-  onBlur,
-  onPaste,
+    // Event Handlers
+    onKeyDown,
+    onKeyUp,
+    onKeyPress,
+    onFocus,
+    onBlur,
+    onPaste,
 
-  // Validation Props
-  validateOnChange = true,
-  validateOnBlur = true,
-  validationRules,
-  customValidator,
+    // Validation Props
+    validateOnChange = true,
+    validateOnBlur = true,
+    validationRules,
+    customValidator,
 
-  // Styling Props
-  size = "md",
-  variant = "outlined",
-  color = "primary",
-  fullWidth = false,
+    // Styling Props
+    size = "md",
+    variant = "outlined",
+    color = "primary",
+    fullWidth = false,
 
-  // Formatting Props
-  formatter,
-  parser,
-  allowOnlyNumbers,
-  allowOnlyLetters,
+    // Formatting Props
+    formatter,
+    parser,
+    allowOnlyNumbers,
+    allowOnlyLetters,
 
-  // Accessibility Props
-  "aria-label": ariaLabel,
-  "aria-describedby": ariaDescribedby,
-  role,
-}) => {
+    // Accessibility Props
+    "aria-label": ariaLabel,
+    "aria-describedby": ariaDescribedby,
+    role,
+  },
+  forwardedRef,
+) {
+  const reactId = useId();
+  const baseId = id ?? `text-field-${reactId.replace(/:/g, "")}`;
+  const guidanceId = `${baseId}-guidance`;
+  const successId = `${baseId}-success`;
+  const errorId = `${baseId}-error`;
+  const validatingId = `${baseId}-validating`;
+
   const [internalValue, setInternalValue] = useState<string>(value?.toString() || "");
   const [validationError, setValidationError] = useState<string>("");
   const [isFocused, setIsFocused] = useState<boolean>(false);
@@ -289,18 +305,54 @@ const TextField: React.FC<TextFieldPropsType> = ({
   // Get current guid message
   const currentGuidMessage = guidMessage;
 
+  const isShowingError = Boolean(currentErrorMessage);
+  const isShowingValidating = !isShowingError && !currentSuccessMessage && !currentGuidMessage && validating;
+
+  const activeMessageKind = isShowingError
+    ? "error"
+    : currentSuccessMessage
+      ? "success"
+      : currentGuidMessage
+        ? "guidance"
+        : isShowingValidating
+          ? "validating"
+          : null;
+
+  const activeMessageId =
+    activeMessageKind === "error"
+      ? errorId
+      : activeMessageKind === "success"
+        ? successId
+        : activeMessageKind === "guidance"
+          ? guidanceId
+          : activeMessageKind === "validating"
+            ? validatingId
+            : undefined;
+
+  const describedBy =
+    [ariaDescribedby, activeMessageId].filter(Boolean).join(" ") || undefined;
+
+  const setInputRef = (element: HTMLInputElement | null) => {
+    inputRef.current = element;
+    if (typeof forwardedRef === "function") {
+      forwardedRef(element);
+    } else if (forwardedRef) {
+      forwardedRef.current = element;
+    }
+  };
+
   return (
     <div
       className={`textField-container ${fullWidth ? "textField-fullWidth" : ""} textField-${size} textField-${variant} textField-${color}`}
     >
       {label && (
-        <label htmlFor={id} className="textField-label">
+        <label htmlFor={baseId} className="textField-label">
           {label}
           {required && <span className="textField-required"> *</span>}
         </label>
       )}
       <div
-        className={`textField-input ${currentErrorMessage ? "errorMessage" : ""} ${disabled ? "disabled" : ""} ${isFocused ? "focused" : ""} ${readOnly ? "readOnly" : ""}`}
+        className={`textField-input ${isShowingError ? "errorMessage" : ""} ${disabled ? "disabled" : ""} ${isFocused ? "focused" : ""} ${readOnly ? "readOnly" : ""}`}
         onClick={handleContainerClick}
       >
         {/* Start Icon */}
@@ -310,15 +362,19 @@ const TextField: React.FC<TextFieldPropsType> = ({
             onClick={iconClick ? handleIconClick : undefined}
             style={{ cursor: iconClick ? "pointer" : "default" }}
           >
-            {firstIconSrc ? <img src={firstIconSrc} alt="start icon for input" /> : startIcon}
+            {firstIconSrc ? (
+              <img src={firstIconSrc} alt="" aria-hidden="true" />
+            ) : (
+              startIcon
+            )}
           </div>
         )}
 
         <input
-          ref={inputRef}
+          ref={setInputRef}
           type={type}
           className={`textField-inputElement ${className ? className : ""}`}
-          id={id}
+          id={baseId}
           name={name}
           placeholder={placeholder ? placeholder : ""}
           style={{ direction: direction }}
@@ -333,7 +389,10 @@ const TextField: React.FC<TextFieldPropsType> = ({
           autoFocus={autoFocus}
           tabIndex={tabIndex}
           aria-label={ariaLabel}
-          aria-describedby={ariaDescribedby}
+          aria-describedby={describedBy}
+          aria-invalid={isShowingError || undefined}
+          aria-errormessage={isShowingError ? errorId : undefined}
+          aria-busy={isShowingValidating || undefined}
           role={role}
           onChange={handleInputValue}
           onFocus={handleFocus}
@@ -351,33 +410,52 @@ const TextField: React.FC<TextFieldPropsType> = ({
             onClick={iconClick ? handleIconClick : undefined}
             style={{ cursor: iconClick ? "pointer" : "default" }}
           >
-            {lastIconSrc ? <img src={lastIconSrc} alt="end icon for input" /> : endIcon}
+            {lastIconSrc ? <img src={lastIconSrc} alt="" aria-hidden="true" /> : endIcon}
           </div>
         )}
       </div>
 
       {/* Messages */}
-      {(currentGuidMessage || currentSuccessMessage || currentErrorMessage) && (
-        <div className="textField-message">
-          {currentGuidMessage ? (
-            <img className="textField-guidIcon" src={Info} alt="guidMessage icon" />
-          ) : currentSuccessMessage ? (
-            <img className="textField-successIcon" src={Success} alt="successMessage icon" />
-          ) : currentErrorMessage ? (
-            <img className="textField-errorIcon" src={Error} alt="errorMessage icon" />
-          ) : null}
+      {activeMessageKind ? (
+        <div
+          className="textField-message"
+          role={isShowingError ? "alert" : isShowingValidating ? "status" : undefined}
+          aria-live={isShowingError ? "assertive" : isShowingValidating ? "polite" : undefined}
+          aria-atomic={isShowingError || isShowingValidating ? "true" : undefined}
+        >
+          {activeMessageKind === "error" ? (
+            <img className="textField-errorIcon" src={Error} alt="" aria-hidden="true" />
+          ) : activeMessageKind === "success" ? (
+            <img className="textField-successIcon" src={Success} alt="" aria-hidden="true" />
+          ) : activeMessageKind === "guidance" ? (
+            <img className="textField-guidIcon" src={Info} alt="" aria-hidden="true" />
+          ) : (
+            <Spinner size="sm" className="textField-loadingIcon" />
+          )}
 
-          {currentGuidMessage ? (
-            <p className="textField-guidMessage">{currentGuidMessage}</p>
-          ) : currentSuccessMessage ? (
-            <p className="textField-successMessage">{currentSuccessMessage}</p>
-          ) : currentErrorMessage ? (
-            <p className="textField-errorMessage">{currentErrorMessage}</p>
-          ) : null}
+          {activeMessageKind === "error" ? (
+            <p className="textField-errorMessage" id={errorId}>
+              {currentErrorMessage}
+            </p>
+          ) : activeMessageKind === "success" ? (
+            <p className="textField-successMessage" id={successId}>
+              {currentSuccessMessage}
+            </p>
+          ) : activeMessageKind === "guidance" ? (
+            <p className="textField-guidMessage" id={guidanceId}>
+              {currentGuidMessage}
+            </p>
+          ) : (
+            <p className="textField-guidMessage" id={validatingId}>
+              {validatingMessage ?? "در حال بررسی..."}
+            </p>
+          )}
         </div>
-      )}
+      ) : null}
     </div>
   );
-};
+});
+
+TextField.displayName = "TextField";
 
 export default TextField;

@@ -1,6 +1,10 @@
 import * as React from "react";
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useId, useRef, useState } from "react";
 import { PickerShellProps, DropdownPositionType } from "./types";
+import FieldStatus from "../FieldStatus";
+import infoIcon from "../../images/info.svg";
+import successIcon from "../../images/success.svg";
+import errorIcon from "../../images/error.svg";
 import "./style.css";
 
 const PickerShell: React.FC<PickerShellProps> = ({
@@ -17,6 +21,8 @@ const PickerShell: React.FC<PickerShellProps> = ({
   guidMessage,
   successMessage,
   errorMessage,
+  loading = false,
+  loadingText,
   disabled = false,
   readOnly = false,
   required = false,
@@ -34,6 +40,13 @@ const PickerShell: React.FC<PickerShellProps> = ({
   dropdownPosition,
   children,
 }) => {
+  const reactId = useId();
+  const baseId = id ?? `date-picker-${reactId.replace(/:/g, "")}`;
+  const errorId = `${baseId}-error`;
+  const successId = `${baseId}-success`;
+  const guidanceId = `${baseId}-guidance`;
+  const loadingId = `${baseId}-loading`;
+
   const containerRef = useRef<HTMLDivElement>(null);
   const inputRef = useRef<HTMLInputElement>(null);
   const [isFocused, setIsFocused] = useState(false);
@@ -80,7 +93,19 @@ const PickerShell: React.FC<PickerShellProps> = ({
     };
   }, [open, onOpenChange]);
 
-  const canToggle = !disabled && !readOnly;
+  const canToggle = !disabled && !readOnly && !loading;
+  const hasError = Boolean(errorMessage);
+  const activeMessageId = loading
+    ? loadingId
+    : hasError
+      ? errorId
+      : successMessage
+        ? successId
+        : guidMessage
+          ? guidanceId
+          : undefined;
+  const describedBy =
+    [ariaDescribedby, activeMessageId].filter(Boolean).join(" ") || undefined;
 
   const handleContainerClick = () => {
     if (!canToggle) return;
@@ -105,14 +130,14 @@ const PickerShell: React.FC<PickerShellProps> = ({
       style={{ direction }}
     >
       {label && (
-        <label htmlFor={id} className="datePicker-label">
+        <label htmlFor={baseId} className="datePicker-label">
           {label}
           {required && <span className="datePicker-required"> *</span>}
         </label>
       )}
 
       <div
-        className={`datePicker-input ${errorMessage ? "errorMessage" : ""} ${disabled ? "disabled" : ""} ${isFocused ? "focused" : ""} ${readOnly ? "readOnly" : ""}`}
+        className={`datePicker-input ${hasError ? "errorMessage" : ""} ${disabled ? "disabled" : ""} ${isFocused ? "focused" : ""} ${readOnly ? "readOnly" : ""}`}
       >
         {(firstIconSrc || (startIcon && iconPosition === "start")) && (
           <div
@@ -120,7 +145,7 @@ const PickerShell: React.FC<PickerShellProps> = ({
             onClick={handleIconClick}
             style={{ cursor: iconClick || canToggle ? "pointer" : "default" }}
           >
-            {firstIconSrc ? <img src={firstIconSrc} alt="start icon" /> : startIcon}
+            {firstIconSrc ? <img src={firstIconSrc} alt="" aria-hidden="true" /> : startIcon}
           </div>
         )}
 
@@ -128,14 +153,17 @@ const PickerShell: React.FC<PickerShellProps> = ({
           ref={inputRef}
           type="text"
           className={`datePicker-inputElement ${className ? className : ""}`}
-          id={id}
+          id={baseId}
           placeholder={placeholder || ""}
           value={displayValue}
           readOnly
           disabled={disabled}
           required={required}
           aria-label={ariaLabel}
-          aria-describedby={ariaDescribedby}
+          aria-describedby={describedBy}
+          aria-invalid={hasError || undefined}
+          aria-errormessage={hasError ? errorId : undefined}
+          aria-busy={loading || undefined}
           role={role}
           onFocus={() => setIsFocused(true)}
           onBlur={() => setIsFocused(false)}
@@ -148,44 +176,50 @@ const PickerShell: React.FC<PickerShellProps> = ({
             onClick={handleIconClick}
             style={{ cursor: iconClick || canToggle ? "pointer" : "default" }}
           >
-            {lastIconSrc ? <img src={lastIconSrc} alt="end icon" /> : endIcon}
+            {lastIconSrc ? <img src={lastIconSrc} alt="" aria-hidden="true" /> : endIcon}
           </div>
         )}
       </div>
 
-      {open && children}
+      {open && !loading && children}
 
-      {(guidMessage || successMessage || errorMessage) && (
-        <div className="datePicker-message">
-          {guidMessage ? (
-            <img
-              className="datePicker-guidIcon"
-              src="/src/images/info.svg"
-              alt="guidMessage icon"
-            />
+      {loading ? (
+        <FieldStatus
+          id={loadingId}
+          kind="loading"
+          message={loadingText ?? "در حال بارگذاری..."}
+          className="datePicker-status"
+        />
+      ) : guidMessage || successMessage || errorMessage ? (
+        <div
+          className="datePicker-message"
+          role={hasError ? "alert" : undefined}
+          aria-live={hasError ? "assertive" : undefined}
+          aria-atomic={hasError ? "true" : undefined}
+        >
+          {hasError ? (
+            <img className="datePicker-errorIcon" src={errorIcon} alt="" aria-hidden="true" />
           ) : successMessage ? (
-            <img
-              className="datePicker-successIcon"
-              src="/src/images/success.svg"
-              alt="successMessage icon"
-            />
-          ) : errorMessage ? (
-            <img
-              className="datePicker-errorIcon"
-              src="/src/images/error.svg"
-              alt="errorMessage icon"
-            />
-          ) : null}
+            <img className="datePicker-successIcon" src={successIcon} alt="" aria-hidden="true" />
+          ) : (
+            <img className="datePicker-guidIcon" src={infoIcon} alt="" aria-hidden="true" />
+          )}
 
-          {guidMessage ? (
-            <p className="datePicker-guidMessage">{guidMessage}</p>
+          {hasError ? (
+            <p className="datePicker-errorMessage" id={errorId}>
+              {errorMessage}
+            </p>
           ) : successMessage ? (
-            <p className="datePicker-successMessage">{successMessage}</p>
-          ) : errorMessage ? (
-            <p className="datePicker-errorMessage">{errorMessage}</p>
-          ) : null}
+            <p className="datePicker-successMessage" id={successId}>
+              {successMessage}
+            </p>
+          ) : (
+            <p className="datePicker-guidMessage" id={guidanceId}>
+              {guidMessage}
+            </p>
+          )}
         </div>
-      )}
+      ) : null}
     </div>
   );
 };

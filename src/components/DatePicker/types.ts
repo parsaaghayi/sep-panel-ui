@@ -102,6 +102,10 @@ export interface PickerInputProps {
   "aria-label"?: string;
   "aria-describedby"?: string;
   role?: string;
+  /** Disables the trigger and announces that the calendar data is loading. */
+  loading?: boolean;
+  /** Text announced/shown while `loading` is true. */
+  loadingText?: string;
   /** Where the calendar popover opens (default: "bottom"). "auto" picks
    *  the side with more viewport space. */
   dropdownPosition?: DropdownPositionType;

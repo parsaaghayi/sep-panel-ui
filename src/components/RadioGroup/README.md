@@ -1,14 +1,17 @@
 # RadioGroup Component
 
-کامپوننت RadioGroup برای نمایش گروهی از گزینه‌های رادیویی با پشتیبانی از عنوان، حالت اجباری و چیدمان عمودی/افقی.
+کامپوننت RadioGroup برای نمایش گروهی از گزینه‌های رادیویی با پشتیبانی از عنوان، حالت اجباری، چیدمان عمودی/افقی و حالت‌های async.
 
 ## ویژگی‌ها
 
-- ✅ پشتیبانی از چیدمان عمودی (column) و افقی (row)
-- ✅ نمایش عنوان گروه با ستاره اجباری (*) در صورت نیاز
-- ✅ پشتیبانی از گزینه‌های غیرفعال (disabled)
-- ✅ مدیریت انتخاب داخلی و فراخوانی onChange
-- ✅ طراحی مطابق با UI Kit
+- ✅ `role="radiogroup"` با نام‌گذاری از `title` (یا `aria-label`)
+- ✅ اتصال یکتای `label`/`input` با `id` هر گزینه
+- ✅ پشتیبانی از چیدمان عمودی (`column`) و افقی (`row`)
+- ✅ نمایش عنوان گروه با ستاره اجباری (`*`) در صورت نیاز
+- ✅ `aria-required`، `aria-invalid` و `aria-describedby` خودکار
+- ✅ گزینه‌های غیرفعال در سطح گزینه (`disabled`) یا کل گروه (`disabled`)
+- ✅ حالت‌های `loading`، `errorMessage`، `emptyText` و `onRetry`
+- ✅ همگام‌سازی با تغییر `selectedOptionValue` از سمت والد
 
 ## نحوه استفاده
 
@@ -36,26 +39,34 @@ function MyComponent() {
 
 ## Props
 
-### RadioGroup Props
+| Prop                    | Type                               | Default | Description                                                     |
+| ----------------------- | ---------------------------------- | ------- | --------------------------------------------------------------- |
+| `title`                 | `string`                           | -       | عنوان گروه و نام دسترس‌پذیر آن                                   |
+| `options`               | `RadioOptionType[]`                | -       | آرایه گزینه‌ها (اجباری)                                          |
+| `selectedOptionValue`   | `string \| number`                 | -       | مقدار گزینه انتخاب‌شده (اجباری)                                  |
+| `flexDirection`         | `"column" \| "row"`                | -       | جهت چیدمان گزینه‌ها (اجباری)                                     |
+| `name`                  | `string`                           | -       | نام گروه رادیویی (اجباری)                                        |
+| `onChange`              | `(value: string \| number) => void` | -      | تابع تغییر مقدار (اجباری)                                        |
+| `required`              | `boolean`                          | `false` | نمایش ستاره و `aria-required`                                    |
+| `disabled`              | `boolean`                          | `false` | غیرفعال کردن همه گزینه‌ها                                        |
+| `id`                    | `string`                           | خودکار  | id پایه برای عنوان و پیام وضعیت                                  |
+| `aria-label`            | `string`                           | -       | نام دسترس‌پذیر وقتی `title` ندارید                               |
+| `aria-describedby`      | `string`                           | -       | idهای کمکی خارجی که با پیام وضعیت ادغام می‌شوند                   |
+| `loading`               | `boolean`                          | `false` | نمایش وضعیت بارگذاری به‌جای گزینه‌ها                              |
+| `loadingText`           | `string`                           | -       | متن حالت بارگذاری                                               |
+| `errorMessage`          | `string`                           | -       | نمایش خطا به‌جای گزینه‌ها                                        |
+| `emptyText`             | `string`                           | -       | متن حالت خالی (وقتی `options` خالی است)                          |
+| `onRetry`               | `() => void`                       | -       | دکمه تلاش مجدد در حالت خطا                                       |
+| `retryText`             | `string`                           | `"تلاش مجدد"` | برچسب دکمه تلاش مجدد                                       |
 
-| Prop                  | Type                              | Default | Description                                        |
-| --------------------- | --------------------------------- | ------- | -------------------------------------------------- |
-| `title`               | `string`                          | -       | عنوان گروه                                         |
-| `options`             | `optionType[]`                    | -       | آرایه گزینه‌ها (اجباری)                            |
-| `selectedOptionValue` | `string \| number`                | -       | مقدار اولیه گزینه انتخاب‌شده (اجباری)              |
-| `flexDirection`       | `"column" \| "row"`               | -       | جهت چیدمان گزینه‌ها (اجباری)                       |
-| `name`                | `string`                          | -       | نام گروه رادیویی (اجباری)                          |
-| `required`            | `boolean`                         | `false` | نمایش ستاره اجباری (*) کنار عنوان                   |
-| `onChange`            | `(value: string \| number) => void` | -     | تابع تغییر مقدار که مقدار گزینه انتخاب‌شده را برمی‌گرداند (اجباری) |
+### RadioOptionType
 
-### optionType
-
-| Prop       | Type               | Default | Description                    |
-| ---------- | ------------------ | ------- | ------------------------------ |
-| `label`    | `string`           | -       | برچسب گزینه                    |
-| `value`    | `string \| number` | -       | مقدار گزینه                    |
-| `id`       | `string`           | -       | شناسه منحصر به فرد گزینه       |
-| `disabled` | `boolean`          | `false` | غیرفعال بودن گزینه             |
+| Prop       | Type               | Default | Description              |
+| ---------- | ------------------ | ------- | ------------------------ |
+| `label`    | `string`           | -       | برچسب گزینه              |
+| `value`    | `string \| number` | -       | مقدار گزینه              |
+| `id`       | `string`           | -       | شناسه یکتای گزینه        |
+| `disabled` | `boolean`          | `false` | غیرفعال بودن گزینه       |
 
 ## مثال‌های استفاده
 
@@ -75,27 +86,29 @@ function MyComponent() {
 />
 ```
 
-### با عنوان اجباری
+### حالت بارگذاری و خطا
 
 ```tsx
 <RadioGroup
-  title="سؤال اجباری"
-  required
-  name="required-radio"
+  title="روش پرداخت"
+  name="payment"
   flexDirection="column"
   selectedOptionValue={value}
   onChange={setValue}
-  options={[
-    { label: "بله", value: "yes", id: "req-1" },
-    { label: "خیر", value: "no", id: "req-2" },
-  ]}
+  options={options}
+  loading={isFetching}
+  loadingText="در حال دریافت روش‌های پرداخت..."
+  errorMessage={error}
+  onRetry={refetch}
+  emptyText="روشی ثبت نشده است."
 />
 ```
 
 ## نکات مهم
 
-1. `options`، `selectedOptionValue`، `flexDirection`، `name` و `onChange` اجباری هستند
-2. مقدار اولیه انتخاب با `selectedOptionValue` تنظیم می‌شود و پس از آن انتخاب داخلی کامپوننت مدیریت می‌شود
-3. هر گزینه باید `id` منحصر به فرد داشته باشد (برای اتصال input به label)
-4. گزینه‌های غیرفعال با `disabled: true` در آرایه `options` مشخص می‌شوند
-5. `onChange` مقدار گزینه انتخاب‌شده (string یا number) را برمی‌گرداند
+1. `options`، `selectedOptionValue`، `flexDirection`، `name` و `onChange` اجباری هستند.
+2. انتخاب با کلیک روی label یا خود رادیو انجام می‌شود؛ هر رادیو با Space قابل انتخاب است.
+3. هر گزینه باید `id` یکتا داشته باشد تا `input` و `label` به هم متصل شوند.
+4. `selectedOptionValue` هم در mount و هم در تغییرات بعدی از والد دنبال می‌شود.
+5. در حالت‌های async، پیام وضعیت با `role="status"`/`role="alert"` اعلام می‌شود و `options` رندر نمی‌شوند.
+6. `aria-describedby` خارجی با id پیام وضعیت ادغام می‌شود و حذف نمی‌شود.

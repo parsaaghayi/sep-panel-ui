@@ -184,4 +184,40 @@ describe("RangePicker", () => {
     const button = screen.getByRole("button", { name: "هفته اخیر" });
     expect(button).toBeDisabled();
   });
+
+  test("shares the loading and error ARIA wiring with DatePicker", () => {
+    const { rerender } = render(
+      <RangePicker
+        id="range-status"
+        label="بازه تاریخ"
+        value={null}
+        onChange={mockOnChange}
+        loading
+        loadingText="در حال بارگذاری..."
+      />,
+    );
+
+    let input = screen.getByRole("textbox");
+    expect(input).toHaveAttribute("aria-busy", "true");
+    expect(screen.getByRole("status")).toHaveTextContent("در حال بارگذاری...");
+
+    fireEvent.click(input);
+    expect(document.querySelector(".datePicker-calendar")).toBeNull();
+
+    rerender(
+      <RangePicker
+        id="range-status"
+        label="بازه تاریخ"
+        value={null}
+        onChange={mockOnChange}
+        errorMessage="بازه نامعتبر است"
+      />,
+    );
+
+    input = screen.getByRole("textbox");
+    expect(input).not.toHaveAttribute("aria-busy");
+    expect(input).toHaveAttribute("aria-invalid", "true");
+    expect(input).toHaveAttribute("aria-errormessage", "range-status-error");
+    expect(screen.getByRole("alert")).toHaveTextContent("بازه نامعتبر است");
+  });
 });

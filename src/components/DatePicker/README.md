@@ -82,12 +82,14 @@ function MyComponent() {
 - `disabled`: غیرفعال
 - `readOnly`: فقط خواندنی
 - `required`: اجباری
+- `loading`: حالت بارگذاری — باز شدن تقویم را مسدود می‌کند و `aria-busy` می‌گذارد
+- `loadingText`: متن حالت بارگذاری (پیش‌فرض: «در حال بارگذاری...»)
 
 ### Message Props
 
 - `guidMessage`: پیام راهنما
 - `successMessage`: پیام موفقیت
-- `errorMessage`: پیام خطا
+- `errorMessage`: پیام خطا (فیلد را `aria-invalid` می‌کند)
 
 ## مثال‌های استفاده
 
@@ -201,3 +203,12 @@ function MyComponent() {
 2. برای RTL، `direction` را روی "rtl" تنظیم کنید
 3. آیکون‌ها باید در مسیر صحیح قرار گیرند
 4. تاریخ‌ها به صورت خودکار بین شمسی و میلادی تبدیل می‌شوند
+
+## دسترس‌پذیری
+
+- برچسب فیلد با `htmlFor`/`id` به input متصل می‌شود؛ اگر `id` نداده باشید، یک id یکتا تولید می‌شود.
+- `errorMessage` باعث `aria-invalid="true"`، `aria-errormessage` و `aria-describedby` می‌شود.
+- `guidMessage`/`successMessage` هم از طریق `aria-describedby` به input متصل می‌شوند و `aria-describedby` خارجی حذف نمی‌شود.
+- در حالت `loading`، input مقدار `aria-busy="true"` می‌گیرد، تقویم باز نمی‌شود و پیام بارگذاری با `role="status"` اعلام می‌شود.
+- پیام خطا با `role="alert"` و `aria-live="assertive"` اعلام می‌شود.
+- آیکون‌های تزئینی `alt=""` و `aria-hidden="true"` دارند.

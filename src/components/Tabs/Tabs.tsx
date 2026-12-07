@@ -1,7 +1,10 @@
 import React, { useId, useRef } from "react";
 import "./style.css";
+import FieldStatus from "../FieldStatus";
+import useAsyncState from "../../hooks/useAsyncState";
+import type { AsyncStateProps } from "../../types/async";
 
-export type TabsPropsType = {
+export type TabsPropsType = AsyncStateProps & {
   tabTitles: string[];
   selectedTab: number;
   setSelectedTab: (tabNumber: number) => void;
@@ -31,12 +34,52 @@ const Tabs: React.FC<TabsPropsType> = ({
   ariaLabel,
   disabledTabs = [],
   panels,
+  loading,
+  loadingText,
+  errorMessage,
+  emptyText,
+  onRetry,
+  retryText,
 }) => {
   const reactId = useId();
   const baseId = id ?? `tabs-${reactId.replace(/:/g, "")}`;
+  const statusId = `${baseId}-status`;
   const tabRefs = useRef<(HTMLButtonElement | null)[]>([]);
   const hasPanels = panels !== undefined && panels.length > 0;
   const lastIndex = tabTitles.length - 1;
+
+  const asyncState = useAsyncState({
+    loading,
+    loadingText,
+    errorMessage,
+    emptyText,
+    onRetry,
+    retryText,
+    isEmpty: tabTitles.length === 0,
+  });
+
+  if (asyncState.status !== "content") {
+    return (
+      <div
+        className={`tabs-container ${className ? className : ""}`.trim()}
+        aria-busy={asyncState.isLoading || undefined}
+      >
+        <FieldStatus
+          id={statusId}
+          kind={
+            asyncState.status === "loading"
+              ? "loading"
+              : asyncState.status === "error"
+                ? "error"
+                : "empty"
+          }
+          message={asyncState.message}
+          onRetry={asyncState.status === "error" ? onRetry : undefined}
+          retryText={retryText}
+        />
+      </div>
+    );
+  }
 
   const isDisabled = (index: number) => disabledTabs.includes(index);
 

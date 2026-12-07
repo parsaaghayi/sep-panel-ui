@@ -319,4 +319,62 @@ describe("DatePicker", () => {
     const calendar = document.querySelector(".datePicker-calendar");
     expect(calendar).not.toBeNull();
   });
+
+  test("wires error state to aria-invalid, aria-errormessage and describedby", () => {
+    render(
+      <DatePicker
+        id="aria-datepicker"
+        label="تاریخ شروع"
+        value={null}
+        onChange={mockOnChange}
+        errorMessage="تاریخ معتبر انتخاب کنید"
+      />,
+    );
+
+    const input = screen.getByRole("textbox");
+    expect(input).toHaveAttribute("aria-invalid", "true");
+    expect(input).toHaveAttribute("aria-errormessage", "aria-datepicker-error");
+    expect(input.getAttribute("aria-describedby")).toBe("aria-datepicker-error");
+    expect(screen.getByRole("alert")).toHaveTextContent("تاریخ معتبر انتخاب کنید");
+  });
+
+  test("merges consumer aria-describedby with the active message id", () => {
+    render(
+      <div>
+        <span id="external-hint">external</span>
+        <DatePicker
+          id="merge-datepicker"
+          label="تاریخ"
+          value={null}
+          onChange={mockOnChange}
+          guidMessage="راهنما"
+          aria-describedby="external-hint"
+        />
+      </div>,
+    );
+
+    expect(screen.getByRole("textbox").getAttribute("aria-describedby")).toBe(
+      "external-hint merge-datepicker-guidance",
+    );
+  });
+
+  test("loading blocks opening and announces the loading state", () => {
+    render(
+      <DatePicker
+        id="loading-datepicker"
+        label="تاریخ شروع"
+        value={null}
+        onChange={mockOnChange}
+        loading
+        loadingText="در حال دریافت تقویم..."
+      />,
+    );
+
+    const input = screen.getByRole("textbox");
+    expect(input).toHaveAttribute("aria-busy", "true");
+    expect(screen.getByRole("status")).toHaveTextContent("در حال دریافت تقویم...");
+
+    fireEvent.click(input);
+    expect(document.querySelector(".datePicker-calendar")).toBeNull();
+  });
 });

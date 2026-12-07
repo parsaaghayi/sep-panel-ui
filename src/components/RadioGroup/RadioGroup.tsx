@@ -1,21 +1,31 @@
-import React, { useState } from "react";
+import React, { useEffect, useId, useState } from "react";
 import "./style.css";
+import FieldStatus from "../FieldStatus";
+import useAsyncState from "../../hooks/useAsyncState";
+import type { AsyncStateProps } from "../../types/async";
 
-type optionType = {
+export type RadioOptionType = {
   label: string;
   value: string | number;
   id: string;
   disabled?: boolean;
 };
 
-type RadioGroupPropsType = {
+export type RadioGroupPropsType = AsyncStateProps & {
   title?: string;
-  options: optionType[];
+  options: RadioOptionType[];
   selectedOptionValue: string | number;
   flexDirection: "column" | "row";
   name: string;
   required?: boolean;
+  disabled?: boolean;
   onChange: (value: string | number) => void;
+  /** Base id for the group label and status message. */
+  id?: string;
+  /** Adds extra hint ids to `aria-describedby`. */
+  "aria-describedby"?: string;
+  /** Accessible name when no visible `title` is rendered. */
+  "aria-label"?: string;
 };
 
 const RadioGroup: React.FC<RadioGroupPropsType> = ({
@@ -25,51 +35,122 @@ const RadioGroup: React.FC<RadioGroupPropsType> = ({
   flexDirection,
   name,
   required,
+  disabled = false,
   onChange,
+  id,
+  "aria-describedby": ariaDescribedBy,
+  "aria-label": ariaLabel,
+  loading,
+  loadingText,
+  errorMessage,
+  emptyText,
+  onRetry,
+  retryText,
 }) => {
+  // Keep the previous uncontrolled-after-mount behaviour while also following
+  // later changes to the controlled value.
   const [selectedOption, setSelectedOption] = useState(selectedOptionValue);
+  useEffect(() => {
+    setSelectedOption(selectedOptionValue);
+  }, [selectedOptionValue]);
+
+  const reactId = useId();
+  const baseId = id ?? `radio-group-${reactId.replace(/:/g, "")}`;
+  const titleId = `${baseId}-title`;
+  const statusId = `${baseId}-status`;
+
+  const asyncState = useAsyncState({
+    loading,
+    loadingText,
+    errorMessage,
+    emptyText,
+    onRetry,
+    retryText,
+    isEmpty: options.length === 0,
+    disabled,
+  });
+
+  const isContent = asyncState.status === "content";
+  const showStatus = asyncState.status !== "content";
+  const describedBy =
+    [ariaDescribedBy, showStatus ? statusId : undefined].filter(Boolean).join(" ") || undefined;
+
   return (
-    <div className={`radioGroup-container ${flexDirection}`}>
+    <div
+      className={`radioGroup-container ${flexDirection}`}
+      role="radiogroup"
+      aria-labelledby={title ? titleId : undefined}
+      aria-label={title ? undefined : ariaLabel}
+      aria-required={required || undefined}
+      aria-invalid={asyncState.hasError || undefined}
+      aria-describedby={describedBy}
+      aria-busy={asyncState.isLoading || undefined}
+    >
       {title && required ? (
         <div className="radioGroup-header">
-          <span className="radioGroup-required">*</span>
-          <h2 className="radioGroup-title">{title}</h2>
+          <span className="radioGroup-required" aria-hidden="true">
+            *
+          </span>
+          <h2 className="radioGroup-title" id={titleId}>
+            {title}
+          </h2>
         </div>
       ) : title ? (
         <div className="radioGroup-header">
-          <h2 className="radioGroup-title">{title}</h2>
+          <h2 className="radioGroup-title" id={titleId}>
+            {title}
+          </h2>
         </div>
       ) : required ? (
         <div className="radioGroup-header">
-          <span className="radioGroup-required">*</span>
+          <span className="radioGroup-required" aria-hidden="true">
+            *
+          </span>
         </div>
-      ) : (
-        <></>
-      )}
+      ) : null}
 
-      {options.map((option: optionType) => (
-        <div className="radioGroup-body" key={option.value}>
-          <input
-            type="radio"
-            className={`radioGroup-input ${option.disabled ? "disabled" : ""}`}
-            name={name}
-            id={option.id}
-            disabled={option.disabled}
-            checked={selectedOption === option.value ? true : false}
-            onChange={() => {
-              onChange(option.value);
-              setSelectedOption(option.value);
-            }}
-          />
-          <span className={`radioGroup-circle ${option.disabled ? "disabled" : ""}`}></span>
-          <label
-            htmlFor={option.id}
-            className={`radioGroup-label ${option.disabled ? "disabled" : ""}`}
-          >
-            {option.label}
-          </label>
-        </div>
-      ))}
+      {isContent ? (
+        options.map((option) => {
+          const isDisabled = disabled || option.disabled;
+          return (
+            <div className="radioGroup-body" key={option.value}>
+              <input
+                type="radio"
+                className={`radioGroup-input ${isDisabled ? "disabled" : ""}`}
+                name={name}
+                id={option.id}
+                disabled={isDisabled}
+                checked={selectedOption === option.value}
+                onChange={() => {
+                  setSelectedOption(option.value);
+                  onChange(option.value);
+                }}
+              />
+              <span className={`radioGroup-circle ${isDisabled ? "disabled" : ""}`}></span>
+              <label
+                htmlFor={option.id}
+                className={`radioGroup-label ${isDisabled ? "disabled" : ""}`}
+              >
+                {option.label}
+              </label>
+            </div>
+          );
+        })
+      ) : (
+        <FieldStatus
+          id={statusId}
+          kind={
+            asyncState.status === "loading"
+              ? "loading"
+              : asyncState.status === "error"
+                ? "error"
+                : "empty"
+          }
+          message={asyncState.message}
+          onRetry={asyncState.status === "error" ? onRetry : undefined}
+          retryText={retryText}
+        />
+      )}
     </div>
   );
 };

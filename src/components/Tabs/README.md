@@ -25,6 +25,12 @@
 | `panels`         | `ReactNode[]`                 | -       | محتوای پنل هر تب؛ در صورت وجود `role="tabpanel"` رندر می‌شود |
 | `id`             | `string`                      | خودکار  | id پایه برای `tab`/`tabpanel`                                |
 | `className`      | `string`                      | -       | کلاس سفارشی                                                  |
+| `loading`        | `boolean`                     | `false` | نمایش وضعیت بارگذاری به‌جای نوار تب و `aria-busy`             |
+| `loadingText`    | `string`                      | -       | متن حالت بارگذاری                                            |
+| `errorMessage`   | `string`                      | -       | نمایش خطا به‌جای نوار تب                                     |
+| `emptyText`      | `string`                      | -       | متن حالت خالی (وقتی `tabTitles` خالی است)                    |
+| `onRetry`        | `() => void`                  | -       | دکمه تلاش مجدد در حالت خطا                                   |
+| `retryText`      | `string`                      | `"تلاش مجدد"` | برچسب دکمه تلاش مجدد                                   |
 
 ## مثال پایه (سازگار با نسخه‌های قبلی)
 
@@ -59,3 +65,6 @@ const [selectedTab, setSelectedTab] = useState(0);
 - ArrowRight/ArrowLeft با `direction` هماهنگ هستند: در RTL، ArrowRight به تب قبلی می‌رود.
 - Home/End به ترتیب اولین و آخرین تب فعال را انتخاب می‌کنند.
 - تب‌های غیرفعال در ناوبری رد می‌شوند.
+- در حالت‌های `loading`/`errorMessage`/`emptyText` نوار تب رندر نمی‌شود؛ پیام با
+  `role="status"` (یا `role="alert"` برای خطا) اعلام می‌شود و `tabs-container`
+  در حالت بارگذاری `aria-busy` می‌گیرد.

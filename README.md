@@ -207,6 +207,7 @@ All input-based pickers (`DatePicker`, `RangePicker`, `MonthPicker`, `YearPicker
 | `disabled`  | `boolean` | —                                                               | `false`      |
 | `readOnly`  | `boolean` | —                                                               | `false`      |
 | `required`  | `boolean` | —                                                               | `false`      |
+| `loading`   | `boolean` | —                                                               | `false`      |
 | `fullWidth` | `boolean` | —                                                               | `false`      |
 
 **Icons:**
@@ -242,8 +243,8 @@ The library also ships the following UI components (non-calendar):
 
 | Component         | Description                                                     |
 | ----------------- | --------------------------------------------------------------- |
-| `Button`          | Multi-purpose button with `colorType`, `hasMore`, icon support  |
-| `TextField`       | Input with validation, formatting, icons, and message support   |
+| `Button`          | Button with `colorType`, icons, and `loading` that blocks clicks |
+| `TextField`       | Input with validation, `validating`, ARIA messages, `forwardRef` |
 | `Checkbox`        | Controlled checkbox with label and required indicator           |
 | `Toggle`          | On/off switch with disabled state                               |
 | `SelectInput`     | Dropdown select with async loading/error/empty and retry states |
@@ -251,7 +252,7 @@ The library also ships the following UI components (non-calendar):
 | `Tabs`            | ARIA tabs with roving tabindex, arrow/Home/End, RTL/LTR         |
 | `Breadcrumb`      | Path breadcrumb                                                 |
 | `Pagination`      | Accessible page navigation, loading state, localisable labels   |
-| `RadioGroup`      | Radio button group                                              |
+| `RadioGroup`      | Accessible radio group with async loading/error/empty states    |
 | `Progressbar`     | Progress bar                                                    |
 | `ProgressTracker` | Step-based tracker                                              |
 | `DropDownMenu`    | Controlled dropdown with Esc/outside close and async states     |
@@ -259,6 +260,45 @@ The library also ships the following UI components (non-calendar):
 | `Avatar`          | User avatar with fallback image                                 |
 
 See the **Storybook** (`npm run storybook`) for interactive examples of every component.
+
+### Async states in data-driven forms
+
+`SelectInput`, `RadioGroup`, `Tabs`, `DropDownMenu` and the calendar pickers share
+the same optional async contract: `loading`, `loadingText`, `errorMessage`,
+`emptyText`, `onRetry` and `retryText`. The resolved state always follows
+`loading > error > empty > content`; while loading, interactions are blocked and
+the control is marked `aria-busy`.
+
+```tsx
+<RadioGroup
+  title="روش پرداخت"
+  name="payment"
+  flexDirection="column"
+  selectedOptionValue={value}
+  onChange={setValue}
+  options={options}
+  loading={isFetching}
+  loadingText="در حال دریافت روش‌های پرداخت..."
+  errorMessage={error}
+  onRetry={refetch}
+  emptyText="روشی ثبت نشده است."
+/>
+
+<DatePicker
+  id="start-date"
+  label="تاریخ شروع"
+  value={date}
+  onChange={setDate}
+  loading={isFetchingCalendar}
+  loadingText="در حال دریافت تقویم..."
+/>
+
+<Button label="ذخیره" loading={isSaving} onClick={save} />
+```
+
+`Button` blocks `onClick` and sets `aria-busy` while `loading`, and `TextField`
+adds a polite `validating` state with `aria-invalid` / `aria-errormessage`
+wiring for errors.
 
 ---
 
@@ -354,6 +394,10 @@ Shared prop and state types are exported as well: `AsyncStateProps`,
   and LTR share one code path.
 - `FieldStatus` and `FormField` give every form control a name, a description,
   and an invalid-state announcement.
+- `TextField` and the calendar pickers merge consumer `aria-describedby` ids with
+  their message ids and expose `aria-invalid`/`aria-errormessage` only on error.
+- `Button` keeps its accessible name while loading, marks itself `aria-busy`, and
+  blocks clicks; icon images are decorative (`alt=""`, `aria-hidden`).
 - `jest-axe` assertions run in the test suite and Storybook exposes the
   **Accessibility** panel through `@storybook/addon-a11y`.
 

@@ -9,6 +9,51 @@ fixes or internal refactors as patch releases.
 
 ## [Unreleased]
 
+## [0.13.0] - 2026-12-07
+
+Forms and async parity. Every change is additive: existing props, callbacks and
+DOM contracts keep working.
+
+### Added
+
+- `RadioGroup`: `role="radiogroup"` with `aria-labelledby`/`aria-required`,
+  `aria-invalid`, `aria-describedby` merging, group-level `disabled`, `id`, and
+  the shared async props (`loading`/`loadingText`/`errorMessage`/`emptyText`/
+  `onRetry`/`retryText`).
+- `TextField`: optional `validating`/`validatingMessage` state with a polite
+  live region and `aria-busy`; `aria-invalid`, `aria-errormessage` and
+  `aria-describedby` are now wired to the active message; `forwardRef` support;
+  `TextFieldPropsType` is exported.
+- Calendar pickers: `loading`/`loadingText` on `DatePicker`, `RangePicker`,
+  `MonthPicker` and `YearPicker` (blocks opening the calendar and sets
+  `aria-busy`), plus `aria-invalid`/`aria-errormessage`/`aria-describedby`
+  wiring for guidance, success and error messages.
+- `Button`: `loading` now blocks clicks, sets `aria-busy`, and keeps the
+  accessible name; icon images are decorative; `hasMore` gets a visually hidden
+  label.
+- `Tabs`: optional async props (`loading`/`loadingText`/`errorMessage`/
+  `emptyText`/`onRetry`/`retryText`) that replace the tablist with an announced
+  status and set `aria-busy`.
+- `ButtonPropsType` and `RadioOptionType`/`RadioGroupPropsType` are exported.
+
+### Changed
+
+- `SelectInput` now consumes the shared `useAsyncState` hook; behaviour and
+  public props are unchanged.
+- `RadioGroup` follows later changes to `selectedOptionValue` from the parent
+  instead of ignoring them after mount.
+- Picker message icons are bundled imports instead of `/src/images/*` absolute
+  URLs, so they render correctly in published builds.
+- `TextField` and picker labels/inputs share a stable generated `id` when none
+  is provided.
+
+### Fixed
+
+- Picker message icons were broken in consumers because they pointed at the
+  source tree (`/src/images/...`).
+- Invalid `aria-errormessage`/`aria-describedby` values are no longer emitted
+  when no message is present.
+
 ## [0.12.0] - 2026-12-07
 
 Accessibility release for the four interactive components that previously only
@@ -68,7 +113,8 @@ is additive: no existing prop, export, or DOM contract was changed.
 - Priority order for SelectInput states: loading > error > options > empty.
 - Keyboard navigation and an accessible retry action for the error state.
 
-[Unreleased]: https://github.com/parsaaghayi/sep-panel-ui/compare/v0.12.0...HEAD
+[Unreleased]: https://github.com/parsaaghayi/sep-panel-ui/compare/v0.13.0...HEAD
+[0.13.0]: https://github.com/parsaaghayi/sep-panel-ui/compare/v0.12.0...v0.13.0
 [0.12.0]: https://github.com/parsaaghayi/sep-panel-ui/compare/v0.11.0...v0.12.0
 [0.11.0]: https://github.com/parsaaghayi/sep-panel-ui/compare/v0.10.0...v0.11.0
 [0.10.0]: https://github.com/parsaaghayi/sep-panel-ui/releases/tag/v0.10.0

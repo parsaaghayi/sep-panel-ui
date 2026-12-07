@@ -97,3 +97,32 @@ export const lastTabSelected: Story = {
     );
   },
 };
+
+export const loading: Story = {
+  args: {
+    tabTitles: [],
+    selectedTab: 0,
+    setSelectedTab: () => {},
+    loading: true,
+    loadingText: "در حال دریافت تب‌ها...",
+  },
+};
+
+export const errorWithRetry: Story = {
+  args: {
+    tabTitles: [],
+    selectedTab: 0,
+    setSelectedTab: () => {},
+    errorMessage: "دریافت تب‌ها ناموفق بود.",
+    onRetry: () => alert("retry"),
+  },
+};
+
+export const empty: Story = {
+  args: {
+    tabTitles: [],
+    selectedTab: 0,
+    setSelectedTab: () => {},
+    emptyText: "تبی برای نمایش وجود ندارد.",
+  },
+};

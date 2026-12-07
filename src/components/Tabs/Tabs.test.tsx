@@ -101,4 +101,41 @@ describe("Tabs", () => {
     fireEvent.click(screen.getByRole("tab", { name: "tab2" }));
     expect(screen.getByRole("tabpanel")).toHaveTextContent("panel two");
   });
+
+  test("renders loading, error and empty states instead of the tablist", () => {
+    const { rerender } = render(
+      <Tabs
+        tabTitles={["tab1"]}
+        selectedTab={0}
+        setSelectedTab={() => {}}
+        loading
+        loadingText="Loading tabs"
+      />,
+    );
+    expect(screen.getByRole("status")).toHaveTextContent("Loading tabs");
+    expect(screen.queryByRole("tablist")).not.toBeInTheDocument();
+
+    rerender(
+      <Tabs
+        tabTitles={["tab1"]}
+        selectedTab={0}
+        setSelectedTab={() => {}}
+        errorMessage="Could not load tabs"
+        onRetry={() => {}}
+      />,
+    );
+    expect(screen.getByRole("alert")).toHaveTextContent("Could not load tabs");
+    expect(screen.getByRole("button", { name: "تلاش مجدد" })).toBeInTheDocument();
+
+    rerender(
+      <Tabs
+        tabTitles={[]}
+        selectedTab={0}
+        setSelectedTab={() => {}}
+        emptyText="No tabs yet"
+      />,
+    );
+    expect(screen.getByText("No tabs yet")).toBeInTheDocument();
+    expect(screen.queryByRole("tablist")).not.toBeInTheDocument();
+  });
 });

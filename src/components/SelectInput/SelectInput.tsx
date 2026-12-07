@@ -1,5 +1,6 @@
 import React, { useState, useRef, useEffect, useId } from "react";
 import "./style.css";
+import useAsyncState from "../../hooks/useAsyncState";
 
 type optionType = {
   label: string;
@@ -84,21 +85,26 @@ const SelectInput: React.FC<SelectInputPropsType> = ({
   const statusId = `${baseId}-status`;
   const optionIdPrefix = `${baseId}-option-`;
 
-  const isLoading = !!loading;
-  const hasError = !isLoading && !!errorMessage;
-  const hasOptions = !isLoading && !hasError && menuItems.length > 0;
-  const showEmpty = !isLoading && !hasError && menuItems.length === 0 && emptyText != null;
-  const isSelectionBlocked = disabled || isLoading || hasError;
+  const asyncState = useAsyncState({
+    loading,
+    loadingText,
+    errorMessage,
+    emptyText,
+    onRetry,
+    retryText,
+    isEmpty: menuItems.length === 0,
+    disabled,
+  });
+
+  const isLoading = asyncState.isLoading;
+  const hasError = asyncState.hasError;
+  const hasOptions = asyncState.status === "content" && menuItems.length > 0;
+  const showEmpty = asyncState.status === "empty";
+  const isSelectionBlocked = asyncState.isBlocked;
   const selectableOptions = hasOptions ? menuItems : [];
   const allSelectableCount = hasOptions ? selectableOptions.length + 1 : 0; // +1 for placeholder
 
-  const statusMessage = isLoading
-    ? (loadingText ?? "در حال بارگذاری...")
-    : hasError
-      ? errorMessage
-      : showEmpty
-        ? emptyText
-        : undefined;
+  const statusMessage = asyncState.message;
 
   const describedBy = [ariaDescribedBy, statusMessage ? statusId : undefined]
     .filter(Boolean)
@@ -361,15 +367,15 @@ const SelectInput: React.FC<SelectInputPropsType> = ({
           >
             {isLoading ? (
               <div className="selectInput-menu-status" aria-disabled="true">
-                {loadingText ?? "در حال بارگذاری..."}
+                {asyncState.message}
               </div>
             ) : hasError ? (
               <div className="selectInput-menu-status selectInput-menu-status-error" aria-disabled="true">
-                {errorMessage}
+                {asyncState.message}
               </div>
             ) : showEmpty ? (
               <div className="selectInput-menu-status" aria-disabled="true">
-                {emptyText}
+                {asyncState.message}
               </div>
             ) : (
               <>

@@ -94,3 +94,47 @@ export const withoutTitle: Story = {
     onChange: (value) => console.log(value),
   },
 };
+
+export const loading: Story = {
+  render: () => (
+    <RadioGroup
+      title="روش پرداخت"
+      flexDirection="column"
+      name="payment-loading"
+      selectedOptionValue=""
+      onChange={() => {}}
+      loading
+      loadingText="در حال دریافت روش‌های پرداخت..."
+      options={[]}
+    />
+  ),
+};
+
+export const errorWithRetry: Story = {
+  render: () => (
+    <RadioGroup
+      title="روش پرداخت"
+      flexDirection="column"
+      name="payment-error"
+      selectedOptionValue=""
+      onChange={() => {}}
+      errorMessage="دریافت روش‌های پرداخت ناموفق بود."
+      onRetry={() => alert("retry")}
+      options={[]}
+    />
+  ),
+};
+
+export const empty: Story = {
+  render: () => (
+    <RadioGroup
+      title="روش پرداخت"
+      flexDirection="column"
+      name="payment-empty"
+      selectedOptionValue=""
+      onChange={() => {}}
+      options={[]}
+      emptyText="روشی برای پرداخت ثبت نشده است."
+    />
+  ),
+};

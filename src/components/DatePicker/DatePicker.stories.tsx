@@ -570,3 +570,40 @@ export const DropdownPositions: Story = {
     );
   },
 };
+
+// Async loading state: the trigger is busy and the calendar never opens.
+export const Loading: Story = {
+  render: () => (
+    <div style={{ width: "300px" }}>
+      <DatePicker
+        id="dp-loading"
+        label="تاریخ"
+        calendar="jalali"
+        locale="fa"
+        direction="rtl"
+        value={null}
+        onChange={() => {}}
+        loading
+        loadingText="در حال دریافت تقویم..."
+      />
+    </div>
+  ),
+};
+
+// Error state is wired to aria-invalid / aria-errormessage.
+export const WithError: Story = {
+  render: () => (
+    <div style={{ width: "300px" }}>
+      <DatePicker
+        id="dp-error"
+        label="تاریخ"
+        calendar="jalali"
+        locale="fa"
+        direction="rtl"
+        value={null}
+        onChange={() => {}}
+        errorMessage="تاریخ معتبر انتخاب کنید"
+      />
+    </div>
+  ),
+};
