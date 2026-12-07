@@ -1,0 +1,44 @@
+# Changelog
+
+All notable changes to `@parsaaghayi/sep-panel-ui` are documented here.
+
+The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and the
+project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
+While the major version is `0`, additive features ship as minor releases and
+fixes or internal refactors as patch releases.
+
+## [Unreleased]
+
+## [0.11.0] - 2026-12-07
+
+Shared accessiblity and async-state infrastructure. Everything in this release
+is additive: no existing prop, export, or DOM contract was changed.
+
+### Added
+
+- `AsyncStateProps`, `AsyncStateResult`, `AsyncStatus`, `FieldMessageProps` and
+  `LoadingLabels` types, exported from the package root.
+- `useAsyncState` hook that normalises `loading > error > empty > content` from
+  optional props without fetching or retrying.
+- `useFocusTrap` hook with Tab/Shift+Tab cycling, initial focus and focus restore.
+- `useClickOutside` hook with pointer and optional focus-out detection (SSR-safe).
+- `useControllableState` hook for controlled/uncontrolled components.
+- `usePopoverPosition` hook for flip/shift floating panels with RTL start/end.
+- `Spinner` component: layout-stable, decorative by default, `size`/`color`/`label`.
+- `FieldStatus` component: polite/assertive live-region messages with retry action.
+- `FormField` component: render-prop wrapper that wires labels and messages to any
+  control and merges external `aria-describedby` ids.
+
+## [0.10.0] - 2026-12-07
+
+### Added
+
+- `SelectInput` optional `loading`, `loadingText`, `errorMessage`, `emptyText`,
+  `onRetry`, `retryText`, `id` and ARIA props (`aria-label`, `aria-labelledby`,
+  `aria-describedby`, `aria-invalid`).
+- Priority order for SelectInput states: loading > error > options > empty.
+- Keyboard navigation and an accessible retry action for the error state.
+
+[Unreleased]: https://github.com/parsaaghayi/sep-panel-ui/compare/v0.11.0...HEAD
+[0.11.0]: https://github.com/parsaaghayi/sep-panel-ui/compare/v0.10.0...v0.11.0
+[0.10.0]: https://github.com/parsaaghayi/sep-panel-ui/releases/tag/v0.10.0

@@ -1,0 +1,77 @@
+.fieldStatus {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  width: 100%;
+  color: var(--neutral-light-n-400, #505f79);
+  font-size: 12px;
+  font-style: normal;
+  font-weight: 400;
+  line-height: 16px;
+}
+
+.fieldStatus-icon {
+  width: 16px;
+  height: 16px;
+  flex-shrink: 0;
+}
+
+.fieldStatus-spinner {
+  flex-shrink: 0;
+}
+
+.fieldStatus-message {
+  flex: 1 1 auto;
+}
+
+.fieldStatus-error {
+  color: var(--Red-R500, #bf2600);
+}
+
+.fieldStatus-success {
+  color: var(--Green-G400, #00875a);
+}
+
+.fieldStatus-empty {
+  color: var(--neutral-light-n-90, #8993a4);
+}
+
+.fieldStatus-retry {
+  flex-shrink: 0;
+  margin-inline-start: 4px;
+  border: none;
+  background: none;
+  padding: 2px 4px;
+  color: var(--Blue-B400, #0052cc);
+  font-size: 12px;
+  font-weight: 600;
+  cursor: pointer;
+  border-radius: 2px;
+}
+
+.fieldStatus-retry:hover {
+  text-decoration: underline;
+}
+
+.fieldStatus-retry:focus-visible {
+  outline: 2px solid var(--Blue-B400, #0052cc);
+  outline-offset: 2px;
+}
+
+.fieldStatus-srOnly {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .fieldStatus-spinner {
+    animation: none;
+  }
+}

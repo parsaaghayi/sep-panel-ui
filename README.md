@@ -31,6 +31,10 @@ A React component library built on the [Atlassian Design System](https://atlassi
 | [Shared Calendar Props](#shared-calendar-props) | calendar, locale, format, output, monthLabel, etc.          |
 | [Styling Props](#styling-props)                 | size, variant, color, icons, messages, disabled             |
 | [Other Components](#other-components)           | Button, TextField, Modal, Toggle, etc.                      |
+| [Form Utilities](#form-utilities)               | FieldStatus, FormField, Spinner                             |
+| [Hooks](#hooks)                                 | async state, focus trap, click outside, popover positioning |
+| [Accessibility](#accessibility)                 | keyboard support, live regions, RTL                         |
+| [Versioning](#versioning)                       | semver policy for a 0.x library                             |
 | [Development](#development)                     | scripts, local setup                                        |
 | [License](#license)                             |
 
@@ -236,25 +240,124 @@ Or provide image URLs:
 
 The library also ships the following UI components (non-calendar):
 
-| Component         | Description                                                    |
-| ----------------- | -------------------------------------------------------------- |
-| `Button`          | Multi-purpose button with `colorType`, `hasMore`, icon support |
-| `TextField`       | Input with validation, formatting, icons, and message support  |
-| `Checkbox`        | Controlled checkbox with label and required indicator          |
-| `Toggle`          | On/off switch with disabled state                              |
-| `SelectInput`     | Dropdown select with search and async loading                  |
-| `Modal`           | Overlay dialog with `warning`/`danger` variants                |
-| `Tabs`            | Tab navigation                                                 |
-| `Breadcrumb`      | Path breadcrumb                                                |
-| `Pagination`      | Page navigation with RTL support                               |
-| `RadioGroup`      | Radio button group                                             |
-| `Progressbar`     | Progress bar                                                   |
-| `ProgressTracker` | Step-based tracker                                             |
-| `DropDownMenu`    | Animated dropdown container                                    |
-| `PageHeader`      | Page header with breadcrumb and action buttons                 |
-| `Avatar`          | User avatar with fallback image                                |
+| Component         | Description                                                     |
+| ----------------- | --------------------------------------------------------------- |
+| `Button`          | Multi-purpose button with `colorType`, `hasMore`, icon support  |
+| `TextField`       | Input with validation, formatting, icons, and message support   |
+| `Checkbox`        | Controlled checkbox with label and required indicator           |
+| `Toggle`          | On/off switch with disabled state                               |
+| `SelectInput`     | Dropdown select with async loading/error/empty and retry states |
+| `Modal`           | Overlay dialog with `warning`/`danger` variants                 |
+| `Tabs`            | Tab navigation                                                  |
+| `Breadcrumb`      | Path breadcrumb                                                 |
+| `Pagination`      | Page navigation with RTL support                                |
+| `RadioGroup`      | Radio button group                                              |
+| `Progressbar`     | Progress bar                                                    |
+| `ProgressTracker` | Step-based tracker                                              |
+| `DropDownMenu`    | Animated dropdown container                                     |
+| `PageHeader`      | Page header with breadcrumb and action buttons                  |
+| `Avatar`          | User avatar with fallback image                                 |
 
 See the **Storybook** (`npm run storybook`) for interactive examples of every component.
+
+---
+
+## Form Utilities
+
+Small, composable building blocks for building accessible forms. All three are
+exported from the package root and come with their own styles.
+
+### Spinner
+
+A layout-stable loading indicator. Decorative by default so it can sit next to an
+already-labelled control; pass `label` when it is the only loading signal.
+
+```tsx
+import { Spinner } from "@parsaaghayi/sep-panel-ui";
+
+<Spinner size="sm" color="neutral" />
+<Spinner label="در حال بارگذاری نتایج" />
+```
+
+### FieldStatus
+
+Accessible status/validation message. `error` is announced assertively
+(`role="alert"`); every other kind uses a polite live region. Messages are never
+focusable, so they cannot steal focus from the control they describe.
+
+```tsx
+<label htmlFor="email">ایمیل</label>
+<input id="email" aria-describedby="email-error" aria-invalid="true" />
+<FieldStatus id="email-error" kind="error" message="ایمیل معتبر نیست." />
+```
+
+### FormField
+
+Connects a label and validation messages to any control through a render prop,
+so you never hand-wire `aria-describedby` again.
+
+```tsx
+import { FormField } from "@parsaaghayi/sep-panel-ui";
+
+<FormField id="email" label="ایمیل" required errorMessage="ایمیل معتبر نیست">
+  {(control) => <input type="email" {...control} />}
+</FormField>;
+```
+
+`FormField` merges consumer-provided `aria-describedby` ids instead of
+overwriting them, and sets `aria-invalid` / `aria-errormessage` only while an
+error is present.
+
+---
+
+## Hooks
+
+The same primitives that power the components are exported for custom UI.
+
+| Hook                   | Purpose                                                              |
+| ---------------------- | -------------------------------------------------------------------- |
+| `useAsyncState`        | Normalises `loading > error > empty > content` from optional props    |
+| `useFocusTrap`         | Traps Tab/Shift+Tab, focuses the dialog and restores focus on close   |
+| `useClickOutside`      | Pointer/focus-out detection for popovers and menus, SSR-safe          |
+| `useControllableState` | Controlled/uncontrolled state with a single `onChange`                |
+| `usePopoverPosition`   | Flip/shift floating panels with viewport padding and RTL start/end    |
+
+```tsx
+import { useAsyncState, useFocusTrap } from "@parsaaghayi/sep-panel-ui";
+
+const { status, message, isBlocked } = useAsyncState({
+  loading,
+  errorMessage,
+  emptyText,
+  isEmpty: items.length === 0,
+});
+
+const dialogRef = useFocusTrap(isOpen, { onEscape: close });
+```
+
+Shared prop and state types are exported as well: `AsyncStateProps`,
+`AsyncStateResult`, `AsyncStatus`, `FieldMessageProps`, and `LoadingLabels`.
+
+---
+
+## Accessibility
+
+- Interactive elements are real buttons/inputs with visible focus styles.
+- Dynamic state is announced through polite/assertive live regions.
+- Direction-sensitive styles use logical CSS properties (`start`/`end`), so RTL
+  and LTR share one code path.
+- `FieldStatus` and `FormField` give every form control a name, a description,
+  and an invalid-state announcement.
+
+---
+
+## Versioning
+
+This package follows semantic versioning. While the major version is `0`, new
+backward-compatible features ship as **minor** releases and behaviour/typing
+fixes as **patch** releases. Existing props are never removed or renamed in a
+minor or patch release; new capabilities are always additive and optional.
+
 
 ---
 

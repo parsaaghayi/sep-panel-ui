@@ -1,0 +1,58 @@
+.spinner {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  line-height: 0;
+}
+
+.spinner-icon {
+  display: block;
+  width: 100%;
+  height: 100%;
+  animation: sep-ui-spinner-rotate 0.9s linear infinite;
+}
+
+.spinner-sm {
+  width: 16px;
+  height: 16px;
+}
+
+.spinner-md {
+  width: 24px;
+  height: 24px;
+}
+
+.spinner-lg {
+  width: 32px;
+  height: 32px;
+}
+
+.spinner-primary .spinner-icon {
+  filter: brightness(0) saturate(100%) invert(23%) sepia(86%) saturate(1869%) hue-rotate(203deg)
+    brightness(94%) contrast(114%);
+}
+
+.spinner-neutral .spinner-icon {
+  filter: brightness(0) saturate(100%) invert(32%) sepia(11%) saturate(1263%) hue-rotate(179deg)
+    brightness(95%) contrast(95%);
+}
+
+.spinner-inherit .spinner-icon {
+  filter: none;
+}
+
+@keyframes sep-ui-spinner-rotate {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .spinner-icon {
+    animation-duration: 2.4s;
+  }
+}

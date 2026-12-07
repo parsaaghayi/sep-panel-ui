@@ -1,0 +1,17 @@
+.formField-container {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  width: 100%;
+}
+
+.formField-label {
+  color: var(--neutral-light-n-500, #42526e);
+  font-size: 12px;
+  font-weight: 600;
+  line-height: 16px;
+}
+
+.formField-required {
+  color: var(--Red-R500, #bf2600);
+}
