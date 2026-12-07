@@ -9,6 +9,13 @@ fixes or internal refactors as patch releases.
 
 ## [Unreleased]
 
+### Added
+
+- `SelectInput`: optional partial `labels` for loading/retry translations. Existing
+  `loadingText` and `retryText` take precedence, and Persian defaults are unchanged.
+- Public `SelectInputPropsType`, `SelectOptionType`, `SelectInputLabels` types and
+  `defaultSelectInputLabels` export.
+
 ## [0.13.0] - 2026-12-07
 
 Forms and async parity. Every change is additive: existing props, callbacks and

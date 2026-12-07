@@ -3,6 +3,34 @@ import { render, fireEvent, screen, within } from "@testing-library/react";
 import SelectInput from "./SelectInput";
 
 describe("SelectInput", () => {
+  test("supports translated labels and preserves explicit text overrides", () => {
+    const props = {
+      label: "Translated select",
+      menuItems: [],
+      selectedOption: null,
+      setSelectedOption: jest.fn(),
+      onChange: jest.fn(),
+      labels: { loading: "Loading options", retry: "Try again" },
+    };
+    const { rerender } = render(<SelectInput {...props} loading />);
+    expect(screen.getAllByText("Loading options").length).toBeGreaterThan(0);
+
+    rerender(<SelectInput {...props} loading loadingText="Fetching" />);
+    expect(screen.getAllByText("Fetching").length).toBeGreaterThan(0);
+    expect(screen.queryByText("Loading options")).not.toBeInTheDocument();
+
+    const onRetry = jest.fn();
+    rerender(<SelectInput {...props} errorMessage="Unavailable" onRetry={onRetry} />);
+    fireEvent.click(screen.getByRole("combobox"));
+    fireEvent.click(screen.getByRole("button", { name: "Try again" }));
+    expect(onRetry).toHaveBeenCalledTimes(1);
+
+    rerender(
+      <SelectInput {...props} errorMessage="Unavailable" onRetry={onRetry} retryText="Reload" />,
+    );
+    expect(screen.getByRole("button", { name: "Reload" })).toBeInTheDocument();
+  });
+
   test("render the SelectInput component (legacy usage)", () => {
     const menuItems = [
       { label: "label 1", value: "label1" },

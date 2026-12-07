@@ -263,11 +263,17 @@ See the **Storybook** (`npm run storybook`) for interactive examples of every co
 
 ### Async states in data-driven forms
 
-`SelectInput`, `RadioGroup`, `Tabs`, `DropDownMenu` and the calendar pickers share
-the same optional async contract: `loading`, `loadingText`, `errorMessage`,
-`emptyText`, `onRetry` and `retryText`. The resolved state always follows
-`loading > error > empty > content`; while loading, interactions are blocked and
-the control is marked `aria-busy`.
+`SelectInput`, `RadioGroup`, `Tabs` and `DropDownMenu` support optional async
+props: `loading`, `loadingText`, `errorMessage`, `emptyText`, `onRetry` and
+`retryText`. Their shared state resolver follows `loading > error > empty > content`.
+Calendar input pickers support `loading` and `loadingText`, but do not expose
+empty/retry states. While a picker is loading, opening its calendar is blocked
+and the input is marked `aria-busy`.
+
+For translated SelectInput defaults, pass
+`labels={{ loading: "Loading options…", retry: "Try again" }}`.
+Explicit `loadingText` and `retryText` take precedence over `labels`;
+existing Persian defaults remain unchanged.
 
 ```tsx
 <RadioGroup

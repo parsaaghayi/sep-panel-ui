@@ -17,6 +17,12 @@ export { default as Progressbar } from "./Progressbar";
 export { default as ProgressTracker } from "./ProgressTracker";
 export { default as RadioGroup } from "./RadioGroup";
 export { default as SelectInput } from "./SelectInput";
+export { defaultSelectInputLabels } from "./SelectInput/SelectInput";
+export type {
+  SelectInputLabels,
+  SelectInputPropsType,
+  SelectOptionType,
+} from "./SelectInput/SelectInput";
 export { default as Spinner } from "./Spinner";
 export { default as Tabs } from "./Tabs";
 export { default as Toggle } from "./Toggle";

@@ -7,6 +7,20 @@ type optionType = {
   value: string | number;
 };
 
+export type { optionType as SelectOptionType };
+
+export type SelectInputLabels = {
+  /** Default text announced while `loading` is true. */
+  loading: string;
+  /** Default retry action label in the error state. */
+  retry: string;
+};
+
+export const defaultSelectInputLabels: SelectInputLabels = {
+  loading: "در حال بارگذاری...",
+  retry: "تلاش مجدد",
+};
+
 type DropdownPositionType =
   | "auto"
   | "bottom"
@@ -16,7 +30,7 @@ type DropdownPositionType =
   | "top-start"
   | "top-end";
 
-type SelectInputPropsType = {
+export type SelectInputPropsType = {
   label?: string;
   iconSrc?: string;
   placeHolder?: string;
@@ -34,6 +48,11 @@ type SelectInputPropsType = {
   emptyText?: string;
   onRetry?: () => void;
   retryText?: string;
+  /**
+   * Override the built-in default strings. `loadingText` and `retryText` still
+   * win over these values, so existing callers keep working unchanged.
+   */
+  labels?: Partial<SelectInputLabels>;
   id?: string;
   "aria-label"?: string;
   "aria-labelledby"?: string;
@@ -62,6 +81,7 @@ const SelectInput: React.FC<SelectInputPropsType> = ({
   emptyText,
   onRetry,
   retryText,
+  labels,
   id,
   "aria-label": ariaLabel,
   "aria-labelledby": ariaLabelledBy,
@@ -94,6 +114,7 @@ const SelectInput: React.FC<SelectInputPropsType> = ({
     retryText,
     isEmpty: menuItems.length === 0,
     disabled,
+    defaultLoadingText: labels?.loading ?? defaultSelectInputLabels.loading,
   });
 
   const isLoading = asyncState.isLoading;
@@ -424,7 +445,7 @@ const SelectInput: React.FC<SelectInputPropsType> = ({
                 className="selectInput-menu-retryButton"
                 onClick={onRetry}
               >
-                {retryText ?? "تلاش مجدد"}
+                {retryText ?? labels?.retry ?? defaultSelectInputLabels.retry}
               </button>
             </div>
           ) : null}

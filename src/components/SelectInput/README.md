@@ -14,6 +14,28 @@
 - ✅ حالت‌های async اختیاری: loading / error / empty + دکمه retry
 - ✅ سازگار با accessibility (combobox/listbox/option، `aria-busy`، پیام وضعیت با `role="status"`)
 
+## ترجمه متن‌های پیش‌فرض
+
+با `labels?: Partial<SelectInputLabels>` می‌توانید متن بارگذاری و تلاش مجدد را
+ترجمه کنید. مقدارهای پیش‌فرض فارسی بدون تغییر باقی می‌مانند. `loadingText` و
+`retryText` نسبت به `labels.loading` و `labels.retry` اولویت دارند؛ متن خطا،
+حالت خالی و placeholder همچنان توسط مصرف‌کننده تعیین می‌شود.
+
+```tsx
+<SelectInput
+  label="Country"
+  menuItems={countries}
+  selectedOption={selectedCountry}
+  setSelectedOption={setSelectedCountry}
+  onChange={handleCountryChange}
+  loading={isFetching}
+  labels={{ loading: "Loading countries…", retry: "Try again" }}
+/>
+```
+
+نوع‌های `SelectInputPropsType`، `SelectOptionType` و `SelectInputLabels` و مقدار
+`defaultSelectInputLabels` از ورودی اصلی پکیج export می‌شوند.
+
 ## نحوه استفاده
 
 ```tsx
