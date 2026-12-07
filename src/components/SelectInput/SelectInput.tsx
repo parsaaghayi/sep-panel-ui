@@ -1,4 +1,4 @@
-import React, { useState, useRef, useEffect } from "react";
+import React, { useState, useRef, useEffect, useId } from "react";
 import "./style.css";
 
 type optionType = {
@@ -27,6 +27,17 @@ type SelectInputPropsType = {
   setSelectedOption: React.Dispatch<React.SetStateAction<optionType | null>>;
   onChange: (option: optionType | null) => void;
   dropdownPosition?: DropdownPositionType;
+  loading?: boolean;
+  loadingText?: string;
+  errorMessage?: string;
+  emptyText?: string;
+  onRetry?: () => void;
+  retryText?: string;
+  id?: string;
+  "aria-label"?: string;
+  "aria-labelledby"?: string;
+  "aria-describedby"?: string;
+  "aria-invalid"?: React.AriaAttributes["aria-invalid"];
 };
 
 const MENU_ESTIMATED_BOTTOM_OFFSET = 70;
@@ -44,6 +55,17 @@ const SelectInput: React.FC<SelectInputPropsType> = ({
   setSelectedOption,
   onChange,
   dropdownPosition,
+  loading,
+  loadingText,
+  errorMessage,
+  emptyText,
+  onRetry,
+  retryText,
+  id,
+  "aria-label": ariaLabel,
+  "aria-labelledby": ariaLabelledBy,
+  "aria-describedby": ariaDescribedBy,
+  "aria-invalid": ariaInvalid,
 }) => {
   const [isOpen, setIsOpen] = useState<boolean>(false);
   const [highlightedIndex, setHighlightedIndex] = useState<number>(-1);
@@ -54,6 +76,33 @@ const SelectInput: React.FC<SelectInputPropsType> = ({
   const inputRef = useRef<HTMLDivElement>(null);
   const menuRef = useRef<HTMLDivElement>(null);
   const menuItemRefs = useRef<(HTMLDivElement | null)[]>([]);
+
+  const reactId = useId();
+  const baseId = id ?? `select-input-${reactId.replace(/:/g, "")}`;
+  const triggerId = baseId;
+  const listboxId = `${baseId}-listbox`;
+  const statusId = `${baseId}-status`;
+  const optionIdPrefix = `${baseId}-option-`;
+
+  const isLoading = !!loading;
+  const hasError = !isLoading && !!errorMessage;
+  const hasOptions = !isLoading && !hasError && menuItems.length > 0;
+  const showEmpty = !isLoading && !hasError && menuItems.length === 0 && emptyText != null;
+  const isSelectionBlocked = disabled || isLoading || hasError;
+  const selectableOptions = hasOptions ? menuItems : [];
+  const allSelectableCount = hasOptions ? selectableOptions.length + 1 : 0; // +1 for placeholder
+
+  const statusMessage = isLoading
+    ? (loadingText ?? "در حال بارگذاری...")
+    : hasError
+      ? errorMessage
+      : showEmpty
+        ? emptyText
+        : undefined;
+
+  const describedBy = [ariaDescribedBy, statusMessage ? statusId : undefined]
+    .filter(Boolean)
+    .join(" ") || undefined;
 
   function resolvePosition() {
     const requested = dropdownPosition ?? "bottom";
@@ -70,20 +119,23 @@ const SelectInput: React.FC<SelectInputPropsType> = ({
   }
 
   function openMenu() {
-    if (!disabled) {
-      if (!isOpen) {
-        resolvePosition();
-        // Set initial highlighted index when opening
+    if (disabled) return;
+    if (!isOpen) {
+      resolvePosition();
+      if (hasOptions) {
         const currentIndex = selectedOption
           ? menuItems.findIndex((item) => item.value === selectedOption.value)
           : -1;
         setHighlightedIndex(currentIndex >= 0 ? currentIndex + 1 : 0);
+      } else {
+        setHighlightedIndex(-1);
       }
-      setIsOpen(!isOpen);
     }
+    setIsOpen((prev) => !prev);
   }
 
   function setSelectedOptionValue(option: optionType) {
+    if (isSelectionBlocked) return;
     onChange(option);
     setIsOpen(false);
     setSelectedOption(option);
@@ -91,19 +143,13 @@ const SelectInput: React.FC<SelectInputPropsType> = ({
   }
 
   function setSelectedOptionValueToNull() {
+    if (isSelectionBlocked) return;
     onChange(null);
     setIsOpen(false);
     setSelectedOption(null);
     setHighlightedIndex(-1);
   }
 
-  // Get all menu items including placeholder
-  const allMenuItems = [
-    { label: placeHolder || "", value: null, isPlaceholder: true },
-    ...menuItems,
-  ];
-
-  // Handle keyboard navigation
   const handleKeyDown = (event: React.KeyboardEvent) => {
     if (disabled) return;
 
@@ -113,7 +159,7 @@ const SelectInput: React.FC<SelectInputPropsType> = ({
         event.preventDefault();
         if (!isOpen) {
           openMenu();
-        } else if (highlightedIndex >= 0) {
+        } else if (hasOptions && highlightedIndex >= 0) {
           if (highlightedIndex === 0) {
             setSelectedOptionValueToNull();
           } else {
@@ -126,9 +172,10 @@ const SelectInput: React.FC<SelectInputPropsType> = ({
         event.preventDefault();
         if (!isOpen) {
           openMenu();
-        } else {
+        } else if (hasOptions && allSelectableCount > 0) {
           setHighlightedIndex((prev) => {
-            const nextIndex = prev < allMenuItems.length - 1 ? prev + 1 : 0;
+            const safePrev = prev >= 0 && prev < allSelectableCount ? prev : -1;
+            const nextIndex = safePrev < allSelectableCount - 1 ? safePrev + 1 : 0;
             scrollToItem(nextIndex);
             return nextIndex;
           });
@@ -137,9 +184,10 @@ const SelectInput: React.FC<SelectInputPropsType> = ({
 
       case "ArrowUp":
         event.preventDefault();
-        if (isOpen) {
+        if (isOpen && hasOptions && allSelectableCount > 0) {
           setHighlightedIndex((prev) => {
-            const nextIndex = prev > 0 ? prev - 1 : allMenuItems.length - 1;
+            const safePrev = prev >= 0 && prev < allSelectableCount ? prev : 0;
+            const nextIndex = safePrev > 0 ? safePrev - 1 : allSelectableCount - 1;
             scrollToItem(nextIndex);
             return nextIndex;
           });
@@ -156,7 +204,7 @@ const SelectInput: React.FC<SelectInputPropsType> = ({
         break;
 
       case "Home":
-        if (isOpen) {
+        if (isOpen && hasOptions && allSelectableCount > 0) {
           event.preventDefault();
           setHighlightedIndex(0);
           scrollToItem(0);
@@ -164,11 +212,18 @@ const SelectInput: React.FC<SelectInputPropsType> = ({
         break;
 
       case "End":
-        if (isOpen) {
+        if (isOpen && hasOptions && allSelectableCount > 0) {
           event.preventDefault();
-          const lastIndex = allMenuItems.length - 1;
+          const lastIndex = allSelectableCount - 1;
           setHighlightedIndex(lastIndex);
           scrollToItem(lastIndex);
+        }
+        break;
+
+      case "Tab":
+        if (isOpen) {
+          setIsOpen(false);
+          setHighlightedIndex(-1);
         }
         break;
 
@@ -177,7 +232,6 @@ const SelectInput: React.FC<SelectInputPropsType> = ({
     }
   };
 
-  // Scroll to highlighted item
   const scrollToItem = (index: number) => {
     const itemRef = menuItemRefs.current[index];
     if (itemRef && menuRef.current) {
@@ -195,7 +249,6 @@ const SelectInput: React.FC<SelectInputPropsType> = ({
     }
   };
 
-  // Close menu when clicking outside
   useEffect(() => {
     function handleClickOutside(event: MouseEvent) {
       if (containerRef.current && !containerRef.current.contains(event.target as Node)) {
@@ -213,14 +266,29 @@ const SelectInput: React.FC<SelectInputPropsType> = ({
     };
   }, [isOpen]);
 
-  // Reset highlighted index when menu closes
   useEffect(() => {
     if (!isOpen) {
       setHighlightedIndex(-1);
-      // Reset refs array
       menuItemRefs.current = [];
+      return;
     }
-  }, [isOpen]);
+    if (!hasOptions) {
+      setHighlightedIndex(-1);
+      menuItemRefs.current = [];
+      return;
+    }
+    setHighlightedIndex((prev) => {
+      if (allSelectableCount <= 0) return -1;
+      if (prev < 0) return prev;
+      if (prev >= allSelectableCount) return allSelectableCount - 1;
+      return prev;
+    });
+  }, [isOpen, hasOptions, allSelectableCount]);
+
+  const activeDescendant =
+    isOpen && hasOptions && highlightedIndex >= 0 && highlightedIndex < allSelectableCount
+      ? `${optionIdPrefix}${highlightedIndex}`
+      : undefined;
 
   return (
     <div
@@ -241,6 +309,7 @@ const SelectInput: React.FC<SelectInputPropsType> = ({
       </div>
       <div
         ref={inputRef}
+        id={triggerId}
         className="selectInput-input"
         onClick={openMenu}
         onKeyDown={handleKeyDown}
@@ -248,8 +317,15 @@ const SelectInput: React.FC<SelectInputPropsType> = ({
         role="combobox"
         aria-expanded={isOpen}
         aria-haspopup="listbox"
-        aria-controls="selectInput-menu"
-        aria-label={label || placeHolder}
+        aria-controls={listboxId}
+        aria-activedescendant={activeDescendant}
+        aria-label={ariaLabel ?? (ariaLabelledBy ? undefined : (label || placeHolder))}
+        aria-labelledby={ariaLabelledBy}
+        aria-describedby={describedBy}
+        aria-invalid={ariaInvalid}
+        aria-busy={isLoading || undefined}
+        aria-disabled={disabled || undefined}
+        aria-required={required || undefined}
       >
         {iconSrc && <img src={iconSrc} alt="first icon for input" />}
         {selectedOption == null ? (
@@ -260,43 +336,92 @@ const SelectInput: React.FC<SelectInputPropsType> = ({
 
         <span className="selectInput-input-dropdownIcon"></span>
       </div>
-      {isOpen ? (
+
+      {statusMessage ? (
         <div
-          ref={menuRef}
-          className={`selectInput-menu ${resolvedPosition}`}
-          id="selectInput-menu"
-          role="listbox"
+          id={statusId}
+          className="selectInput-status sr-only"
+          role="status"
+          aria-live="polite"
+          aria-atomic="true"
         >
+          {statusMessage}
+        </div>
+      ) : null}
+
+      {isOpen ? (
+        <div ref={menuRef} className={`selectInput-menu ${resolvedPosition}`}>
           <div
-            ref={(el) => { menuItemRefs.current[0] = el; }}
-            className={`selectInput-menu-menuItem ${highlightedIndex === 0 ? "highlighted" : ""}`}
-            key={0}
-            onClick={() => setSelectedOptionValueToNull()}
-            onMouseEnter={() => setHighlightedIndex(0)}
-            role="option"
-            aria-selected={selectedOption === null}
+            id={listboxId}
+            role="listbox"
+            className={`selectInput-menu-list ${resolvedPosition}`}
+            aria-label={ariaLabel ?? (ariaLabelledBy ? undefined : (label || placeHolder))}
+            aria-labelledby={ariaLabelledBy}
+            aria-busy={isLoading || undefined}
           >
-            {placeHolder}
-          </div>
-          {menuItems.map((menuItem: optionType, key: number) => {
-            const itemIndex = key + 1;
-            const isSelected = selectedOption?.value === menuItem.value;
-            return (
-              <div
-                ref={(el) => { menuItemRefs.current[itemIndex] = el; }}
-                className={`selectInput-menu-menuItem ${
-                  highlightedIndex === itemIndex ? "highlighted" : ""
-                } ${isSelected ? "selected" : ""}`}
-                key={itemIndex}
-                onClick={() => setSelectedOptionValue(menuItem)}
-                onMouseEnter={() => setHighlightedIndex(itemIndex)}
-                role="option"
-                aria-selected={isSelected}
-              >
-                {menuItem.label}
+            {isLoading ? (
+              <div className="selectInput-menu-status" aria-disabled="true">
+                {loadingText ?? "در حال بارگذاری..."}
               </div>
-            );
-          })}
+            ) : hasError ? (
+              <div className="selectInput-menu-status selectInput-menu-status-error" aria-disabled="true">
+                {errorMessage}
+              </div>
+            ) : showEmpty ? (
+              <div className="selectInput-menu-status" aria-disabled="true">
+                {emptyText}
+              </div>
+            ) : (
+              <>
+                <div
+                  ref={(el) => {
+                    menuItemRefs.current[0] = el;
+                  }}
+                  id={`${optionIdPrefix}0`}
+                  className={`selectInput-menu-menuItem ${highlightedIndex === 0 ? "highlighted" : ""}`}
+                  onClick={() => setSelectedOptionValueToNull()}
+                  onMouseEnter={() => setHighlightedIndex(0)}
+                  role="option"
+                  aria-selected={selectedOption === null}
+                >
+                  {placeHolder}
+                </div>
+                {menuItems.map((menuItem: optionType, key: number) => {
+                  const itemIndex = key + 1;
+                  const isSelected = selectedOption?.value === menuItem.value;
+                  return (
+                    <div
+                      ref={(el) => {
+                        menuItemRefs.current[itemIndex] = el;
+                      }}
+                      id={`${optionIdPrefix}${itemIndex}`}
+                      className={`selectInput-menu-menuItem ${
+                        highlightedIndex === itemIndex ? "highlighted" : ""
+                      } ${isSelected ? "selected" : ""}`}
+                      key={itemIndex}
+                      onClick={() => setSelectedOptionValue(menuItem)}
+                      onMouseEnter={() => setHighlightedIndex(itemIndex)}
+                      role="option"
+                      aria-selected={isSelected}
+                    >
+                      {menuItem.label}
+                    </div>
+                  );
+                })}
+              </>
+            )}
+          </div>
+          {hasError && onRetry ? (
+            <div className="selectInput-menu-retryRow">
+              <button
+                type="button"
+                className="selectInput-menu-retryButton"
+                onClick={onRetry}
+              >
+                {retryText ?? "تلاش مجدد"}
+              </button>
+            </div>
+          ) : null}
         </div>
       ) : null}
     </div>

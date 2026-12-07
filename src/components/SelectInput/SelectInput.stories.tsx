@@ -173,3 +173,112 @@ export const withIcon: Story = {
     );
   },
 };
+
+export const loading: Story = {
+  render: () => {
+    const [selectedOption, setSelectedOption] = useState({ label: "گزینه ۱", value: 1 });
+    return (
+      <div style={{ width: "300px" }}>
+        <SelectInput
+          label="در حال بارگذاری"
+          placeHolder="انتخاب کنید"
+          menuItems={[]}
+          selectedOption={selectedOption}
+          setSelectedOption={setSelectedOption}
+          onChange={() => {}}
+          loading
+          loadingText="در حال دریافت گزینه‌ها..."
+        />
+      </div>
+    );
+  },
+};
+
+export const errorWithRetry: Story = {
+  render: () => {
+    const [selectedOption, setSelectedOption] = useState(null);
+    return (
+      <div style={{ width: "300px" }}>
+        <SelectInput
+          label="خطا"
+          placeHolder="انتخاب کنید"
+          menuItems={[]}
+          selectedOption={selectedOption}
+          setSelectedOption={setSelectedOption}
+          onChange={() => {}}
+          errorMessage="خطا در دریافت گزینه‌ها"
+          onRetry={() => console.log("retry")}
+          retryText="تلاش مجدد"
+        />
+      </div>
+    );
+  },
+};
+
+export const empty: Story = {
+  render: () => {
+    const [selectedOption, setSelectedOption] = useState(null);
+    return (
+      <div style={{ width: "300px" }}>
+        <SelectInput
+          label="خالی"
+          placeHolder="انتخاب کنید"
+          menuItems={[]}
+          selectedOption={selectedOption}
+          setSelectedOption={setSelectedOption}
+          onChange={() => {}}
+          emptyText="موردی یافت نشد"
+        />
+      </div>
+    );
+  },
+};
+
+export const loadingThenErrorPriority: Story = {
+  render: () => (
+    <div style={{ width: "300px" }}>
+      <SelectInput
+        label="اولویت بارگذاری"
+        placeHolder="انتخاب کنید"
+        menuItems={[{ label: "X", value: "x" }]}
+        selectedOption={null}
+        setSelectedOption={() => {}}
+        onChange={() => {}}
+        loading
+        loadingText="در حال بارگذاری..."
+        errorMessage="این نمایش داده نمی‌شود"
+      />
+    </div>
+  ),
+};
+
+export const multipleInstancesRtl: Story = {
+  render: () => {
+    const [a, setA] = useState(null);
+    const [b, setB] = useState({ label: "گزینه ۲", value: 2 });
+    return (
+      <div style={{ width: "320px", display: "flex", flexDirection: "column", gap: "16px" }} dir="rtl">
+        <SelectInput
+          id="first-select"
+          label="اولی"
+          placeHolder="انتخاب"
+          menuItems={menuItems}
+          selectedOption={a}
+          setSelectedOption={setA}
+          onChange={() => {}}
+        />
+        <SelectInput
+          id="second-select"
+          label="دومی (خطا)"
+          placeHolder="انتخاب"
+          menuItems={[]}
+          selectedOption={b}
+          setSelectedOption={setB}
+          onChange={() => {}}
+          errorMessage="خطای شبکه"
+          onRetry={() => console.log("retry-2")}
+        />
+      </div>
+    );
+  },
+};

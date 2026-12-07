@@ -1,25 +1,27 @@
 # SelectInput Component
 
-کامپوننت SelectInput برای انتخاب یک گزینه از میان لیست گزینه‌ها با پشتیبانی کامل از صفحه‌کلید، جهت RTL/LTR و موقعیت‌های مختلف منوی کشویی.
+کامپوننت SelectInput برای انتخاب یک گزینه از میان لیست گزینه‌ها با پشتیبانی کامل از صفحه‌کلید، جهت RTL/LTR، موقعیت‌های مختلف منو، و حالت‌های async (loading/error/empty/retry).
 
 ## ویژگی‌ها
 
-- ✅ پشتیبانی از RTL و LTR (موقعیت‌های start/end به صورت منطقی و بر اساس جهت پیاده شده‌اند)
-- ✅ موقعیت‌های مختلف منو: auto، bottom، top و ترکیب آن‌ها با start/end
-- ✅ پشتیبانی کامل از صفحه‌کلید (Enter، Space، ArrowUp/ArrowDown، Home، End، Escape)
+- ✅ پشتیبانی از RTL و LTR (موقعیت‌های start/end منطقی و بر اساس جهت صفحه)
+- ✅ موقعیت‌های مختلف منو: `auto`، `bottom`، `top` و ترکیب آن‌ها با `start/end`
+- ✅ پشتیبانی کامل از صفحه‌کلید (Enter، Space، ArrowUp/ArrowDown، Home، End، Escape، Tab)
 - ✅ بستن منو با کلیک بیرون از کامپوننت
 - ✅ حالت غیرفعال (disabled)
 - ✅ نمایش ستاره برای فیلد اجباری (required)
 - ✅ پشتیبانی از آیکون ورودی (iconSrc)
-- ✅ قابلیت‌های accessibility (role="combobox" / listbox / option)
+- ✅ حالت‌های async اختیاری: loading / error / empty + دکمه retry
+- ✅ سازگار با accessibility (combobox/listbox/option، `aria-busy`، پیام وضعیت با `role="status"`)
 
 ## نحوه استفاده
 
 ```tsx
+import { useState } from "react";
 import { SelectInput } from "@parsaaghayi/sep-panel-ui";
 
 function MyComponent() {
-  const [selectedOption, setSelectedOption] = useState(null);
+  const [selectedOption, setSelectedOption] = useState<{ label: string; value: string | number } | null>(null);
 
   return (
     <SelectInput
@@ -40,67 +42,86 @@ function MyComponent() {
 
 ## Props
 
-| Prop               | Type                                                                                   | Default      | Description                                                                 |
-| ------------------ | -------------------------------------------------------------------------------------- | ------------ | --------------------------------------------------------------------------- |
-| `label`            | `string`                                                                               | -            | برچسب فیلد                                                                  |
-| `iconSrc`          | `string`                                                                               | -            | مسیر آیکون نمایش داده شده در ابتدای ورودی                                   |
-| `placeHolder`      | `string`                                                                               | -            | متن راهنما؛ همچنین به عنوان اولین آیتم منو (پاک کردن انتخاب) نمایش داده می‌شود |
-| `className`        | `string`                                                                               | -            | کلاس سفارشی برای کانتینر                                                    |
-| `required`         | `boolean`                                                                              | `false`      | نمایش ستاره کنار برچسب برای فیلد اجباری                                     |
-| `menuItems`        | `{ label: string; value: string \| number }[]`                                         | -            | لیست گزینه‌ها (اجباری)                                                      |
-| `disabled`         | `boolean`                                                                              | `false`      | غیرفعال کردن کامپوننت                                                       |
-| `selectedOption`   | `{ label: string; value: string \| number } \| null`                                   | -            | گزینه انتخاب‌شده (اجباری)                                                   |
-| `setSelectedOption`| `React.Dispatch<React.SetStateAction<{ label: string; value: string \| number } \| null>>` | -            | setter وضعیت گزینه انتخاب‌شده (اجباری)                                      |
-| `onChange`         | `(option: { label: string; value: string \| number } \| null) => void`                 | -            | تابعی که هنگام انتخاب یا پاک کردن گزینه فراخوانی می‌شود (اجباری)            |
-| `dropdownPosition` | `"auto" \| "bottom" \| "bottom-start" \| "bottom-end" \| "top" \| "top-start" \| "top-end"` | `"bottom"`   | موقعیت باز شدن منوی کشویی                                                   |
+| Prop | Type | Default | Description |
+| --- | --- | --- | --- |
+| `label` | `string` | - | برچسب فیلد |
+| `iconSrc` | `string` | - | آیکون ابتدای ورودی |
+| `placeHolder` | `string` | - | متن راهنما؛ و اولین آیتم منو برای پاک کردن انتخاب |
+| `className` | `string` | - | کلاس سفارشی کانتینر |
+| `required` | `boolean` | `false` | نمایش ستاره اجباری |
+| `menuItems` | `{ label: string; value: string \| number }[]` | - | لیست گزینه‌ها (اجباری) |
+| `disabled` | `boolean` | `false` | غیرفعال کردن کامپوننت (اولویت بالاتر از حالت‌های async) |
+| `selectedOption` | `{ label: string; value: string \| number } \| null` | - | گزینه انتخاب‌شده (controlled) |
+| `setSelectedOption` | `React.Dispatch<React.SetStateAction<{ label: string; value: string \| number } \| null>>` | - | setter وضعیت انتخاب (controlled) |
+| `onChange` | `(option: { label: string; value: string \| number } \| null) => void` | - | کال‌بک تغییر انتخاب/پاک کردن |
+| `dropdownPosition` | `"auto" \| "bottom" \| "bottom-start" \| "bottom-end" \| "top" \| "top-start" \| "top-end"` | `"bottom"` | موقعیت منوی کشویی |
+| `loading` | `boolean` | `false` | نمایش حالت بارگذاری (اولویت بالاتر از error/options/empty) |
+| `loadingText` | `string` | `"در حال بارگذاری..."` | متن حالت بارگذاری |
+| `errorMessage` | `string` | - | پیام خطا (وقتی `loading` نیست) |
+| `emptyText` | `string` | - | پیام خالی بودن؛ فقط وقتی داده شود و گزینه‌ای نباشد نمایش داده می‌شود |
+| `onRetry` | `() => void` | - | کال‌بک دکمه تلاش مجدد (فقط در حالت خطا؛ خودکامپوننت fetch/retry خودکار ندارد) |
+| `retryText` | `string` | `"تلاش مجدد"` | متن دکمه تلاش مجدد |
+| `id` | `string` | auto | شناسه پایه برای تولید idهای پایدار (trigger/listbox/status/option) |
+| `aria-label` | `string` | - | لیبل دسترس‌پذیری برای combobox/listbox |
+| `aria-labelledby` | `string` | - | ارجاع لیبل خارجی |
+| `aria-describedby` | `string` | - | توضیح خارجی؛ با id پیام وضعیت داخلی ادغام می‌شود |
+| `aria-invalid` | `boolean \| "true" \| "false" \| "grammar" \| "spelling"` | - | مقدار `aria-invalid` روی combobox (خودکار برای خطای شبکه ست نمی‌شود) |
 
 ## مثال‌های استفاده
 
-### فارسی با موقعیت پیش‌فرض
+### حالت loading (با حفظ مقدار انتخاب‌شده)
 
 ```tsx
 <SelectInput
-  label="دسته‌بندی"
-  required
-  placeHolder="انتخاب دسته‌بندی"
-  menuItems={menuItems}
+  label="کاربر"
+  placeHolder="انتخاب کنید"
+  menuItems={[]}
   selectedOption={selectedOption}
   setSelectedOption={setSelectedOption}
-  onChange={(option) => console.log("select", option)}
+  onChange={setSelectedOption}
+  loading
+  loadingText="در حال دریافت گزینه‌ها..."
 />
 ```
 
-### منوی باز شونده به سمت بالا
+### حالت خطا + retry
 
 ```tsx
 <SelectInput
-  label="بالای فیلد (top-start)"
-  dropdownPosition="top-start"
-  placeHolder="مکان منو"
-  menuItems={menuItems}
+  label="کاربر"
+  placeHolder="انتخاب کنید"
+  menuItems={[]}
   selectedOption={selectedOption}
   setSelectedOption={setSelectedOption}
-  onChange={(option) => console.log("select", option)}
+  onChange={setSelectedOption}
+  errorMessage="خطا در دریافت گزینه‌ها"
+  onRetry={refetch}
+  retryText="تلاش مجدد"
 />
 ```
 
-### غیرفعال و بدون برچسب
+### حالت empty
 
 ```tsx
 <SelectInput
-  disabled
-  placeHolder="غیرقابل انتخاب"
-  menuItems={menuItems}
+  label="کاربر"
+  placeHolder="انتخاب کنید"
+  menuItems={[]}
   selectedOption={selectedOption}
   setSelectedOption={setSelectedOption}
-  onChange={(option) => console.log("select", option)}
+  onChange={setSelectedOption}
+  emptyText="موردی یافت نشد"
 />
 ```
 
 ## نکات مهم
 
-1. `dropdownPosition` با مقدار `"auto"` بر اساس فضای خالی بالای ورودی، موقعیت `bottom` یا `top` را به صورت خودکار انتخاب می‌کند.
-2. مقادیر `start` و `end` منطقی هستند: در حالت RTL، `start` یعنی راست و `end` یعنی چپ؛ در حالت LTR برعکس.
-3. منوی کشویی با `calc(100% + 4px)` به ورودی چسبیده است و چه برچسب داشته باشد چه نداشته باشد، دقیقاً زیر ورودی باز می‌شود.
-4. اولین آیتم منو همیشه `placeHolder` است و با کلیک روی آن، انتخاب پاک می‌شود (`onChange(null)`).
-5. `onChange` و `setSelectedOption` هر دو باید ست شوند؛ `onChange` برای اطلاع‌رسانی به والد و `setSelectedOption` برای مدیریت state داخلی.
+1. این تغییرات backward-compatible هستند: اگر پراپ‌های جدید استفاده نشوند، رفتار قبلی حفظ می‌شود.
+2. اولویت نمایش داخل منو: `loading` > `error` > `options` > `empty`.
+3. وقتی `emptyText` داده نشده باشد و `menuItems` خالی باشد، رفتار قدیمی حفظ می‌شود (فقط آیتم placeholder نمایش داده می‌شود).
+4. در حالت `loading` یا `error` انتخاب/پاک‌کردن گزینه مسدود می‌شود، ولی مقدار انتخاب‌شده قبلی همچنان قابل مشاهده می‌ماند.
+5. `onRetry` فقط کال‌بک شما را صدا می‌زند؛ کامپوننت هیچ fetch/polling/retry خودکاری انجام نمی‌دهد.
+6. `id` اختیاری است و برای نمونه‌های متعدد، شناسه‌های داخلی (listbox/status/option) به‌صورت پایدار و یکتا ساخته می‌شوند.
+7. مقدار `0` عددی یک مقدار معتبر است و مثل placeholder/null رفتار نمی‌شود.
+8. `dropdownPosition="auto"` بر اساس فضای موجود بالا/پایین، `bottom` یا `top` را انتخاب می‌کند.
+9. مقادیر `start/end` منطقی هستند (در RTL، `start` = راست و `end` = چپ).
