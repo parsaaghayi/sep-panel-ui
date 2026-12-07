@@ -27,7 +27,8 @@ export type UseFocusTrapOptions = {
 
 function getFocusable(container: HTMLElement): HTMLElement[] {
   return Array.from(container.querySelectorAll<HTMLElement>(FOCUSABLE_SELECTOR)).filter(
-    (element) => !element.hasAttribute("disabled") && element.getAttribute("aria-hidden") !== "true",
+    (element) =>
+      !element.hasAttribute("disabled") && element.getAttribute("aria-hidden") !== "true",
   );
 }
 
@@ -98,16 +99,12 @@ export function useFocusTrap<T extends HTMLElement>(
       }
     };
 
-    // Defer initial focus so the dialog content is mounted and measurable.
-    const frame =
-      typeof requestAnimationFrame === "function"
-        ? requestAnimationFrame(focusInitial)
-        : (focusInitial(), 0);
+    // The effect runs after mount, so the content is already measurable.
+    focusInitial();
 
     document.addEventListener("keydown", handleKeyDown, true);
 
     return () => {
-      if (typeof cancelAnimationFrame === "function") cancelAnimationFrame(frame);
       document.removeEventListener("keydown", handleKeyDown, true);
       const restoreTarget = returnFocusRef?.current ?? previouslyFocused;
       if (restoreTarget && typeof restoreTarget.focus === "function") {

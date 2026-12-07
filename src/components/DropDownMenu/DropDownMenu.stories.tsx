@@ -36,12 +36,7 @@ const menuItems = (
 function Demo() {
   const [isOpen, setIsOpen] = useState(false);
   return (
-    <DropDownMenu
-      label="منوی کشویی"
-      isOpen={isOpen}
-      setIsOpen={setIsOpen}
-      openningDirection="end"
-    >
+    <DropDownMenu label="منوی کشویی" isOpen={isOpen} setIsOpen={setIsOpen} openningDirection="end">
       {menuItems}
     </DropDownMenu>
   );
@@ -82,4 +77,58 @@ export const disabled: Story = {
 
 export const interactive: Story = {
   render: () => <Demo />,
+};
+
+export const asyncStates: Story = {
+  render: () => {
+    const [isOpen, setIsOpen] = useState(true);
+    return (
+      <DropDownMenu
+        label="شهرها"
+        isOpen={isOpen}
+        setIsOpen={setIsOpen}
+        openningDirection="start"
+        loading
+        loadingText="در حال دریافت شهرها..."
+      >
+        {menuItems}
+      </DropDownMenu>
+    );
+  },
+};
+
+export const errorWithRetry: Story = {
+  render: () => {
+    const [isOpen, setIsOpen] = useState(true);
+    return (
+      <DropDownMenu
+        label="شهرها"
+        isOpen={isOpen}
+        setIsOpen={setIsOpen}
+        openningDirection="start"
+        errorMessage="دریافت شهرها ناموفق بود."
+        onRetry={() => alert("retry")}
+      >
+        {menuItems}
+      </DropDownMenu>
+    );
+  },
+};
+
+export const empty: Story = {
+  render: () => {
+    const [isOpen, setIsOpen] = useState(true);
+    return (
+      <DropDownMenu
+        label="شهرها"
+        isOpen={isOpen}
+        setIsOpen={setIsOpen}
+        openningDirection="start"
+        isEmpty
+        emptyText="شهری یافت نشد."
+      >
+        {menuItems}
+      </DropDownMenu>
+    );
+  },
 };

@@ -21,3 +21,12 @@ export { default as Spinner } from "./Spinner";
 export { default as Tabs } from "./Tabs";
 export { default as Toggle } from "./Toggle";
 export { default as TextField } from "./TextField";
+
+export { getPageItems, defaultPaginationLabels } from "./Pagination";
+export type { DropDownMenuPropsType } from "./DropDownMenu/DropDownMenu";
+export type { FieldStatusKind, FieldStatusPropsType } from "./FieldStatus/FieldStatus";
+export type { FormFieldControlProps, FormFieldPropsType } from "./FormField/FormField";
+export type { ModalPropsType } from "./Modal/Modal";
+export type { PageItem, PaginationLabels, PaginationPropsType } from "./Pagination/Pagination";
+export type { SpinnerColor, SpinnerPropsType, SpinnerSize } from "./Spinner/Spinner";
+export type { TabsPropsType } from "./Tabs/Tabs";

@@ -1,15 +1,17 @@
 # DropDownMenu Component
 
-کامپوننت DropDownMenu یک منوی کشویی کنترل‌شده (controlled) است که محتوای دلخواه را زیر یک دکمه نمایش می‌دهد و از جهت‌های منطقی start/end برای باز شدن پشتیبانی می‌کند.
+منوی کشویی کنترل‌شده که محتوای دلخواه را زیر یک دکمه نمایش می‌دهد و از جهت‌های منطقی `start`/`end` برای باز شدن پشتیبانی می‌کند.
 
 ## ویژگی‌ها
 
-- ✅ کامپوننت کنترل‌شده (isOpen/setIsOpen)
-- ✅ باز شدن منو در جهت منطقی start یا end (بر اساس جهت RTL/LTR)
-- ✅ انیمیشن باز و بسته شدن منو
-- ✅ حالت غیرفعال (disabled)
-- ✅ قابلیت قرار دادن هر محتوای دلخواه در بدنه منو (children)
-- ✅ طراحی مطابق با UI Kit
+- ✅ کامپوننت کنترل‌شده (`isOpen` / `setIsOpen`)
+- ✅ تریگر واقعی `<button>` با `aria-expanded` و `aria-controls`
+- ✅ بستن با `Escape` (و بازگشت فوکوس به تریگر)
+- ✅ بستن با کلیک بیرون
+- ✅ باز شدن در جهت منطقی `start` یا `end` (سازگار با RTL/LTR)
+- ✅ حالت‌های async: `loading`، `errorMessage`، `emptyText` و `onRetry`
+- ✅ حالت غیرفعال (`disabled`)
+- ✅ محتوای دلخواه در بدنه (`children`)
 
 ## نحوه استفاده
 
@@ -20,12 +22,7 @@ function MyComponent() {
   const [isOpen, setIsOpen] = useState(false);
 
   return (
-    <DropDownMenu
-      label="منوی کشویی"
-      isOpen={isOpen}
-      setIsOpen={setIsOpen}
-      openningDirection="end"
-    >
+    <DropDownMenu label="منوی کشویی" isOpen={isOpen} setIsOpen={setIsOpen} openningDirection="end">
       <ul>
         <li>گزینه اول</li>
         <li>گزینه دوم</li>
@@ -38,60 +35,50 @@ function MyComponent() {
 
 ## Props
 
-| Prop               | Type                                        | Default | Description                                   |
-| ------------------ | ------------------------------------------- | ------- | --------------------------------------------- |
-| `label`            | `string`                                    | -       | برچسب دکمه (اجباری)                           |
-| `isOpen`           | `boolean`                                   | -       | وضعیت باز بودن منو (اجباری)                   |
-| `setIsOpen`        | `React.Dispatch<React.SetStateAction<boolean>>` | -    | setter وضعیت باز بودن منو (اجباری)            |
-| `disabled`         | `boolean`                                   | `false` | غیرفعال کردن دکمه                             |
-| `openningDirection`| `"start" \| "end"`                          | -       | جهت باز شدن منو (اجباری)                      |
-| `children`         | `ReactElement`                              | -       | محتوای منو (اجباری)                           |
+| Prop                  | Type                                            | Default       | Description                                    |
+| --------------------- | ----------------------------------------------- | ------------- | ---------------------------------------------- |
+| `label`               | `string`                                        | -             | متن دکمه تریگر (اجباری)                        |
+| `isOpen`              | `boolean`                                       | -             | وضعیت باز بودن منو (اجباری)                    |
+| `setIsOpen`           | `React.Dispatch<React.SetStateAction<boolean>>` | -             | setter وضعیت (اجباری)                          |
+| `openningDirection`   | `"start" \| "end"`                              | -             | جهت باز شدن منو (اجباری)                       |
+| `children`            | `ReactElement`                                  | -             | محتوای بدنه (اجباری)                           |
+| `disabled`            | `boolean`                                       | `false`       | غیرفعال کردن تریگر                             |
+| `id`                  | `string`                                        | خودکار        | id پایه برای `trigger`/`body`                  |
+| `aria-label`          | `string`                                        | -             | نام دسترس‌پذیر جایگزین برای تریگر              |
+| `closeOnEscape`       | `boolean`                                       | `true`        | بستن با Escape                                 |
+| `closeOnOutsideClick` | `boolean`                                       | `true`        | بستن با کلیک بیرون                             |
+| `loading`             | `boolean`                                       | `false`       | نمایش وضعیت بارگذاری به‌جای محتوا              |
+| `loadingText`         | `string`                                        | -             | متن حالت بارگذاری                              |
+| `errorMessage`        | `string`                                        | -             | نمایش خطا به‌جای محتوا؛ اولویت بالاتر از empty |
+| `emptyText`           | `string`                                        | -             | متن حالت خالی (وقتی `isEmpty` true است)        |
+| `isEmpty`             | `boolean`                                       | `false`       | اعلام خالی بودن داده برای نمایش `emptyText`    |
+| `onRetry`             | `() => void`                                    | -             | دکمه تلاش مجدد در حالت خطا                     |
+| `retryText`           | `string`                                        | `"تلاش مجدد"` | برچسب دکمه تلاش مجدد                           |
 
-## مثال‌های استفاده
+## حالت‌های async
 
-### باز شدن به سمت end (در RTL: چپ)
-
-```tsx
-<DropDownMenu
-  label="title"
-  isOpen={isOpen}
-  setIsOpen={setIsOpen}
-  openningDirection="end"
->
-  {menuItems}
-</DropDownMenu>
-```
-
-### باز شدن به سمت start (در RTL: راست)
+اولویت نمایش: `loading > error > content > empty`. در حالت `loading` و `error` تریگر همچنان قابل بستن است اما محتوا نمایش داده نمی‌شود.
 
 ```tsx
 <DropDownMenu
-  label="title"
+  label="شهرها"
   isOpen={isOpen}
   setIsOpen={setIsOpen}
   openningDirection="start"
+  loading={isLoading}
+  loadingText="در حال دریافت شهرها..."
+  errorMessage={error}
+  onRetry={refetch}
+  isEmpty={cities.length === 0}
+  emptyText="شهری یافت نشد."
 >
-  {menuItems}
+  <CityList cities={cities} />
 </DropDownMenu>
 ```
 
-### غیرفعال
+## نکات دسترس‌پذیری
 
-```tsx
-<DropDownMenu
-  label="title"
-  isOpen={false}
-  setIsOpen={setIsOpen}
-  openningDirection="end"
-  disabled
->
-  {menuItems}
-</DropDownMenu>
-```
-
-## نکات مهم
-
-1. `openningDirection` فقط مقادیر منطقی `"start"` و `"end"` را می‌پذیرد (نه right/left). در حالت RTL، `start` یعنی راست و `end` یعنی چپ؛ در حالت LTR برعکس.
-2. این کامپوننت کنترل‌شده است؛ وضعیت باز/بسته بودن باید توسط والد با `isOpen` و `setIsOpen` مدیریت شود.
-3. `children` باید یک عنصر React واحد باشد (ReactElement).
-4. بستن منو با انیمیشن حدود ۲۰۰ میلی‌ثانیه طول می‌کشد و `setIsOpen(false)` پس از آن فراخوانی می‌شود.
+- تریگر یک `<button type="button">` واقعی است و با Space/Enter باز/بسته می‌شود.
+- `aria-expanded` وضعیت باز بودن را اعلام می‌کند و `aria-controls` در حالت باز به بدنه اشاره می‌کند.
+- با `Escape` منو بسته می‌شود و فوکوس به تریگر برمی‌گردد.
+- آیکون فلش `aria-hidden` است و نام تریگر را آلوده نمی‌کند.

@@ -13,16 +13,31 @@
   gap: 16px;
 }
 .tabs-container .tab {
-  padding-bottom: 8px;
+  padding: 0 0 8px 0;
+  border: none;
   border-bottom: 2px solid #ebecf0;
+  background: transparent;
   color: var(--neutral-light-n-500, #42526e);
   text-align: start;
+  font-family: inherit;
   font-size: 14px;
   font-style: normal;
   font-weight: 600;
   line-height: 16px;
   z-index: 1;
   cursor: pointer;
+}
+.tabs-container .tab:focus-visible {
+  outline: 2px solid var(--Blue-B400, #0052cc);
+  outline-offset: 2px;
+  border-radius: 2px;
+}
+.tabs-container .tab.disabled {
+  color: var(--neutral-light-n-70, #a5adba);
+  cursor: default;
+}
+.tabs-container .tab.disabled:hover {
+  color: var(--neutral-light-n-70, #a5adba);
 }
 .tabs-container .tab:hover {
   color: var(--Blue-B400, #0052cc);
@@ -46,4 +61,16 @@
   height: 2px;
   border-radius: 1px;
   background: var(--neutral-light-n-30, #ebecf0);
+}
+
+.tabs-panel {
+  width: 100%;
+  padding-top: 12px;
+  outline: none;
+}
+
+.tabs-panel:focus-visible {
+  outline: 2px solid var(--Blue-B400, #0052cc);
+  outline-offset: 2px;
+  border-radius: 2px;
 }

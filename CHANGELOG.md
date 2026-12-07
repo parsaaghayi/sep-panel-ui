@@ -9,6 +9,35 @@ fixes or internal refactors as patch releases.
 
 ## [Unreleased]
 
+## [0.12.0] - 2026-12-07
+
+Accessibility release for the four interactive components that previously only
+rendered decorative markup. All changes are additive and keep existing props
+working.
+
+### Added
+
+- `Modal`: `role="dialog"`, `aria-modal`, focus trap with focus restore, Escape
+  to close, background scroll lock, optional `portal`, `onClose`, `closeOnEscape`,
+  `disableClose`, `id`, `aria-label`/`aria-describedby`, and submit/cancel
+  loading and disabled states.
+- `Tabs`: `tablist`/`tab`/`tabpanel` semantics, roving tabindex, ArrowLeft/Right
+  (RTL-aware), Home/End, `disabledTabs`, optional `panels`, `ariaLabel`.
+- `Pagination`: real `<button>` controls, `aria-current="page"`, navigation
+  landmark, labelled controls, `loading`/`disabled` states, localisable
+  `labels`, and an exported `getPageItems` helper.
+- `DropDownMenu`: real trigger button with `aria-expanded`/`aria-controls`,
+  Escape and outside-click closing, focus restore, and loading/error/empty/
+  retry states.
+- Accessibility tooling: `jest-axe` assertions in `src/a11y.test.tsx` and the
+  `@storybook/addon-a11y` panel.
+- Type exports for the updated components.
+
+### Changed
+
+- `Modal` no longer schedules an extra `setShowModal(false)` after 300 ms.
+- `Pagination` page-window logic moved into the pure `getPageItems` function.
+
 ## [0.11.0] - 2026-12-07
 
 Shared accessiblity and async-state infrastructure. Everything in this release
@@ -39,6 +68,7 @@ is additive: no existing prop, export, or DOM contract was changed.
 - Priority order for SelectInput states: loading > error > options > empty.
 - Keyboard navigation and an accessible retry action for the error state.
 
-[Unreleased]: https://github.com/parsaaghayi/sep-panel-ui/compare/v0.11.0...HEAD
+[Unreleased]: https://github.com/parsaaghayi/sep-panel-ui/compare/v0.12.0...HEAD
+[0.12.0]: https://github.com/parsaaghayi/sep-panel-ui/compare/v0.11.0...v0.12.0
 [0.11.0]: https://github.com/parsaaghayi/sep-panel-ui/compare/v0.10.0...v0.11.0
 [0.10.0]: https://github.com/parsaaghayi/sep-panel-ui/releases/tag/v0.10.0

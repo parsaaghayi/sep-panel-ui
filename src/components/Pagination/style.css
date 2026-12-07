@@ -11,14 +11,27 @@
   justify-content: center;
   align-items: center;
   gap: 10px;
+  border: none;
   border-radius: 3px;
   background: var(--neutral-light-no-1, rgba(255, 255, 255, 0));
   color: var(--neutral-light-n-500, #42526e);
+  font-family: inherit;
   font-size: 14px;
   font-style: normal;
   font-weight: 400;
   line-height: 20px;
   cursor: pointer;
+}
+.paginationParent .paginationNumber:focus-visible,
+.paginationParent .prev:focus-visible,
+.paginationParent .next:focus-visible,
+.paginationGotoButton:focus-visible,
+.paginationGotoInput:focus-visible {
+  outline: 2px solid var(--Blue-B400, #0052cc);
+  outline-offset: 2px;
+}
+.paginationParent .paginationNumber:disabled {
+  cursor: default;
 }
 .paginationParent .paginationNumber:hover {
   background: var(--neutral-light-alpha-n-30-a, rgba(9, 30, 66, 0.08));
@@ -60,10 +73,16 @@
   display: flex;
   width: 32px;
   height: 32px;
+  padding: 0;
+  border: none;
   justify-content: center;
   align-items: center;
   background: var(--neutral-light-no-1, rgba(255, 255, 255, 0));
   cursor: pointer;
+}
+.paginationParent .prev:disabled,
+.paginationParent .next:disabled {
+  cursor: default;
 }
 .paginationParent .prev img,
 .paginationParent .next img {
@@ -88,6 +107,19 @@
   border-radius: 8px;
   padding: 4px 8px;
   box-shadow: 0 1px 2px rgba(9, 30, 66, 0.04);
+}
+
+.paginationGotoLabel,
+.pagination-status.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
 }
 
 .paginationGotoInput {

@@ -1,81 +1,61 @@
 # Tabs Component
 
-کامپوننت Tabs برای نمایش تب‌های ناوبری با قابلیت انتخاب تب فعال، مناسب برای دسته‌بندی محتوا در پنل‌های مدیریتی است.
+نوار تب با معنای کامل ARIA، ناوبری کیبوردی و پشتیبانی RTL/LTR.
 
 ## ویژگی‌ها
 
-- ✅ نمایش تعداد دلخواه تب با عناوین سفارشی
-- ✅ پشتیبانی از RTL و LTR (متن‌های فارسی و انگلیسی)
-- ✅ تب فعال با استایل متمایز و خط زیرین (border)
-- ✅ کاملاً کنترل‌شده (controlled) — تب فعال از طریق prop تعیین می‌شود
-- ✅ طراحی مطابق با UI Kit
+- ✅ `role="tablist"` / `role="tab"` / `role="tabpanel"`
+- ✅ `aria-selected` و roving `tabIndex`
+- ✅ ArrowLeft/ArrowRight جهت‌آگاه (RTL و LTR)
+- ✅ Home/End برای پرش به اولین/آخرین تب
+- ✅ تب‌های غیرفعال با `disabledTabs`
+- ✅ پنل اختیاری با `panels` بدون تغییر DOM در حالت قبلی
+- ✅ ناوبری با Tab بین نوار تب و پنل
 
-## نحوه استفاده
+## Props
+
+| Prop             | Type                          | Default | Description                                                  |
+| ---------------- | ----------------------------- | ------- | ------------------------------------------------------------ |
+| `tabTitles`      | `string[]`                    | -       | عنوان تب‌ها (اجباری)                                         |
+| `selectedTab`    | `number`                      | -       | اندیس تب فعال (اجباری)                                       |
+| `setSelectedTab` | `(tabNumber: number) => void` | -       | تغییر تب فعال (اجباری)                                       |
+| `direction`      | `"rtl" \| "ltr"`              | `"rtl"` | جهت حرکت کلیدهای جهت‌دار                                     |
+| `ariaLabel`      | `string`                      | -       | نام دسترس‌پذیر tablist                                       |
+| `disabledTabs`   | `number[]`                    | `[]`    | اندیس تب‌های غیرقابل انتخاب                                  |
+| `panels`         | `ReactNode[]`                 | -       | محتوای پنل هر تب؛ در صورت وجود `role="tabpanel"` رندر می‌شود |
+| `id`             | `string`                      | خودکار  | id پایه برای `tab`/`tabpanel`                                |
+| `className`      | `string`                      | -       | کلاس سفارشی                                                  |
+
+## مثال پایه (سازگار با نسخه‌های قبلی)
 
 ```tsx
 import { Tabs } from "@parsaaghayi/sep-panel-ui";
 
-function MyComponent() {
-  const [selectedTab, setSelectedTab] = useState(0);
-
-  return (
-    <Tabs
-      tabTitles={["عمومی", "جزئیات", "تنظیمات"]}
-      selectedTab={selectedTab}
-      setSelectedTab={setSelectedTab}
-    />
-  );
-}
-```
-
-## Props
-
-| Prop            | Type                        | Default | Description                                        |
-| --------------- | --------------------------- | ------- | -------------------------------------------------- |
-| `tabTitles`     | `string[]`                  | -       | آرایه‌ای از عناوین تب‌ها (اجباری)                  |
-| `selectedTab`   | `number`                    | -       | ایندکس تب فعال (از صفر شروع می‌شود) (اجباری)       |
-| `setSelectedTab`| `(tabNumber: number) => void` | -     | تابع تغییر تب فعال که ایندکس تب کلیک‌شده را دریافت می‌کند (اجباری) |
-
-## مثال‌های استفاده
-
-### تب‌های فارسی
-
-```tsx
 const [selectedTab, setSelectedTab] = useState(0);
 
 <Tabs
-  tabTitles={["عمومی", "جزئیات", "تنظیمات", "پیشرفته"]}
+  tabTitles={["عمومی", "جزئیات", "تنظیمات"]}
   selectedTab={selectedTab}
   setSelectedTab={setSelectedTab}
 />;
 ```
 
-### تب‌های انگلیسی
+## مثال با پنل
 
 ```tsx
-const [selectedTab, setSelectedTab] = useState(0);
-
 <Tabs
-  tabTitles={["General", "Details", "Settings"]}
+  tabTitles={["General", "Details"]}
   selectedTab={selectedTab}
   setSelectedTab={setSelectedTab}
-/>;
+  direction="ltr"
+  panels={[<p key="g">General content</p>, <p key="d">Details content</p>]}
+/>
 ```
 
-### شروع با تب آخر
+## دسترس‌پذیری
 
-```tsx
-const [selectedTab, setSelectedTab] = useState(3);
-
-<Tabs
-  tabTitles={["عمومی", "جزئیات", "تنظیمات", "پیشرفته"]}
-  selectedTab={selectedTab}
-  setSelectedTab={setSelectedTab}
-/>;
-```
-
-## نکات مهم
-
-1. `selectedTab` ایندکس مبتنی بر صفر است؛ برای تب اول مقدار `0` را بدهید
-2. کامپوننت کنترل‌شده است و محتوای تب‌ها را خودتان باید در کنار آن نمایش دهید
-3. اگر `selectedTab` خارج از محدوده `tabTitles` باشد، هیچ تب‌ای فعال نمایش داده نمی‌شود
+- هر تب یک `<button role="tab">` واقعی است و با Space/Enter هم فعال می‌شود.
+- فقط تب فعال `tabIndex=0` دارد؛ بقیه `-1` هستند تا Tab از کل نوار عبور کند.
+- ArrowRight/ArrowLeft با `direction` هماهنگ هستند: در RTL، ArrowRight به تب قبلی می‌رود.
+- Home/End به ترتیب اولین و آخرین تب فعال را انتخاب می‌کنند.
+- تب‌های غیرفعال در ناوبری رد می‌شوند.

@@ -9,6 +9,9 @@ const meta: Meta<typeof Tabs> = {
     layout: "centered",
   },
   tags: ["autodocs"],
+  argTypes: {
+    direction: { control: { type: "radio" }, options: ["rtl", "ltr"] },
+  },
 };
 
 export default meta;
@@ -22,19 +25,21 @@ export const basic: Story = {
   },
 };
 
-export const Persian: Story = {
+export const withPanels: Story = {
   render: () => {
     const [selectedTab, setSelectedTab] = useState(0);
     return (
       <div style={{ width: "500px" }}>
         <Tabs
-          tabTitles={["عمومی", "جزئیات", "تنظیمات", "پیشرفته"]}
+          tabTitles={["عمومی", "جزئیات", "تنظیمات"]}
           selectedTab={selectedTab}
           setSelectedTab={setSelectedTab}
+          panels={[
+            <p key="general">محتوای تب عمومی</p>,
+            <p key="details">محتوای تب جزئیات</p>,
+            <p key="settings">محتوای تب تنظیمات</p>,
+          ]}
         />
-        <div style={{ padding: "16px 0", fontSize: "14px", color: "#42526e" }}>
-          تب فعال شماره {selectedTab + 1}
-        </div>
       </div>
     );
   },
@@ -46,13 +51,33 @@ export const English: Story = {
     return (
       <div style={{ width: "500px" }}>
         <Tabs
+          direction="ltr"
+          ariaLabel="Sections"
           tabTitles={["General", "Details", "Settings"]}
           selectedTab={selectedTab}
           setSelectedTab={setSelectedTab}
+          panels={[
+            <p key="general">General content</p>,
+            <p key="details">Details content</p>,
+            <p key="settings">Settings content</p>,
+          ]}
         />
-        <div style={{ padding: "16px 0", fontSize: "14px", color: "#42526e" }}>
-          Active tab: {selectedTab + 1}
-        </div>
+      </div>
+    );
+  },
+};
+
+export const disabledTab: Story = {
+  render: () => {
+    const [selectedTab, setSelectedTab] = useState(0);
+    return (
+      <div style={{ width: "500px" }}>
+        <Tabs
+          tabTitles={["عمومی", "جزئیات (غیرفعال)", "تنظیمات"]}
+          selectedTab={selectedTab}
+          setSelectedTab={setSelectedTab}
+          disabledTabs={[1]}
+        />
       </div>
     );
   },

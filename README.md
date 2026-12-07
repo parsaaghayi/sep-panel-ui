@@ -247,14 +247,14 @@ The library also ships the following UI components (non-calendar):
 | `Checkbox`        | Controlled checkbox with label and required indicator           |
 | `Toggle`          | On/off switch with disabled state                               |
 | `SelectInput`     | Dropdown select with async loading/error/empty and retry states |
-| `Modal`           | Overlay dialog with `warning`/`danger` variants                 |
-| `Tabs`            | Tab navigation                                                  |
+| `Modal`           | Accessible dialog with focus trap, Esc/backdrop close, portal   |
+| `Tabs`            | ARIA tabs with roving tabindex, arrow/Home/End, RTL/LTR         |
 | `Breadcrumb`      | Path breadcrumb                                                 |
-| `Pagination`      | Page navigation with RTL support                                |
+| `Pagination`      | Accessible page navigation, loading state, localisable labels   |
 | `RadioGroup`      | Radio button group                                              |
 | `Progressbar`     | Progress bar                                                    |
 | `ProgressTracker` | Step-based tracker                                              |
-| `DropDownMenu`    | Animated dropdown container                                     |
+| `DropDownMenu`    | Controlled dropdown with Esc/outside close and async states     |
 | `PageHeader`      | Page header with breadcrumb and action buttons                  |
 | `Avatar`          | User avatar with fallback image                                 |
 
@@ -314,13 +314,13 @@ error is present.
 
 The same primitives that power the components are exported for custom UI.
 
-| Hook                   | Purpose                                                              |
-| ---------------------- | -------------------------------------------------------------------- |
-| `useAsyncState`        | Normalises `loading > error > empty > content` from optional props    |
-| `useFocusTrap`         | Traps Tab/Shift+Tab, focuses the dialog and restores focus on close   |
-| `useClickOutside`      | Pointer/focus-out detection for popovers and menus, SSR-safe          |
-| `useControllableState` | Controlled/uncontrolled state with a single `onChange`                |
-| `usePopoverPosition`   | Flip/shift floating panels with viewport padding and RTL start/end    |
+| Hook                   | Purpose                                                             |
+| ---------------------- | ------------------------------------------------------------------- |
+| `useAsyncState`        | Normalises `loading > error > empty > content` from optional props  |
+| `useFocusTrap`         | Traps Tab/Shift+Tab, focuses the dialog and restores focus on close |
+| `useClickOutside`      | Pointer/focus-out detection for popovers and menus, SSR-safe        |
+| `useControllableState` | Controlled/uncontrolled state with a single `onChange`              |
+| `usePopoverPosition`   | Flip/shift floating panels with viewport padding and RTL start/end  |
 
 ```tsx
 import { useAsyncState, useFocusTrap } from "@parsaaghayi/sep-panel-ui";
@@ -343,11 +343,19 @@ Shared prop and state types are exported as well: `AsyncStateProps`,
 ## Accessibility
 
 - Interactive elements are real buttons/inputs with visible focus styles.
+- `Modal` is a labelled `role="dialog"` with `aria-modal`, a Tab/Shift+Tab focus
+  trap, Escape/backdrop closing, focus restore, and a locked background scroll.
+- `Tabs` implements `tablist`/`tab`/`tabpanel` semantics with roving tabindex and
+  RTL-aware Arrow/Home/End navigation.
+- `Pagination` and `DropDownMenu` use real buttons, `aria-current`/`aria-expanded`,
+  keyboard activation, and Escape/outside closing.
 - Dynamic state is announced through polite/assertive live regions.
 - Direction-sensitive styles use logical CSS properties (`start`/`end`), so RTL
   and LTR share one code path.
 - `FieldStatus` and `FormField` give every form control a name, a description,
   and an invalid-state announcement.
+- `jest-axe` assertions run in the test suite and Storybook exposes the
+  **Accessibility** panel through `@storybook/addon-a11y`.
 
 ---
 
@@ -357,7 +365,6 @@ This package follows semantic versioning. While the major version is `0`, new
 backward-compatible features ship as **minor** releases and behaviour/typing
 fixes as **patch** releases. Existing props are never removed or renamed in a
 minor or patch release; new capabilities are always additive and optional.
-
 
 ---
 
@@ -385,6 +392,9 @@ npm run build
 # build storybook static
 npm run build-storybook
 ```
+
+Accessibility checks run as part of `npm test` via `jest-axe`; the same rules are
+available interactively in Storybook's **Accessibility** panel.
 
 ---
 

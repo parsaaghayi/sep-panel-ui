@@ -35,6 +35,8 @@
   width: 125px;
   height: 32px;
   padding: 4px 12px;
+  border: none;
+  font-family: inherit;
   color: var(--neutral-light-n-500, #42526e);
   font-size: 14px;
   font-style: normal;
@@ -47,6 +49,10 @@
   -ms-user-select: none;
   user-select: none;
   transition: all ease 0.2s;
+}
+.DropDownMenu-button:focus-visible {
+  outline: 2px solid var(--Blue-B400, #0052cc);
+  outline-offset: 2px;
 }
 .DropDownMenu-button:hover {
   background: var(--neutral-light-n-30, #ebecf0);
@@ -101,4 +107,8 @@
 .DropDownMenu-body.closed {
   opacity: 0;
   height: 0;
+}
+.DropDownMenu-status {
+  display: flex;
+  padding: 12px;
 }
