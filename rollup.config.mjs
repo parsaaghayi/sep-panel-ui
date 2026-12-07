@@ -1,4 +1,3 @@
-import { createRequire } from "node:module";
 import resolve from "@rollup/plugin-node-resolve";
 import commonjs from "@rollup/plugin-commonjs";
 import typescript from "@rollup/plugin-typescript";
@@ -7,9 +6,6 @@ import { dts } from "rollup-plugin-dts";
 import postcss from "rollup-plugin-postcss";
 import image from "@rollup/plugin-image";
 import peerDepsExternal from "rollup-plugin-peer-deps-external";
-
-const require = createRequire(import.meta.url);
-const packageJson = require("./package.json");
 
 export default [
   {
