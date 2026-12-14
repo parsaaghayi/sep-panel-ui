@@ -1,2 +1,3 @@
 export { default } from "./FieldStatus";
-export type { FieldStatusPropsType, FieldStatusKind } from "./FieldStatus";
+export { defaultFieldStatusLabels } from "./FieldStatus";
+export type { FieldStatusPropsType, FieldStatusKind, FieldStatusLabels } from "./FieldStatus";

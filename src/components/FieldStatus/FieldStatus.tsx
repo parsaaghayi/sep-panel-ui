@@ -7,6 +7,17 @@ import Spinner from "../Spinner";
 
 export type FieldStatusKind = "loading" | "error" | "empty" | "guidance" | "success";
 
+/** Localisable strings rendered by FieldStatus itself. */
+export type FieldStatusLabels = {
+  /** Text of the retry button shown for `kind="error"` with an `onRetry`. */
+  retry: string;
+};
+
+/** Built-in Persian defaults; spread and translate to localise. */
+export const defaultFieldStatusLabels: FieldStatusLabels = {
+  retry: "تلاش مجدد",
+};
+
 export type FieldStatusPropsType = {
   /** Visual + semantic variant of the message. */
   kind: FieldStatusKind;
@@ -19,7 +30,10 @@ export type FieldStatusPropsType = {
   srOnly?: boolean;
   /** Renders a retry button when `kind` is `error`. */
   onRetry?: () => void;
+  /** Explicit retry button text. Takes precedence over `labels.retry`. */
   retryText?: string;
+  /** Partial label overrides; omitted fields use `defaultFieldStatusLabels`. */
+  labels?: Partial<FieldStatusLabels>;
   /** Icons are decorative by default; disable to render text only. */
   showIcon?: boolean;
 };
@@ -44,9 +58,12 @@ const FieldStatus: React.FC<FieldStatusPropsType> = ({
   className,
   srOnly = false,
   onRetry,
-  retryText = "تلاش مجدد",
+  retryText,
+  labels,
   showIcon = true,
 }) => {
+  const resolvedRetryText =
+    retryText ?? labels?.retry ?? defaultFieldStatusLabels.retry;
   const hasMessage = message !== undefined && message !== null && message !== "";
   if (!hasMessage && kind !== "loading") return null;
 
@@ -79,7 +96,7 @@ const FieldStatus: React.FC<FieldStatusPropsType> = ({
       {hasMessage ? <span className="fieldStatus-message">{message}</span> : null}
       {isError && onRetry ? (
         <button type="button" className="fieldStatus-retry" onClick={onRetry}>
-          {retryText}
+          {resolvedRetryText}
         </button>
       ) : null}
     </div>

@@ -25,6 +25,7 @@ function DayPicker<O extends "date" | "string" = "date">(
     outputFormat,
     outputCalendar,
     outputLocale,
+    labels,
   } = props;
 
   const cfg = resolveConfig({
@@ -63,6 +64,7 @@ function DayPicker<O extends "date" | "string" = "date">(
         value={internalDate}
         minDate={minDate}
         maxDate={maxDate}
+        labels={labels}
         inline
         onSelectDate={(date) => onChange?.(makeOutput(date, cfg) as PickerOutputValue<O>)}
       />

@@ -1,6 +1,6 @@
 import * as React from "react";
 import { useEffect, useId, useRef, useState } from "react";
-import { PickerShellProps, DropdownPositionType } from "./types";
+import { PickerShellProps, DropdownPositionType, resolveDatePickerLabels } from "./types";
 import FieldStatus from "../FieldStatus";
 import infoIcon from "../../images/info.svg";
 import successIcon from "../../images/success.svg";
@@ -39,8 +39,10 @@ const PickerShell: React.FC<PickerShellProps> = ({
   locale,
   direction,
   dropdownPosition,
+  labels,
   children,
 }) => {
+  const resolvedLabels = resolveDatePickerLabels(locale, labels);
   const reactId = useId();
   const baseId = id ?? `date-picker-${reactId.replace(/:/g, "")}`;
   const errorId = `${baseId}-error`;
@@ -188,7 +190,7 @@ const PickerShell: React.FC<PickerShellProps> = ({
         <FieldStatus
           id={loadingId}
           kind="loading"
-          message={loadingText ?? (locale === "en" ? "Loading..." : "در حال بارگذاری...")}
+          message={loadingText ?? resolvedLabels.loading}
           className="datePicker-status"
         />
       ) : guidMessage || successMessage || errorMessage ? (

@@ -25,6 +25,32 @@ describe("FieldStatus", () => {
     expect(onRetry).toHaveBeenCalledTimes(1);
   });
 
+  test("uses labels.retry when retryText is not given", () => {
+    render(
+      <FieldStatus kind="error" message="Network" onRetry={() => {}} labels={{ retry: "حتماً" }} />,
+    );
+    expect(screen.getByRole("button", { name: "حتماً" })).toBeInTheDocument();
+  });
+
+  test("retryText takes precedence over labels.retry", () => {
+    render(
+      <FieldStatus
+        kind="error"
+        message="Network"
+        onRetry={() => {}}
+        retryText="Explicit"
+        labels={{ retry: "From labels" }}
+      />,
+    );
+    expect(screen.getByRole("button", { name: "Explicit" })).toBeInTheDocument();
+    expect(screen.queryByRole("button", { name: "From labels" })).not.toBeInTheDocument();
+  });
+
+  test("defaults the retry button to the Persian label", () => {
+    render(<FieldStatus kind="error" message="Network" onRetry={() => {}} />);
+    expect(screen.getByRole("button", { name: "تلاش مجدد" })).toBeInTheDocument();
+  });
+
   test("renders nothing for empty optional content", () => {
     const { container } = render(<FieldStatus kind="guidance" />);
     expect(container).toBeEmptyDOMElement();

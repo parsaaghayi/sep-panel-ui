@@ -2,6 +2,55 @@ import type { ReactNode } from "react";
 
 export type CalendarSystem = "jalali" | "gregorian";
 export type Locale = "fa" | "en";
+
+/** Localisable strings rendered by the pickers themselves. Every field is
+ *  optional; anything omitted falls back to the `locale` default below, so
+ *  existing behaviour (including the English nav labels) is unchanged. */
+export interface DatePickerLabels {
+  /** Accessible name of the previous-period navigation button. */
+  previous: string;
+  /** Accessible name of the next-period navigation button. */
+  next: string;
+  /** Text of the clear-selection button (shown when `clearable`). */
+  clear: string;
+  /** Default loading message. An explicit `loadingText` prop wins over this. */
+  loading: string;
+  /** Accessible name of the quick-select presets group (RangePicker). */
+  presets: string;
+}
+
+/** Built-in picker strings per locale. Exported so consumers can spread and
+ *  translate (or assert) the exact defaults. */
+export const defaultDatePickerLabels: Record<Locale, DatePickerLabels> = {
+  fa: {
+    previous: "قبلی",
+    next: "بعدی",
+    clear: "پاک کردن",
+    loading: "در حال بارگذاری...",
+    presets: "پیش‌تنظیم‌های بازه",
+  },
+  en: {
+    previous: "previous",
+    next: "next",
+    clear: "Clear",
+    loading: "Loading...",
+    presets: "range presets",
+  },
+};
+
+/** Merges consumer labels over the locale defaults (ignoring `undefined`). */
+export function resolveDatePickerLabels(
+  locale: Locale,
+  labels?: Partial<DatePickerLabels>,
+): DatePickerLabels {
+  const resolved = { ...defaultDatePickerLabels[locale] };
+  if (labels) {
+    (Object.keys(resolved) as Array<keyof DatePickerLabels>).forEach((key) => {
+      if (labels[key] !== undefined) resolved[key] = labels[key] as string;
+    });
+  }
+  return resolved;
+}
 export type MonthLabelStyle = "name" | "number";
 export type Direction = "rtl" | "ltr";
 export type PickerSize = "sm" | "md" | "lg";
@@ -75,6 +124,10 @@ export interface CalendarConfigProps {
    *  Lets you show Persian digits inside the field (`locale="fa"`) while
    *  emitting Latin digits as the value (`outputLocale="en"`). Default: `locale`. */
   outputLocale?: Locale;
+  /** Overrides for the built-in picker strings (nav buttons, clear, loading,
+   *  presets group). Omitted fields fall back to the `locale` defaults in
+   *  `defaultDatePickerLabels`. */
+  labels?: Partial<DatePickerLabels>;
 }
 
 /** Styling / accessibility props shared by the input-based pickers */
@@ -226,6 +279,7 @@ export interface CalendarCoreProps {
   className?: string;
   clearable?: boolean;
   onClear?: () => void;
+  labels?: Partial<DatePickerLabels>;
 }
 
 export interface PickerShellProps extends PickerInputProps {
@@ -235,6 +289,7 @@ export interface PickerShellProps extends PickerInputProps {
   displayValue: string;
   locale: Locale;
   direction: Direction;
+  labels?: Partial<DatePickerLabels>;
   children?: ReactNode;
 }
 

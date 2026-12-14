@@ -57,6 +57,7 @@ function MyComponent() {
 
 - `locale`: زبان ("fa" | "en") - پیش‌فرض: "fa"
 - `direction`: جهت ("rtl" | "ltr") - پیش‌فرض: بر اساس locale
+- `labels`: ترجمه رشته‌های داخلی پیکر — `Partial<DatePickerLabels>` شامل `previous`، `next`، `clear`، `loading` و `presets` (نام گروه presetهای سریع)؛ فیلدهای جاافتاده از پیش‌فرض `locale` در `defaultDatePickerLabels` می‌آیند. مثال: `labels={{ previous: "ماه قبل", next: "ماه بعد" }}`. توجه: `loadingText` صریح همیشه بر `labels.loading` اولویت دارد
 
 ### Date Props
 

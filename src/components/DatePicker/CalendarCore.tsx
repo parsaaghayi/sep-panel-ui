@@ -1,6 +1,11 @@
 import * as React from "react";
 import { useEffect, useRef, useState } from "react";
-import { CalendarCoreProps, CalendarView, ComponentDate } from "./types";
+import {
+  CalendarCoreProps,
+  CalendarView,
+  ComponentDate,
+  resolveDatePickerLabels,
+} from "./types";
 import {
   fromCalendarDate,
   getDaysInMonth,
@@ -74,7 +79,9 @@ const CalendarCore: React.FC<CalendarCoreProps> = ({
   className,
   clearable,
   onClear,
+  labels,
 }) => {
+  const resolvedLabels = resolveDatePickerLabels(locale, labels);
   const initial = (): ComponentDate => {
     if (value) return toCalendarDate(value, calendar);
     if (range && range.start) return toCalendarDate(range.start, calendar);
@@ -357,7 +364,7 @@ const CalendarCore: React.FC<CalendarCoreProps> = ({
         <button
           className={`datePicker-calendar-navButton ${actualDirection === "rtl" ? "datePicker-calendar-navButton-rtl" : ""}`}
           type="button"
-          aria-label="previous"
+          aria-label={resolvedLabels.previous}
           onClick={() =>
             view === "days"
               ? changeMonth(-1)
@@ -388,7 +395,7 @@ const CalendarCore: React.FC<CalendarCoreProps> = ({
         <button
           className={`datePicker-calendar-navButton ${actualDirection === "rtl" ? "datePicker-calendar-navButton-rtl" : ""}`}
           type="button"
-          aria-label="next"
+          aria-label={resolvedLabels.next}
           onClick={() =>
             view === "days"
               ? changeMonth(1)
@@ -440,7 +447,7 @@ const CalendarCore: React.FC<CalendarCoreProps> = ({
 
       {clearable && hasSelection && onClear && (
         <button className="calendarPicker-clear" type="button" onClick={onClear}>
-          {locale === "fa" ? "پاک کردن" : "Clear"}
+          {resolvedLabels.clear}
         </button>
       )}
     </div>

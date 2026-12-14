@@ -50,7 +50,16 @@ export default [
       }),
       postcss(),
       image(),
-      terser(),
+      // Every component is a client component (hooks/state). The directive lets
+      // Next.js App Router / React Server Components consumers import the
+      // package without wrapping every usage in their own boundary. It must go
+      // through Terser's preamble: Rollup's `banner` is stripped by the
+      // minifier's renderChunk pass in this setup.
+      terser({
+        output: {
+          preamble: '"use client";',
+        },
+      }),
     ],
   },
   {

@@ -5,6 +5,7 @@
 A React component library built on the [Atlassian Design System](https://atlassian.design) with native **Shamsi (Jalali)** and **Gregorian** calendar support.
 
 [![npm version](https://img.shields.io/npm/v/@parsaaghayi/sep-panel-ui?label=npm)](https://www.npmjs.com/package/@parsaaghayi/sep-panel-ui)
+[![CI](https://github.com/parsaaghayi/sep-panel-ui/actions/workflows/ci.yml/badge.svg)](https://github.com/parsaaghayi/sep-panel-ui/actions/workflows/ci.yml)
 [![license](https://img.shields.io/npm/l/@parsaaghayi/sep-panel-ui)](./LICENSE)
 [![storybook](https://img.shields.io/badge/Storybook-FF4785?logo=storybook)](./storybook-static/iframe.html)
 
@@ -21,7 +22,8 @@ A React component library built on the [Atlassian Design System](https://atlassi
 - **Consistent design system** — every picker supports the same `size`, `variant`, `color`, `icon`, and `message` props
 - **Fully typed** — ships with `.d.ts` declarations; generic `<O>` parameter on every picker ties `output` to the `onChange` return type
 - **Theme tokens** — CSS custom properties for colour (with light fallbacks) plus an opt-in `[data-theme="dark"]` palette
-- **Localisable defaults** — Persian remains the default, while `Pagination` and `SelectInput` accept translated `labels` and pickers follow `locale`
+- **Localisable defaults** — Persian remains the default, while `Pagination`, `SelectInput`, `FieldStatus`, `TextField` and the calendar pickers accept translated `labels` (pickers also follow `locale`)
+- **Next.js / RSC ready** — bundles ship with a `"use client"` directive and render safely on the server (SSR-tested); no `window`/`document` access during import or server render
 - **Peer-deps only** — requires `react` (18 or 19) as a peer dependency; no hidden runtime libraries
 
 ## Contents
@@ -52,6 +54,12 @@ yarn add @parsaaghayi/sep-panel-ui
 ```
 
 Peer dependencies: `react` and `react-dom` (`^18.3.1 || ^19.0.0`).
+
+The bundles start with a `"use client"` directive, so components can be
+imported directly from Next.js App Router (Client Component) boundaries — and
+even rendered from Server Components as part of a client subtree — without an
+extra wrapper. Server rendering (SSR) is covered by `npm run test:ssr`:
+representative components render to HTML with no DOM available.
 
 ---
 
@@ -219,6 +227,58 @@ radius, typography, elevation, focus and layering values. Component color rules
 use tokens with their original literal colors as fallbacks. Other token families
 are available for customization but are not yet used by every component rule.
 
+#### Colour token reference
+
+Values below match `tokens.css` exactly. Tokens without a dark value inherit
+their light value.
+
+| Token                            | Light     | Dark      | Purpose                                  |
+| -------------------------------- | --------- | --------- | ---------------------------------------- |
+| `--sep-color-primary`            | `#0052cc` | `#579dff` | Primary actions, selected states         |
+| `--sep-color-primary-hover`      | `#0065ff` | `#85b8ff` | Primary hover                            |
+| `--sep-color-primary-active`     | `#0747a6` | `#388bff` | Primary pressed                          |
+| `--sep-color-primary-light`      | `#4c9aff` | `#85b8ff` | Focus rings, selected calendar cells     |
+| `--sep-color-primary-subtle`     | `#deebff` | `#09326c` | Subtle primary backgrounds               |
+| `--sep-color-accent-blue`        | `#3b82f6` | same      | Accent highlights                        |
+| `--sep-color-accent-purple`      | `#8b5cf6` | same      | Accent highlights (e.g. secondary focus) |
+| `--sep-color-surface`            | `#ffffff` | `#1d2125` | Page/panel background                    |
+| `--sep-color-surface-muted`      | `#fafbfc` | `#22272b` | Muted input/background fills             |
+| `--sep-color-surface-raised`     | `#f4f5f7` | `#22272b` | Raised/hover surfaces                    |
+| `--sep-color-surface-sunken`     | `#ebecf0` | `#2c333a` | Sunken tracks, tab borders               |
+| `--sep-color-border`             | `#dfe1e6` | `#3b4149` | Borders and dividers                     |
+| `--sep-color-neutral-250`        | `#aaaaaa` | `#4b5563` | Neutral scale                            |
+| `--sep-color-neutral-300`        | `#a5adba` | `#6b778c` | Neutral scale                            |
+| `--sep-color-neutral-350`        | `#8993a4` | `#8993a4` | Neutral scale                            |
+| `--sep-color-neutral-400`        | `#7a869a` | `#9aa5b8` | Neutral scale / placeholder text         |
+| `--sep-color-neutral-500`        | `#505f79` | `#b6c2cf` | Neutral scale                            |
+| `--sep-color-neutral-550`        | `#5e6c84` | `#b6c2cf` | Neutral scale                            |
+| `--sep-color-neutral-800`        | `#253858` | `#dee4ea` | Strong neutral text/icons                |
+| `--sep-color-neutral-900`        | `#1e1e1e` | `#f7f8f9` | Strongest neutral                        |
+| `--sep-color-text-dark`          | `#333333` | `#e6edf3` | Legacy dark-text token                   |
+| `--sep-color-text`               | `#172b4d` | `#dee4ea` | Primary body text                        |
+| `--sep-color-text-strong`        | `#091e42` | `#f7f8f9` | Headings / strong text                   |
+| `--sep-color-text-secondary`     | `#42526e` | `#b6c2cf` | Secondary text                           |
+| `--sep-color-text-muted`         | `#6b778c` | `#9aa5b8` | Muted text, labels                       |
+| `--sep-color-text-inverse`       | `#ffffff` | `#091e42` | Text on filled primary/danger surfaces   |
+| `--sep-color-danger`             | `#de350b` | `#f87168` | Errors, destructive actions              |
+| `--sep-color-danger-hover`       | `#ff5630` | `#fd9891` | Danger hover                             |
+| `--sep-color-danger-active`      | `#bf2600` | `#c9372c` | Danger pressed                           |
+| `--sep-color-warning`            | `#ffab00` | `#f5cd47` | Warnings                                 |
+| `--sep-color-warning-hover`      | `#ffc400` | `#f8e6a0` | Warning hover                            |
+| `--sep-color-warning-active`     | `#ff991f` | `#e2b203` | Warning pressed                          |
+| `--sep-color-success`            | `#00875a` | `#4bce97` | Success states                           |
+| `--sep-color-success-light`      | `#36b37e` | `#7ee2b8` | Success accents                          |
+| `--sep-color-success-subtle`     | `#e3fcef` | `#143c2e` | Subtle success backgrounds               |
+| `--sep-color-success-subtle-alt` | `#d4edda` | `#143c2e` | Subtle success backgrounds (alt)         |
+
+Non-colour families (see `tokens.css` for values): spacing `--sep-space-0`…`--sep-space-8`,
+radius `--sep-radius-sm|md|lg|pill`, typography
+`--sep-font-family`, `--sep-font-size-xs|sm|md|lg`,
+`--sep-font-weight-regular|medium|semibold`,
+`--sep-line-height-tight|normal|relaxed`, elevation `--sep-shadow-raised`,
+`--sep-shadow-overlay`, focus `--sep-focus-ring-color` / `--sep-focus-ring`, and
+layering `--sep-z-dropdown|sticky|modal`.
+
 An opt-in dark palette is available on an ancestor:
 
 ```tsx
@@ -383,7 +443,11 @@ import { Spinner } from "@parsaaghayi/sep-panel-ui";
 
 Accessible status/validation message. `error` is announced assertively
 (`role="alert"`); every other kind uses a polite live region. Messages are never
-focusable, so they cannot steal focus from the control they describe.
+focusable, so they cannot steal focus from the control they describe. The retry
+button text localises via `labels.retry` (or an explicit `retryText`, which wins);
+see `defaultFieldStatusLabels`. The same pattern applies to `TextField`
+(`labels.validating` / `defaultTextFieldLabels`) and the calendar pickers
+(`labels` / `defaultDatePickerLabels`).
 
 ```tsx
 <label htmlFor="email">ایمیل</label>
@@ -488,10 +552,11 @@ npm test
 npm run test:watch
 
 # run tests with the configured coverage thresholds
-npx jest --coverage --runInBand
+npm run test:coverage
 
-# type-check
+# type-check and lint
 npm run typecheck
+npm run lint
 
 # build the library
 npm run build
@@ -501,9 +566,23 @@ npm run test:ssr
 npm run test:package
 npm run verify:package
 
-# build storybook static
+# full gate: typecheck + lint + coverage tests + package verification
+npm run verify
+
+# build storybook static, then run visual regression against committed baselines
 npm run build-storybook
+npm run test:visual          # compare screenshots (platform baselines in visual-regression/)
+npm run test:visual:update   # regenerate baselines after an intentional visual change
+
+# inspect exactly what would be published
+npm run pack:dry-run
 ```
+
+Continuous integration (`.github/workflows/ci.yml`) runs typecheck, lint,
+coverage tests, package verification and a Storybook visual smoke on every
+push and pull request. See [CONTRIBUTING.md](./CONTRIBUTING.md) for
+development conventions and [RELEASING.md](./RELEASING.md) for the release
+checklist.
 
 Accessibility checks run as part of `npm test` via `jest-axe`; the same rules are
 available interactively in Storybook's **Accessibility** panel.

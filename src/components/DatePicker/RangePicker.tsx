@@ -2,7 +2,12 @@ import * as React from "react";
 import { useState } from "react";
 import CalendarCore from "./CalendarCore";
 import PickerShell from "./PickerShell";
-import { RangePickerProps, PickerOutputValue, DateRange } from "./types";
+import {
+  RangePickerProps,
+  PickerOutputValue,
+  DateRange,
+  resolveDatePickerLabels,
+} from "./types";
 import { formatForDisplay, makeRangeOutput, resolveConfig, resolveRange } from "./valueUtils";
 import { addDays, addMonths, startOfDay } from "./calendarUtils";
 
@@ -26,6 +31,7 @@ function RangePicker<O extends "date" | "string" = "date">(
     outputFormat,
     outputCalendar,
     outputLocale,
+    labels,
     rangePresets,
     presetsPosition = "end",
     ...shellProps
@@ -68,6 +74,7 @@ function RangePicker<O extends "date" | "string" = "date">(
       displayValue={displayValue}
       locale={cfg.locale}
       direction={cfg.direction}
+      labels={labels}
     >
       {open && (
         <div
@@ -87,12 +94,17 @@ function RangePicker<O extends "date" | "string" = "date">(
             range={range}
             minDate={minDate}
             maxDate={maxDate}
+            labels={labels}
             onRangeSelect={(selected) => {
               emitRange(selected);
             }}
           />
           {rangePresets?.length ? (
-            <div className="datePicker-presets" role="group" aria-label="range presets">
+            <div
+              className="datePicker-presets"
+              role="group"
+              aria-label={resolveDatePickerLabels(cfg.locale, labels).presets}
+            >
               {rangePresets.map((preset) => {
                 const today = startOfDay(new Date());
                 const start =

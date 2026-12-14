@@ -5,6 +5,17 @@ import Success from "./../../images/success.svg";
 import Error from "./../../images/error.svg";
 import Spinner from "../Spinner";
 
+/** Localisable strings rendered by TextField itself. */
+export type TextFieldLabels = {
+  /** Default text shown while `validating` is true. */
+  validating: string;
+};
+
+/** Built-in Persian defaults; spread and translate to localise. */
+export const defaultTextFieldLabels: TextFieldLabels = {
+  validating: "در حال بررسی...",
+};
+
 // Validation Rule Type
 export interface ValidationRule {
   rule: (value: string) => boolean;
@@ -38,7 +49,10 @@ export type TextFieldPropsType = {
   errorMessage?: string;
   /** Shows a polite "checking" state without blocking input. */
   validating?: boolean;
+  /** Explicit validating text. Takes precedence over `labels.validating`. */
   validatingMessage?: string;
+  /** Partial label overrides; omitted fields use `defaultTextFieldLabels`. */
+  labels?: Partial<TextFieldLabels>;
 
   // State Props
   disabled?: boolean;
@@ -113,6 +127,7 @@ const TextField = React.forwardRef<HTMLInputElement, TextFieldPropsType>(functio
     errorMessage,
     validating = false,
     validatingMessage,
+    labels,
 
     // State Props
     disabled,
@@ -447,7 +462,7 @@ const TextField = React.forwardRef<HTMLInputElement, TextFieldPropsType>(functio
             </p>
           ) : (
             <p className="textField-guidMessage" id={validatingId}>
-              {validatingMessage ?? "در حال بررسی..."}
+              {validatingMessage ?? labels?.validating ?? defaultTextFieldLabels.validating}
             </p>
           )}
         </div>

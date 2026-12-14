@@ -27,6 +27,10 @@ assert.equal(pkg.exports?.["."]?.require?.types, "./dist/index.d.ts");
 assert.ok(pkg.sideEffects?.includes("**/*.css"), "package.json must declare CSS side effects");
 assert.ok(pkg.sideEffects?.includes("./dist/esm/index.js"), "ESM entry must be a declared side effect");
 assert.ok(pkg.sideEffects?.includes("./dist/cjs/index.js"), "CJS entry must be a declared side effect");
+assert.equal(pkg.types, "./dist/index.d.ts", "package.json must declare the top-level types entry");
+assert.equal(pkg.publishConfig?.access, "public", "package must publish with public access by default");
+assert.ok(pkg.engines?.node, "package.json must declare a Node engine range");
+assert.ok(pkg.repository?.url?.includes("github.com"), "package.json must link the source repository");
 
 const esmPackageType = JSON.parse(fs.readFileSync(path.join(root, "dist/esm/package.json"), "utf8"));
 assert.equal(esmPackageType.type, "module");
@@ -35,6 +39,11 @@ const esm = await import("@parsaaghayi/sep-panel-ui");
 assert.ok(esm.Button, "ESM entry should export Button");
 assert.ok(esm.SelectInput, "ESM entry should export SelectInput");
 assert.equal(esm.defaultSelectInputLabels?.retry, "تلاش مجدد");
+assert.equal(esm.defaultFieldStatusLabels?.retry, "تلاش مجدد");
+assert.equal(esm.defaultTextFieldLabels?.validating, "در حال بررسی...");
+assert.equal(esm.defaultDatePickerLabels?.fa?.previous, "قبلی");
+assert.equal(esm.defaultDatePickerLabels?.en?.previous, "previous");
+assert.equal(typeof esm.resolveDatePickerLabels, "function", "ESM entry should export resolveDatePickerLabels");
 
 const requireFromHere = createRequire(import.meta.url);
 const cjs = requireFromHere("@parsaaghayi/sep-panel-ui");
@@ -43,13 +52,25 @@ assert.ok(cjs.SelectInput, "CJS entry should export SelectInput");
 
 for (const typesFile of ["dist/index.d.ts", "dist/index.d.mts"]) {
   const declarations = fs.readFileSync(path.join(root, typesFile), "utf8");
-  for (const expected of ["ButtonPropsType", "CheckboxPropsType", "ToggleProps", "SelectInputLabels"]) {
+  for (const expected of [
+    "ButtonPropsType",
+    "CheckboxPropsType",
+    "ToggleProps",
+    "SelectInputLabels",
+    "DatePickerLabels",
+    "FieldStatusLabels",
+    "TextFieldLabels",
+  ]) {
     assert.ok(declarations.includes(expected), `${typesFile} should declare ${expected}`);
   }
 }
 
 for (const bundle of ["dist/esm/index.js", "dist/cjs/index.js"]) {
   const code = fs.readFileSync(path.join(root, bundle), "utf8");
+  assert.ok(
+    code.startsWith('"use client";'),
+    `${bundle} must start with the "use client" directive for React Server Components consumers`,
+  );
   assert.ok(!code.includes("/src/images/"), `${bundle} must not reference source-tree images`);
   assert.ok(!code.includes("src/styles/tokens.css"), `${bundle} must not reference source CSS paths`);
 }

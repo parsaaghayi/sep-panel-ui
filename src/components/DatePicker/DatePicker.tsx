@@ -24,6 +24,7 @@ function DatePicker<O extends "date" | "string" = "date">(
     outputFormat,
     outputCalendar,
     outputLocale,
+    labels,
     ...shellProps
   } = props;
 
@@ -53,6 +54,7 @@ function DatePicker<O extends "date" | "string" = "date">(
       displayValue={displayValue}
       locale={cfg.locale}
       direction={cfg.direction}
+      labels={labels}
     >
       {open && (
         <CalendarCore
@@ -65,6 +67,7 @@ function DatePicker<O extends "date" | "string" = "date">(
           value={internalDate}
           minDate={minDate}
           maxDate={maxDate}
+          labels={labels}
           onSelectDate={(date) => {
             onChange?.(makeOutput(date, cfg) as PickerOutputValue<O>);
             setOpen(false);

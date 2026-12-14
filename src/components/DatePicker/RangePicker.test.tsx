@@ -51,7 +51,7 @@ describe("RangePicker", () => {
 
     expect(document.querySelector(".datePicker-dropdownRow")).not.toBeNull();
     expect(document.querySelector(".datePicker-presets")).not.toBeNull();
-    expect(screen.getByRole("group", { name: "range presets" })).toBeInTheDocument();
+    expect(screen.getByRole("group", { name: "پیش‌تنظیم‌های بازه" })).toBeInTheDocument();
     expect(screen.getByRole("button", { name: "ماه اخیر" })).toBeInTheDocument();
     expect(screen.getByRole("button", { name: "هفته اخیر" })).toBeInTheDocument();
   });

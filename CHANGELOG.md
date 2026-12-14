@@ -9,6 +9,50 @@ fixes or internal refactors as patch releases.
 
 ## [Unreleased]
 
+## [0.16.0] - 2026-12-14
+
+Localisation completion, Next.js/RSC readiness and full release automation.
+All changes are additive; explicit text props keep winning over the new
+`labels` props, and Persian defaults are unchanged except where noted under
+Changed.
+
+### Added
+
+- Localisable `labels` for the remaining built-in strings:
+  - `FieldStatus`: `labels.retry` (explicit `retryText` still wins), exported
+    `FieldStatusLabels` type and `defaultFieldStatusLabels`.
+  - `TextField`: `labels.validating` (explicit `validatingMessage` still
+    wins), exported `TextFieldLabels` type and `defaultTextFieldLabels`.
+  - Calendar pickers: `labels` with `previous`/`next` (nav buttons), `clear`,
+    `loading` and `presets` (RangePicker group name), exported
+    `DatePickerLabels` type, `defaultDatePickerLabels` (per-locale defaults)
+    and `resolveDatePickerLabels`. Explicit `loadingText` still wins.
+- `"use client"` directive at the top of both ESM and CJS bundles, so the kit
+  imports cleanly from Next.js App Router / React Server Components consumers.
+  Asserted by `npm run test:package`.
+- GitHub Actions CI (`.github/workflows/ci.yml`): typecheck, lint, coverage
+  tests, package/SSR verification, Storybook build and a visual smoke pass with
+  uploaded screenshots. Publishing remains a manual step (see `RELEASING.md`).
+- Visual regression harness (`npm run test:visual` / `test:visual:update`):
+  Playwright screenshots of the Foundation → Theme Tokens stories compared
+  against committed per-platform baselines in `visual-regression/` with
+  `pixelmatch` (2% differing-pixel tolerance).
+- `npm run verify` (typecheck + lint + coverage + package verification),
+  `npm run test:coverage` and `npm run pack:dry-run` scripts; `prepublishOnly`
+  now also runs lint and the coverage thresholds.
+- `CONTRIBUTING.md`, `RELEASING.md` and `.nvmrc` (Node 20).
+- Package metadata: `engines` (`node >=18`, `npm >=9`), `publishConfig.access:
+  "public"` and a `./`-prefixed top-level `types` entry.
+
+### Changed
+
+- Calendar navigation buttons now announce locale-correct names by default:
+  `قبلی`/`بعدی` for `locale="fa"` (previously the English `previous`/`next` in
+  every locale) and the historical `previous`/`next` for `locale="en"`. The
+  RangePicker presets group likewise defaults to `پیش‌تنظیم‌های بازه` for
+  `locale="fa"` and `range presets` for `locale="en"`. Pass `labels` to keep
+  fully custom names in every locale.
+
 ## [0.15.0] - 2026-12-14
 
 Hardening release: SSR safety, package-surface verification, deeper tests and
@@ -170,7 +214,8 @@ is additive: no existing prop, export, or DOM contract was changed.
 - Priority order for SelectInput states: loading > error > options > empty.
 - Keyboard navigation and an accessible retry action for the error state.
 
-[Unreleased]: https://github.com/parsaaghayi/sep-panel-ui/compare/v0.15.0...HEAD
+[Unreleased]: https://github.com/parsaaghayi/sep-panel-ui/compare/v0.16.0...HEAD
+[0.16.0]: https://github.com/parsaaghayi/sep-panel-ui/compare/v0.15.0...v0.16.0
 [0.15.0]: https://github.com/parsaaghayi/sep-panel-ui/compare/v0.14.0...v0.15.0
 [0.14.0]: https://github.com/parsaaghayi/sep-panel-ui/compare/v0.13.0...v0.14.0
 [0.13.0]: https://github.com/parsaaghayi/sep-panel-ui/compare/v0.12.0...v0.13.0

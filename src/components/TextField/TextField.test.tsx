@@ -313,6 +313,43 @@ describe("TextField", () => {
     expect(screen.getByRole("alert")).toHaveTextContent("Taken");
   });
 
+  test("uses labels.validating when validatingMessage is not given", () => {
+    render(
+      <TextField
+        type="text"
+        id="labels-validating"
+        value=""
+        onChange={() => {}}
+        validating
+        labels={{ validating: "در حال بررسی نام کاربری" }}
+      />,
+    );
+    expect(screen.getByRole("status")).toHaveTextContent("در حال بررسی نام کاربری");
+  });
+
+  test("validatingMessage takes precedence over labels.validating", () => {
+    render(
+      <TextField
+        type="text"
+        id="labels-validating-precedence"
+        value=""
+        onChange={() => {}}
+        validating
+        validatingMessage="Explicit check"
+        labels={{ validating: "From labels" }}
+      />,
+    );
+    expect(screen.getByRole("status")).toHaveTextContent("Explicit check");
+    expect(screen.queryByText("From labels")).not.toBeInTheDocument();
+  });
+
+  test("defaults the validating text to Persian", () => {
+    render(
+      <TextField type="text" id="default-validating" value="" onChange={() => {}} validating />,
+    );
+    expect(screen.getByRole("status")).toHaveTextContent("در حال بررسی...");
+  });
+
   test("forwards the input ref", () => {
     const ref = React.createRef<HTMLInputElement>();
     render(<TextField ref={ref} type="text" id="ref-test" value="" onChange={() => {}} />);

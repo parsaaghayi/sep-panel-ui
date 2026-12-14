@@ -16,7 +16,8 @@
 | `id`        | `string`                                                          | -                | برای `aria-describedby`              |
 | `srOnly`    | `boolean`                                                         | `false`          | فقط برای screen reader               |
 | `onRetry`   | `() => void`                                                      | -                | دکمه تلاش مجدد (فقط kind=`error`)     |
-| `retryText` | `string`                                                          | `"تلاش مجدد"`    | برچسب دکمه تلاش مجدد                 |
+| `retryText` | `string`                                                          | `"تلاش مجدد"`    | برچسب دکمه تلاش مجدد (بر `labels.retry` اولویت دارد) |
+| `labels`    | `Partial<FieldStatusLabels>`                                      | `defaultFieldStatusLabels` | ترجمه رشته‌های داخلی؛ فعلاً فقط `retry` |
 | `showIcon`  | `boolean`                                                         | `true`           | نمایش آیکون                          |
 | `className` | `string`                                                          | -                | کلاس سفارشی                          |
 

@@ -5,6 +5,7 @@ export { default as MonthPicker } from "./MonthPicker";
 export { default as YearPicker } from "./YearPicker";
 
 export { default } from "./DatePicker";
+export { defaultDatePickerLabels, resolveDatePickerLabels } from "./types";
 
 export type {
   CalendarSystem,
@@ -33,4 +34,5 @@ export type {
   PickerShellProps,
   LocaleConfig,
   JalaliDate,
+  DatePickerLabels,
 } from "./types";

@@ -317,6 +317,9 @@ test("shows validation error", () => {
 | `validateOnBlur`   | `boolean`                                                       | `true`       | اعتبارسنجی هنگام blur                   |
 | `validationRules`  | `ValidationRule[]`                                              | -            | قوانین اعتبارسنجی                       |
 | `customValidator`  | `function`                                                      | -            | اعتبارسنجی سفارشی                       |
+| `validating`       | `boolean`                                                       | `false`      | حالت «در حال بررسی» (بدون مسدود کردن ورودی) |
+| `validatingMessage`| `string`                                                        | `"در حال بررسی..."` | متن صریح حالت بررسی (بر `labels.validating` اولویت دارد) |
+| `labels`           | `Partial<TextFieldLabels>`                                      | `defaultTextFieldLabels` | ترجمه رشته‌های داخلی؛ فعلاً فقط `validating` |
 | `allowOnlyNumbers` | `boolean`                                                       | `false`      | فقط اعداد                               |
 | `allowOnlyLetters` | `boolean`                                                       | `false`      | فقط حروف                                |
 | `formatter`        | `function`                                                      | -            | فرمت کردن                               |

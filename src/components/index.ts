@@ -31,9 +31,11 @@ export { default as TextField } from "./TextField";
 export { getPageItems, defaultPaginationLabels } from "./Pagination";
 export type { ButtonPropsType } from "./Button/Button";
 export type { CheckboxPropsType } from "./Checkbox/Checkbox";
+export { defaultDatePickerLabels, resolveDatePickerLabels } from "./DatePicker";
 export type {
   CalendarConfigProps,
   CalendarSystem,
+  DatePickerLabels,
   DatePickerProps,
   DateRangeValue,
   Locale,
@@ -42,12 +44,18 @@ export type {
   RangePickerProps,
 } from "./DatePicker";
 export type { DropDownMenuPropsType } from "./DropDownMenu/DropDownMenu";
-export type { FieldStatusKind, FieldStatusPropsType } from "./FieldStatus/FieldStatus";
+export { defaultFieldStatusLabels } from "./FieldStatus/FieldStatus";
+export type {
+  FieldStatusKind,
+  FieldStatusLabels,
+  FieldStatusPropsType,
+} from "./FieldStatus/FieldStatus";
 export type { FormFieldControlProps, FormFieldPropsType } from "./FormField/FormField";
 export type { ModalPropsType } from "./Modal/Modal";
 export type { PageItem, PaginationLabels, PaginationPropsType } from "./Pagination/Pagination";
 export type { RadioGroupPropsType, RadioOptionType } from "./RadioGroup/RadioGroup";
 export type { SpinnerColor, SpinnerPropsType, SpinnerSize } from "./Spinner/Spinner";
 export type { TabsPropsType } from "./Tabs/Tabs";
-export type { TextFieldPropsType, ValidationRule } from "./TextField/TextField";
+export { defaultTextFieldLabels } from "./TextField/TextField";
+export type { TextFieldLabels, TextFieldPropsType, ValidationRule } from "./TextField/TextField";
 export type { ToggleProps } from "./Toggle/Toggle";
