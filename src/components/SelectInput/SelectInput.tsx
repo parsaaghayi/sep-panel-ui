@@ -39,7 +39,9 @@ export type SelectInputPropsType = {
   menuItems: optionType[];
   disabled?: boolean;
   selectedOption: optionType | null;
+  /** Called with the selected option (or null to clear), after onChange. Accepts a React state setter. */
   setSelectedOption: React.Dispatch<React.SetStateAction<optionType | null>>;
+  /** Called with the selected option (or null), not a DOM event, before setSelectedOption. */
   onChange: (option: optionType | null) => void;
   dropdownPosition?: DropdownPositionType;
   loading?: boolean;
@@ -63,7 +65,7 @@ export type SelectInputPropsType = {
 const MENU_ESTIMATED_BOTTOM_OFFSET = 70;
 const MENU_ESTIMATED_TOP_OFFSET = 70;
 
-const SelectInput: React.FC<SelectInputPropsType> = ({
+const SelectInput = React.forwardRef<HTMLDivElement, SelectInputPropsType>(({
   label,
   iconSrc,
   className,
@@ -87,7 +89,7 @@ const SelectInput: React.FC<SelectInputPropsType> = ({
   "aria-labelledby": ariaLabelledBy,
   "aria-describedby": ariaDescribedBy,
   "aria-invalid": ariaInvalid,
-}) => {
+}, ref) => {
   const [isOpen, setIsOpen] = useState<boolean>(false);
   const [highlightedIndex, setHighlightedIndex] = useState<number>(-1);
   const [resolvedPosition, setResolvedPosition] = useState<
@@ -137,7 +139,7 @@ const SelectInput: React.FC<SelectInputPropsType> = ({
       setResolvedPosition(requested);
       return;
     }
-    if (inputRef.current) {
+    if (inputRef.current && typeof window !== "undefined") {
       const rect = inputRef.current.getBoundingClientRect();
       const spaceBelow = window.innerHeight - rect.bottom - MENU_ESTIMATED_BOTTOM_OFFSET;
       const spaceAbove = rect.top - MENU_ESTIMATED_TOP_OFFSET;
@@ -277,6 +279,7 @@ const SelectInput: React.FC<SelectInputPropsType> = ({
   };
 
   useEffect(() => {
+    if (typeof document === "undefined") return;
     function handleClickOutside(event: MouseEvent) {
       if (containerRef.current && !containerRef.current.contains(event.target as Node)) {
         setIsOpen(false);
@@ -319,7 +322,11 @@ const SelectInput: React.FC<SelectInputPropsType> = ({
 
   return (
     <div
-      ref={containerRef}
+      ref={(node) => {
+        containerRef.current = node;
+        if (typeof ref === "function") ref(node);
+        else if (ref) ref.current = node;
+      }}
       className={`selectInput-container ${disabled ? "disabled" : ""} ${
         className ? className : ""
       }`}
@@ -453,6 +460,8 @@ const SelectInput: React.FC<SelectInputPropsType> = ({
       ) : null}
     </div>
   );
-};
+});
+
+SelectInput.displayName = "SelectInput";
 
 export default SelectInput;

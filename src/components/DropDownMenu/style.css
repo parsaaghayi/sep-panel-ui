@@ -11,7 +11,7 @@
 .DropDownMenu-button.disabled:hover,
 .DropDownMenu-button.disabled:active {
   background: var(--neutral-light-alpha-n-20-a, rgba(9, 30, 66, 0.04));
-  color: var(--neutral-light-n-70, #a5adba);
+  color: var(--neutral-light-n-70, var(--sep-color-neutral-300, #a5adba));
   cursor: default;
 }
 .DropDownMenu-button.disabled img {
@@ -19,8 +19,8 @@
     brightness(97%) contrast(97%);
 }
 .DropDownMenu-button.opened {
-  background: var(--neutral-light-n-700, #253858);
-  color: #ffffff;
+  background: var(--neutral-light-n-700, var(--sep-color-neutral-800, #253858));
+  color: var(--sep-color-text-inverse, #ffffff);
   cursor: pointer;
 }
 .DropDownMenu-button.opened img {
@@ -37,7 +37,7 @@
   padding: 4px 12px;
   border: none;
   font-family: inherit;
-  color: var(--neutral-light-n-500, #42526e);
+  color: var(--neutral-light-n-500, var(--sep-color-text-secondary, #42526e));
   font-size: 14px;
   font-style: normal;
   font-weight: 400;
@@ -51,12 +51,12 @@
   transition: all ease 0.2s;
 }
 .DropDownMenu-button:focus-visible {
-  outline: 2px solid var(--Blue-B400, #0052cc);
+  outline: 2px solid var(--Blue-B400, var(--sep-color-primary, #0052cc));
   outline-offset: 2px;
 }
 .DropDownMenu-button:hover {
-  background: var(--neutral-light-n-30, #ebecf0);
-  color: var(--neutral-light-n-500, #42526e);
+  background: var(--neutral-light-n-30, var(--sep-color-surface-sunken, #ebecf0));
+  color: var(--neutral-light-n-500, var(--sep-color-text-secondary, #42526e));
   cursor: pointer;
 }
 .DropDownMenu-button:hover img {
@@ -64,8 +64,8 @@
     brightness(101%) contrast(94%);
 }
 .DropDownMenu-button:active {
-  background: var(--Blue-B50, #deebff);
-  color: var(--Blue-B400, #0052cc);
+  background: var(--Blue-B50, var(--sep-color-primary-subtle, #deebff));
+  color: var(--Blue-B400, var(--sep-color-primary, #0052cc));
   cursor: pointer;
 }
 .DropDownMenu-button:active img {
@@ -86,7 +86,7 @@
   height: 264px;
   background-color: gray;
   border-radius: 4px;
-  background: var(--general-option-forground, #fff);
+  background: var(--general-option-forground, var(--sep-color-surface, #fff));
   box-shadow:
     0px 3px 5px 0px rgba(9, 30, 66, 0.2),
     0px 0px 1px 0px rgba(9, 30, 66, 0.31);

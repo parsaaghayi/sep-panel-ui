@@ -8,13 +8,13 @@
 }
 .breadcrumb-item,
 .breadcrumb-item * {
-  color: var(--neutral-light-n-200, #6b778c);
+  color: var(--neutral-light-n-200, var(--sep-color-text-muted, #6b778c));
   font-style: normal;
   font-weight: 400;
   line-height: 20px;
 }
 .breadcrumb-slash {
-  color: var(--neutral-light-n-200, #6b778c);
+  color: var(--neutral-light-n-200, var(--sep-color-text-muted, #6b778c));
   font-size: 14px;
   font-style: normal;
   font-weight: 600;

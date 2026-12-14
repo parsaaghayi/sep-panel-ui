@@ -15,9 +15,9 @@
 .tabs-container .tab {
   padding: 0 0 8px 0;
   border: none;
-  border-bottom: 2px solid #ebecf0;
+  border-bottom: 2px solid var(--sep-color-surface-sunken, #ebecf0);
   background: transparent;
-  color: var(--neutral-light-n-500, #42526e);
+  color: var(--neutral-light-n-500, var(--sep-color-text-secondary, #42526e));
   text-align: start;
   font-family: inherit;
   font-size: 14px;
@@ -28,28 +28,28 @@
   cursor: pointer;
 }
 .tabs-container .tab:focus-visible {
-  outline: 2px solid var(--Blue-B400, #0052cc);
+  outline: 2px solid var(--Blue-B400, var(--sep-color-primary, #0052cc));
   outline-offset: 2px;
   border-radius: 2px;
 }
 .tabs-container .tab.disabled {
-  color: var(--neutral-light-n-70, #a5adba);
+  color: var(--neutral-light-n-70, var(--sep-color-neutral-300, #a5adba));
   cursor: default;
 }
 .tabs-container .tab.disabled:hover {
-  color: var(--neutral-light-n-70, #a5adba);
+  color: var(--neutral-light-n-70, var(--sep-color-neutral-300, #a5adba));
 }
 .tabs-container .tab:hover {
-  color: var(--Blue-B400, #0052cc);
-  border-bottom: 2px solid #ebecf0;
+  color: var(--Blue-B400, var(--sep-color-primary, #0052cc));
+  border-bottom: 2px solid var(--sep-color-surface-sunken, #ebecf0);
 }
 .tabs-container .tab:active {
-  color: var(--Blue-B500, #0747a6);
-  border-bottom: 2px solid #ebecf0;
+  color: var(--Blue-B500, var(--sep-color-primary-active, #0747a6));
+  border-bottom: 2px solid var(--sep-color-surface-sunken, #ebecf0);
 }
 .tabs-container .tab.active {
-  color: var(--Blue-B400, #0052cc);
-  border-bottom: 2px solid #0052cc;
+  color: var(--Blue-B400, var(--sep-color-primary, #0052cc));
+  border-bottom: 2px solid var(--sep-color-primary, #0052cc);
 }
 
 .tabs-container .tabs-border {
@@ -60,7 +60,7 @@
   z-index: 0;
   height: 2px;
   border-radius: 1px;
-  background: var(--neutral-light-n-30, #ebecf0);
+  background: var(--neutral-light-n-30, var(--sep-color-surface-sunken, #ebecf0));
 }
 
 .tabs-panel {
@@ -70,7 +70,7 @@
 }
 
 .tabs-panel:focus-visible {
-  outline: 2px solid var(--Blue-B400, #0052cc);
+  outline: 2px solid var(--Blue-B400, var(--sep-color-primary, #0052cc));
   outline-offset: 2px;
   border-radius: 2px;
 }

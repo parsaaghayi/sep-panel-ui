@@ -30,6 +30,7 @@ export { default as TextField } from "./TextField";
 
 export { getPageItems, defaultPaginationLabels } from "./Pagination";
 export type { ButtonPropsType } from "./Button/Button";
+export type { CheckboxPropsType } from "./Checkbox/Checkbox";
 export type {
   CalendarConfigProps,
   CalendarSystem,
@@ -49,3 +50,4 @@ export type { RadioGroupPropsType, RadioOptionType } from "./RadioGroup/RadioGro
 export type { SpinnerColor, SpinnerPropsType, SpinnerSize } from "./Spinner/Spinner";
 export type { TabsPropsType } from "./Tabs/Tabs";
 export type { TextFieldPropsType, ValidationRule } from "./TextField/TextField";
+export type { ToggleProps } from "./Toggle/Toggle";

@@ -20,6 +20,8 @@ A React component library built on the [Atlassian Design System](https://atlassi
 - **5 calendar components** — `DatePicker`, `RangePicker`, `DayPicker`, `MonthPicker`, `YearPicker`
 - **Consistent design system** — every picker supports the same `size`, `variant`, `color`, `icon`, and `message` props
 - **Fully typed** — ships with `.d.ts` declarations; generic `<O>` parameter on every picker ties `output` to the `onChange` return type
+- **Theme tokens** — CSS custom properties for colour (with light fallbacks) plus an opt-in `[data-theme="dark"]` palette
+- **Localisable defaults** — Persian remains the default, while `Pagination` and `SelectInput` accept translated `labels` and pickers follow `locale`
 - **Peer-deps only** — requires `react` (18 or 19) as a peer dependency; no hidden runtime libraries
 
 ## Contents
@@ -29,6 +31,7 @@ A React component library built on the [Atlassian Design System](https://atlassi
 | [Installation](#installation)                   | npm / yarn                                                  |
 | [Calendar Pickers](#calendar-pickers)           | DatePicker, RangePicker, DayPicker, MonthPicker, YearPicker |
 | [Shared Calendar Props](#shared-calendar-props) | calendar, locale, format, output, monthLabel, etc.          |
+| [Theme tokens](#theme-tokens)                   | CSS custom properties and opt-in dark palette               |
 | [Styling Props](#styling-props)                 | size, variant, color, icons, messages, disabled             |
 | [Other Components](#other-components)           | Button, TextField, Modal, Toggle, etc.                      |
 | [Form Utilities](#form-utilities)               | FieldStatus, FormField, Spinner                             |
@@ -195,6 +198,41 @@ Every picker accepts these props to control calendar behaviour:
 
 ---
 
+## Theme tokens
+
+The package root entry includes CSS custom properties automatically; no separate
+CSS import is required. Existing component colors remain the light-theme defaults.
+Override tokens on an application container to customize the kit:
+
+```css
+.my-panel {
+  --sep-color-primary: #0052cc;
+  --sep-color-primary-hover: #0065ff;
+  --sep-color-surface: #ffffff;
+  --sep-color-text: #172b4d;
+  --sep-color-border: #dfe1e6;
+}
+```
+
+The token definitions live in `src/styles/tokens.css` and include color, spacing,
+radius, typography, elevation, focus and layering values. Component color rules
+use tokens with their original literal colors as fallbacks. Other token families
+are available for customization but are not yet used by every component rule.
+
+An opt-in dark palette is available on an ancestor:
+
+```tsx
+<div data-theme="dark">
+  <YourPanel />
+</div>
+```
+
+This attribute does not change application state, persist a preference or follow
+system preferences automatically. Portalled content must have a themed ancestor
+at its portal destination; set the attribute on `<html>` to theme the entire page.
+Light and dark previews are available in Storybook under
+**Foundation → Theme Tokens**.
+
 ## Styling Props
 
 All input-based pickers (`DatePicker`, `RangePicker`, `MonthPicker`, `YearPicker`) share these design-system props:
@@ -245,8 +283,8 @@ The library also ships the following UI components (non-calendar):
 | ----------------- | --------------------------------------------------------------- |
 | `Button`          | Button with `colorType`, icons, and `loading` that blocks clicks |
 | `TextField`       | Input with validation, `validating`, ARIA messages, `forwardRef` |
-| `Checkbox`        | Controlled checkbox with label and required indicator           |
-| `Toggle`          | On/off switch with disabled state                               |
+| `Checkbox`        | Controlled checkbox with label, required indicator, `forwardRef` |
+| `Toggle`          | On/off switch with disabled state and `forwardRef`              |
 | `SelectInput`     | Dropdown select with async loading/error/empty and retry states |
 | `Modal`           | Accessible dialog with focus trap, Esc/backdrop close, portal   |
 | `Tabs`            | ARIA tabs with roving tabindex, arrow/Home/End, RTL/LTR         |
@@ -305,6 +343,22 @@ existing Persian defaults remain unchanged.
 `Button` blocks `onClick` and sets `aria-busy` while `loading`, and `TextField`
 adds a polite `validating` state with `aria-invalid` / `aria-errormessage`
 wiring for errors.
+
+### API consistency and refs
+
+Interactive controls forward refs to their primary DOM node without adding new
+required props: `Button` and `DropDownMenu` to their native buttons, `Checkbox`
+and `TextField` to their native inputs, `Pagination` to its navigation landmark,
+`SelectInput` to its outer container, and `Toggle` to its switch surface.
+
+Callback contracts intentionally remain component-specific and backward
+compatible: `Button.onClick` and `Toggle.onChange` receive no arguments,
+`Checkbox.onChange` receives the next boolean, and SelectInput calls
+`onChange(option)` before `setSelectedOption(option)`.
+
+For Button leading icons, prefer `firstIconSrc` in new code. The legacy
+misspelled `fistIconSrc` prop remains supported and still works when used alone;
+when both are supplied, `firstIconSrc` wins.
 
 ---
 
@@ -433,11 +487,19 @@ npm test
 # run tests in watch mode
 npm run test:watch
 
+# run tests with the configured coverage thresholds
+npx jest --coverage --runInBand
+
 # type-check
 npm run typecheck
 
 # build the library
 npm run build
+
+# verify SSR rendering and the published package surface (after a build)
+npm run test:ssr
+npm run test:package
+npm run verify:package
 
 # build storybook static
 npm run build-storybook

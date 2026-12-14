@@ -18,4 +18,12 @@ describe("Checkbox", () => {
     expect(input).not.toBeChecked();
     input?.dispatchEvent(new MouseEvent("click", { bubbles: true }));
   });
+
+  test("forwards the native input ref", () => {
+    const ref = React.createRef<HTMLInputElement>();
+    const { container } = render(
+      <Checkbox ref={ref} checked={false} id="ref-checkbox" onChange={() => {}} />,
+    );
+    expect(ref.current).toBe(container.querySelector("input[type='checkbox']"));
+  });
 });

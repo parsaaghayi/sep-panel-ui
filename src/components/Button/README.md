@@ -6,7 +6,8 @@
 ## ویژگی‌ها
 
 - ✅ رنگ‌بندی‌های `base`، `primary`، `secondary`، `warning`، `danger`، `link`، `subtle` و `subtleLink`
-- ✅ آیکون اختیاری در ابتدا (`fistIconSrc`) و انتها (`lastIconSrc`)
+- ✅ آیکون اختیاری در ابتدا (`firstIconSrc`؛ `fistIconSrc` همچنان به‌عنوان alias قدیمی کار می‌کند) و انتها (`lastIconSrc`)
+- ✅ پشتیبانی از `ref` برای فوکوس یا اندازه‌گیری دکمه‌ی بومی
 - ✅ حالت `loading` با اسپینر، `aria-busy` و مسدود شدن کلیک
 - ✅ حالت `hasMore` برای دکمه‌ی آیکونی «بیشتر»
 - ✅ پشتیبانی از `disabled` و `className`
@@ -36,7 +37,8 @@ function MyComponent() {
 | `label`       | `string`                                                                                          | -          | متن دکمه (اجباری) و نام دسترس‌پذیر آن                            |
 | `type`        | `"submit" \| "reset" \| "button"`                                                                 | `"button"` | نوع دکمه در فرم                                                 |
 | `colorType`   | `"base" \| "primary" \| "secondary" \| "warning" \| "danger" \| "link" \| "subtle" \| "subtleLink"` | `"base"`   | نوع ظاهری دکمه                                                  |
-| `fistIconSrc` | `string`                                                                                          | -          | آدرس آیکون ابتدای دکمه (تزئینی)                                 |
+| `firstIconSrc` | `string`                                                                                         | -          | آدرس آیکون ابتدای دکمه (تزئینی، پیشنهادی)                        |
+| `fistIconSrc` | `string`                                                                                          | -          | alias قدیمی آیکون ابتدای دکمه؛ در صورت حضور `firstIconSrc` اولویت با آن است |
 | `lastIconSrc` | `string`                                                                                          | -          | آدرس آیکون انتهای دکمه (تزئینی)                                 |
 | `className`   | `string`                                                                                          | -          | کلاس سفارشی برای استایل‌دهی                                      |
 | `disabled`    | `boolean`                                                                                         | `false`    | غیرفعال کردن دکمه                                               |
@@ -52,7 +54,7 @@ function MyComponent() {
 <Button
   label="افزودن کاربر"
   colorType="primary"
-  fistIconSrc="/icons/add.svg"
+  firstIconSrc="/icons/add.svg"
   onClick={handleAdd}
 />
 ```
@@ -90,5 +92,6 @@ function MyComponent() {
 1. `label` تنها prop اجباری است.
 2. در حالت `loading`، محتوای بصری دکمه (برچسب و آیکون‌ها) با اسپینر جایگزین می‌شود.
 3. در حالت `hasMore`، آیکون «بیشتر» به‌جای برچسب و آیکون‌ها نمایش داده می‌شود.
-4. نام prop آیکون اول در سورس `fistIconSrc` است (با همین املای خاص) و باید دقیقاً همین‌طور استفاده شود.
+4. برای کد جدید از `firstIconSrc` استفاده کنید. `fistIconSrc` برای سازگاری قبلی باقی مانده و اگر هر دو داده شوند، `firstIconSrc` برنده است.
 5. `colorType` پیش‌فرض `"base"` دارد و در صورت عدم تنظیم، دکمه با استایل پایه نمایش داده می‌شود.
+6. `ref` به `<button>` بومی وصل می‌شود. `onClick` بدون آرگومان صدا زده می‌شود و در حالت `disabled` یا `loading` اجرا نمی‌شود.

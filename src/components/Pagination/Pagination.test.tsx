@@ -148,4 +148,18 @@ describe("Pagination", () => {
     expect(screen.getByRole("button", { name: "Previous" })).toBeDisabled();
     expect(screen.getByRole("button", { name: "Page 2" })).toBeInTheDocument();
   });
+
+  test("forwards a ref to the navigation landmark", () => {
+    const ref = React.createRef<HTMLElement>();
+    render(
+      <Pagination
+        ref={ref}
+        currentPage={1}
+        totalPage={3}
+        setPageNumber={() => {}}
+        direction="ltr"
+      />,
+    );
+    expect(ref.current).toBe(screen.getByRole("navigation"));
+  });
 });

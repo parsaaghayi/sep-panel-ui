@@ -14,7 +14,7 @@
   border: none;
   border-radius: 3px;
   background: var(--neutral-light-no-1, rgba(255, 255, 255, 0));
-  color: var(--neutral-light-n-500, #42526e);
+  color: var(--neutral-light-n-500, var(--sep-color-text-secondary, #42526e));
   font-family: inherit;
   font-size: 14px;
   font-style: normal;
@@ -27,7 +27,7 @@
 .paginationParent .next:focus-visible,
 .paginationGotoButton:focus-visible,
 .paginationGotoInput:focus-visible {
-  outline: 2px solid var(--Blue-B400, #0052cc);
+  outline: 2px solid var(--Blue-B400, var(--sep-color-primary, #0052cc));
   outline-offset: 2px;
 }
 .paginationParent .paginationNumber:disabled {
@@ -35,12 +35,12 @@
 }
 .paginationParent .paginationNumber:hover {
   background: var(--neutral-light-alpha-n-30-a, rgba(9, 30, 66, 0.08));
-  color: var(--neutral-light-n-500, #42526e);
+  color: var(--neutral-light-n-500, var(--sep-color-text-secondary, #42526e));
 }
 
 .paginationParent .paginationNumber:active {
   background: var(--blue-b-7560, rgba(179, 212, 255, 0.6));
-  color: var(--Blue-B400, #0052cc);
+  color: var(--Blue-B400, var(--sep-color-primary, #0052cc));
 }
 
 .paginationParent .paginationNumber.currentPage {
@@ -50,8 +50,8 @@
   align-items: center;
   gap: 10px;
   border-radius: 3px;
-  background: var(--neutral-light-n-700, #253858);
-  color: var(--neutral-light-n-20, #f4f5f7);
+  background: var(--neutral-light-n-700, var(--sep-color-neutral-800, #253858));
+  color: var(--neutral-light-n-20, var(--sep-color-surface-raised, #f4f5f7));
   font-size: 14px;
   font-style: normal;
   font-weight: 400;
@@ -60,13 +60,13 @@
 }
 .paginationParent .paginationNumber.betweenPages {
   font-size: 14px;
-  color: #1e1e1e;
+  color: var(--sep-color-neutral-900, #1e1e1e);
   cursor: default;
   border: none;
 }
 .paginationParent .paginationNumber.betweenPages:hover {
   background: var(--neutral-light-alpha-n-30-a, rgba(9, 30, 66, 0.08));
-  color: var(--neutral-light-n-500, #42526e);
+  color: var(--neutral-light-n-500, var(--sep-color-text-secondary, #42526e));
 }
 .paginationParent .prev,
 .paginationParent .next {
@@ -103,7 +103,7 @@
   align-items: center;
   gap: 8px;
   margin-inline-end: 8px;
-  background: var(--neutral-light-n-100, #f4f5f7);
+  background: var(--neutral-light-n-100, var(--sep-color-surface-raised, #f4f5f7));
   border-radius: 8px;
   padding: 4px 8px;
   box-shadow: 0 1px 2px rgba(9, 30, 66, 0.04);
@@ -124,36 +124,36 @@
 
 .paginationGotoInput {
   width: 100px;
-  border: 1px solid var(--neutral-light-n-200, #dfe1e6);
+  border: 1px solid var(--neutral-light-n-200, var(--sep-color-border, #dfe1e6));
   border-radius: 6px;
   padding: 4px 8px;
   font-size: 14px;
   outline: none;
   transition: border 0.2s;
-  background: #fff;
+  background: var(--sep-color-surface, #fff);
 }
 
 .paginationGotoInput:focus {
-  border: 1.5px solid var(--primary, #0052cc);
+  border: 1.5px solid var(--primary, var(--sep-color-primary, #0052cc));
 }
 
 .paginationGotoButton {
   padding: 4px 12px;
   border: none;
   border-radius: 6px;
-  background: var(--primary, #0052cc);
-  color: #fff;
+  background: var(--primary, var(--sep-color-primary, #0052cc));
+  color: var(--sep-color-text-inverse, #fff);
   font-size: 14px;
   cursor: pointer;
   transition: background 0.2s;
 }
 
 .paginationGotoButton:disabled {
-  background: var(--neutral-light-n-200, #dfe1e6);
-  color: #aaa;
+  background: var(--neutral-light-n-200, var(--sep-color-border, #dfe1e6));
+  color: var(--sep-color-neutral-250, #aaa);
   cursor: not-allowed;
 }
 
 .paginationGotoButton:not(:disabled):hover {
-  background: var(--primary-dark, #0747a6);
+  background: var(--primary-dark, var(--sep-color-primary-active, #0747a6));
 }

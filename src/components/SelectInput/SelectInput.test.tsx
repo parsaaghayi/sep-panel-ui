@@ -419,4 +419,22 @@ describe("SelectInput", () => {
       unmount();
     });
   });
+
+  test("forwards a ref to the outer container without breaking internal refs", () => {
+    const ref = React.createRef<HTMLDivElement>();
+    const { container } = render(
+      <SelectInput
+        ref={ref}
+        label="ref select"
+        placeHolder="choose"
+        menuItems={[{ label: "A", value: "a" }]}
+        selectedOption={null}
+        setSelectedOption={() => {}}
+        onChange={() => {}}
+      />,
+    );
+    expect(ref.current).toBe(container.querySelector(".selectInput-container"));
+    fireEvent.click(screen.getByRole("combobox", { name: "ref select" }));
+    expect(screen.getByRole("listbox")).toBeInTheDocument();
+  });
 });

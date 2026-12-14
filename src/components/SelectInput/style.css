@@ -15,7 +15,7 @@
   gap: 4px;
 }
 .selectInput-title-text {
-  color: #6b778c;
+  color: var(--sep-color-text-muted, #6b778c);
   font-size: 12px;
   font-style: normal;
   font-weight: 600;
@@ -25,7 +25,7 @@
   z-index: 200;
 }
 .selectInput-title-required {
-  color: #bf2600;
+  color: var(--sep-color-danger-active, #bf2600);
   text-align: start;
   font-feature-settings:
     "liga" off,
@@ -45,8 +45,8 @@
   justify-content: space-between;
   gap: 6px;
   border-radius: 3px;
-  border: 2px solid #dfe1e6;
-  background: #fafbfc;
+  border: 2px solid var(--sep-color-border, #dfe1e6);
+  background: var(--sep-color-surface-muted, #fafbfc);
   cursor: pointer;
   z-index: 200;
   outline: none;
@@ -58,16 +58,16 @@
   align-items: center;
   gap: 6px;
   border-radius: 3px;
-  border: 2px solid #dfe1e6;
-  background: #ebecf0;
+  border: 2px solid var(--sep-color-border, #dfe1e6);
+  background: var(--sep-color-surface-sunken, #ebecf0);
 }
 .selectInput-input:focus {
-  border: 2px solid #0052cc;
-  background: #fff;
+  border: 2px solid var(--sep-color-primary, #0052cc);
+  background: var(--sep-color-surface, #fff);
   box-shadow: 0 0 0 2px rgba(0, 82, 204, 0.2);
 }
 .selectInput-input:focus:hover {
-  background: #f4f5f7;
+  background: var(--sep-color-surface-raised, #f4f5f7);
 }
 
 .selectInput-input-dropdownIcon {
@@ -83,14 +83,14 @@
   content: "";
   width: 10px;
   height: 10px;
-  border-inline-end: 2px solid #333;
-  border-bottom: 2px solid #333;
+  border-inline-end: 2px solid var(--sep-color-text-dark, #333);
+  border-bottom: 2px solid var(--sep-color-text-dark, #333);
   transform: rotate(45deg);
   position: absolute;
   top: 4px;
 }
 .selectInput-input-placeholder {
-  color: #7a869a;
+  color: var(--sep-color-neutral-400, #7a869a);
   font-size: 14px;
   font-style: normal;
   font-weight: 400;
@@ -98,7 +98,7 @@
   user-select: none;
 }
 .selectInput-input-text {
-  color: #091e42;
+  color: var(--sep-color-text-strong, #091e42);
   font-size: 14px;
   font-style: normal;
   font-weight: 400;
@@ -114,7 +114,7 @@
   flex-direction: column;
   padding: 4px 0px;
   border-radius: 4px;
-  background: #fff;
+  background: var(--sep-color-surface, #fff);
   box-shadow:
     0px 3px 5px 0px rgba(9, 30, 66, 0.2),
     0px 0px 1px 0px rgba(9, 30, 66, 0.31);
@@ -146,7 +146,7 @@
   display: flex;
   padding: 6px 16px;
   align-items: center;
-  color: #172b4d;
+  color: var(--sep-color-text, #172b4d);
   font-size: 14px;
   font-style: normal;
   font-weight: 400;
@@ -158,37 +158,37 @@
 }
 .selectInput-menu-menuItem:hover,
 .selectInput-menu-menuItem.highlighted {
-  background-color: #ebecf0;
+  background-color: var(--sep-color-surface-sunken, #ebecf0);
 }
 .selectInput-menu-menuItem.selected {
-  background-color: #e3fcef;
+  background-color: var(--sep-color-success-subtle, #e3fcef);
   font-weight: 500;
 }
 .selectInput-menu-menuItem.selected.highlighted {
-  background-color: #d4edda;
+  background-color: var(--sep-color-success-subtle-alt, #d4edda);
 }
 
 .selectInput-container.disabled .selectInput-input {
-  background: #fafbfc;
+  background: var(--sep-color-surface-muted, #fafbfc);
   cursor: default;
 }
 .selectInput-container.disabled .selectInput-input-dropdownIcon::after {
-  border-inline-end: 2px solid #a5adba;
-  border-bottom: 2px solid #a5adba;
+  border-inline-end: 2px solid var(--sep-color-neutral-300, #a5adba);
+  border-bottom: 2px solid var(--sep-color-neutral-300, #a5adba);
   cursor: default;
 }
 .selectInput-container.disabled .selectInput-input-placeholder {
-  color: #a5adba;
+  color: var(--sep-color-neutral-300, #a5adba);
 }
 .selectInput-container.disabled .selectInput-input-text {
-  color: #a5adba;
+  color: var(--sep-color-neutral-300, #a5adba);
 }
 
 .selectInput-menu-status {
   display: flex;
   padding: 10px 16px;
   align-items: center;
-  color: #6b778c;
+  color: var(--sep-color-text-muted, #6b778c);
   font-size: 14px;
   font-style: normal;
   font-weight: 400;
@@ -196,7 +196,7 @@
   user-select: none;
 }
 .selectInput-menu-status-error {
-  color: #bf2600;
+  color: var(--sep-color-danger-active, #bf2600);
 }
 .selectInput-menu-retryRow {
   display: flex;
@@ -206,7 +206,7 @@
 .selectInput-menu-retryButton {
   border: none;
   background: none;
-  color: #0052cc;
+  color: var(--sep-color-primary, #0052cc);
   font-size: 13px;
   font-weight: 500;
   cursor: pointer;
@@ -216,7 +216,7 @@
   text-decoration: underline;
 }
 .selectInput-menu-retryButton:focus-visible {
-  outline: 2px solid #0052cc;
+  outline: 2px solid var(--sep-color-primary, #0052cc);
   outline-offset: 2px;
   border-radius: 2px;
 }

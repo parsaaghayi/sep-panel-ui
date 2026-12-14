@@ -14,8 +14,8 @@
   z-index: 10;
 }
 .checkbox-input:checked ~ .checkbox-square {
-  background-color: #0052cc;
-  border: 3px solid #0052cc;
+  background-color: var(--sep-color-primary, #0052cc);
+  border: 3px solid var(--sep-color-primary, #0052cc);
 }
 .checkbox-square {
   width: 20px;
@@ -23,9 +23,9 @@
   cursor: pointer;
   margin: 0;
   margin: 0px 3px;
-  border: 3px solid #dfe1e6;
+  border: 3px solid var(--sep-color-border, #dfe1e6);
   border-radius: 8px;
-  background-color: #fafbfc;
+  background-color: var(--sep-color-surface-muted, #fafbfc);
   position: relative;
   z-index: 1;
 }
@@ -50,17 +50,17 @@
   transform: rotate(45deg);
 }
 .checkbox-input:checked {
-  background-color: #0052cc;
+  background-color: var(--sep-color-primary, #0052cc);
 }
 .checkbox-square:hover,
 .checkbox-input:hover ~ .checkbox-square {
-  background-color: #0065ff;
-  border: 3px solid #0065ff;
+  background-color: var(--sep-color-primary-hover, #0065ff);
+  border: 3px solid var(--sep-color-primary-hover, #0065ff);
 }
 .checkbox-square:active,
 .checkbox-input:active ~ .checkbox-square {
-  border: 3px solid #deebff;
-  background-color: #deebff;
+  border: 3px solid var(--sep-color-primary-subtle, #deebff);
+  background-color: var(--sep-color-primary-subtle, #deebff);
 }
 
 span.checkbox-square.disabled,
@@ -71,12 +71,12 @@ span.checkbox-square.disabled:focus,
 .checkbox-input.disabled ~ span.checkbox-square.disabled:hover,
 .checkbox-input.disabled ~ span.checkbox-square.disabled:active,
 .checkbox-input.disabled ~ span.checkbox-square.disabled:focus {
-  border: 3px solid #f4f5f7;
-  background-color: #f4f5f7;
+  border: 3px solid var(--sep-color-surface-raised, #f4f5f7);
+  background-color: var(--sep-color-surface-raised, #f4f5f7);
   cursor: default;
 }
 .checkbox-label {
-  color: var(--neutral-light-n-900, #091e42);
+  color: var(--neutral-light-n-900, var(--sep-color-text-strong, #091e42));
   font-size: 14px;
   font-style: normal;
   font-weight: 400;
@@ -89,10 +89,10 @@ span.checkbox-square.disabled:focus,
 }
 .checkbox-label.disabled,
 .checkbox-label.disabled:hover {
-  color: var(--neutral-light-n-900, #091e42);
+  color: var(--neutral-light-n-900, var(--sep-color-text-strong, #091e42));
   background-color: rgba(0, 0, 0, 0);
   cursor: default;
 }
 .checkbox-required {
-  color: #bf2600;
+  color: var(--sep-color-danger-active, #bf2600);
 }

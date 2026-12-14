@@ -22,7 +22,7 @@
   gap: 4px;
 }
 .radioGroup-title {
-  color: var(--neutral-light-n-200, #6b778c);
+  color: var(--neutral-light-n-200, var(--sep-color-text-muted, #6b778c));
   font-size: 12px;
   font-style: normal;
   font-weight: 600;
@@ -44,14 +44,14 @@
   z-index: 10;
 }
 .radioGroup-input:checked ~ .radioGroup-circle {
-  background-color: #0052cc;
-  border: 3px solid #0052cc;
+  background-color: var(--sep-color-primary, #0052cc);
+  border: 3px solid var(--sep-color-primary, #0052cc);
 }
 .radioGroup-circle {
   width: 12px;
   height: 12px;
   cursor: pointer;
-  border: 3px solid #dfe1e6;
+  border: 3px solid var(--sep-color-border, #dfe1e6);
   border-radius: 50%;
   background-color: white;
   position: relative;
@@ -76,43 +76,43 @@
 }
 
 .radioGroup-input:active ~ .radioGroup-circle::after {
-  background-color: #0052cc;
+  background-color: var(--sep-color-primary, #0052cc);
 }
 
 .radioGroup-input.disabled ~ span.radioGroup-circle.disabled::after {
-  background-color: #a5adba;
+  background-color: var(--sep-color-neutral-300, #a5adba);
 }
 
 .radioGroup-input:hover,
 .radioGroup-input:active {
-  background-color: #ebecf0;
+  background-color: var(--sep-color-surface-sunken, #ebecf0);
 }
 .radioGroup-input:hover ~ .radioGroup-circle,
 .radioGroup-input:active ~ .radioGroup-circle {
-  background-color: #ebecf0;
+  background-color: var(--sep-color-surface-sunken, #ebecf0);
 }
 .radioGroup-input:focus ~ .radioGroup-circle {
-  border: 3px solid#4c9aff;
-  background-color: #fafbfc;
+  border: 3px solidvar(--sep-color-primary-light, #4c9aff);
+  background-color: var(--sep-color-surface-muted, #fafbfc);
 }
 
 .radioGroup-input:checked:hover ~ .radioGroup-circle {
-  background-color: #0065ff;
-  border: 3px solid #0065ff;
+  background-color: var(--sep-color-primary-hover, #0065ff);
+  border: 3px solid var(--sep-color-primary-hover, #0065ff);
 }
 .radioGroup-input:checked:active ~ .radioGroup-circle {
-  background-color: #deebff;
+  background-color: var(--sep-color-primary-subtle, #deebff);
 }
 .radioGroup-input:checked:active ~ .radioGroup-circle::after {
-  background-color: #ffffff;
+  background-color: var(--sep-color-text-inverse, #ffffff);
 }
 .radioGroup-input:checked:focus ~ .radioGroup-circle {
-  border: 3px solid#4c9aff;
-  background-color: #0052cc;
+  border: 3px solidvar(--sep-color-primary-light, #4c9aff);
+  background-color: var(--sep-color-primary, #0052cc);
 }
 
 .radioGroup-label {
-  color: var(--neutral-light-n-900, #091e42);
+  color: var(--neutral-light-n-900, var(--sep-color-text-strong, #091e42));
   font-size: 14px;
   font-style: normal;
   font-weight: 400;
@@ -125,12 +125,12 @@
 }
 .radioGroup-label.disabled,
 .radioGroup-label.disabled:hover {
-  color: var(--neutral-light-n-900, #091e42);
+  color: var(--neutral-light-n-900, var(--sep-color-text-strong, #091e42));
   background-color: rgba(0, 0, 0, 0);
   cursor: default;
 }
 .radioGroup-required {
-  color: #bf2600;
+  color: var(--sep-color-danger-active, #bf2600);
 }
 span.radioGroup-circle.disabled,
 span.radioGroup-circle.disabled:hover,
@@ -140,7 +140,7 @@ span.radioGroup-circle.disabled:focus,
 .radioGroup-input.disabled ~ span.radioGroup-circle.disabled:hover,
 .radioGroup-input.disabled ~ span.radioGroup-circle.disabled:active,
 .radioGroup-input.disabled ~ span.radioGroup-circle.disabled:focus {
-  border: 3px solid #f4f5f7;
-  background-color: #f4f5f7;
+  border: 3px solid var(--sep-color-surface-raised, #f4f5f7);
+  background-color: var(--sep-color-surface-raised, #f4f5f7);
   cursor: default;
 }

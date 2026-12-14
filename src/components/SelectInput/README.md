@@ -147,3 +147,4 @@ function MyComponent() {
 7. مقدار `0` عددی یک مقدار معتبر است و مثل placeholder/null رفتار نمی‌شود.
 8. `dropdownPosition="auto"` بر اساس فضای موجود بالا/پایین، `bottom` یا `top` را انتخاب می‌کند.
 9. مقادیر `start/end` منطقی هستند (در RTL، `start` = راست و `end` = چپ).
+10. `ref` به کانتینر بیرونی (`.selectInput-container`) وصل می‌شود و refهای داخلی منو/تریگر را تغییر نمی‌دهد.

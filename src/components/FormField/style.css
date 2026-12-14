@@ -6,12 +6,12 @@
 }
 
 .formField-label {
-  color: var(--neutral-light-n-500, #42526e);
+  color: var(--neutral-light-n-500, var(--sep-color-text-secondary, #42526e));
   font-size: 12px;
   font-weight: 600;
   line-height: 16px;
 }
 
 .formField-required {
-  color: var(--Red-R500, #bf2600);
+  color: var(--Red-R500, var(--sep-color-danger-active, #bf2600));
 }

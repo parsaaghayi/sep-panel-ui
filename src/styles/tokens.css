@@ -1,0 +1,149 @@
+/**
+ * SEP Panel UI design tokens.
+ *
+ * Components reference these variables with their previous literal value as a
+ * fallback, so the package still renders correctly if a consumer does not load
+ * this file. The package root entry includes these styles automatically.
+ * Override the variables on an application container to theme the kit.
+ */
+:root {
+  /* Brand / primary */
+  --sep-color-primary: #0052cc;
+  --sep-color-primary-hover: #0065ff;
+  --sep-color-primary-active: #0747a6;
+  --sep-color-primary-light: #4c9aff;
+  --sep-color-primary-subtle: #deebff;
+  --sep-color-accent-blue: #3b82f6;
+  --sep-color-accent-purple: #8b5cf6;
+
+  /* Surfaces */
+  --sep-color-surface: #ffffff;
+  --sep-color-surface-muted: #fafbfc;
+  --sep-color-surface-raised: #f4f5f7;
+  --sep-color-surface-sunken: #ebecf0;
+
+  /* Borders and neutral scale */
+  --sep-color-border: #dfe1e6;
+  --sep-color-neutral-250: #aaaaaa;
+  --sep-color-neutral-300: #a5adba;
+  --sep-color-neutral-350: #8993a4;
+  --sep-color-neutral-400: #7a869a;
+  --sep-color-neutral-500: #505f79;
+  --sep-color-neutral-550: #5e6c84;
+  --sep-color-neutral-800: #253858;
+  --sep-color-neutral-900: #1e1e1e;
+  --sep-color-text-dark: #333333;
+
+  /* Text */
+  --sep-color-text: #172b4d;
+  --sep-color-text-strong: #091e42;
+  --sep-color-text-secondary: #42526e;
+  --sep-color-text-muted: #6b778c;
+
+  /* Status */
+  --sep-color-danger: #de350b;
+  --sep-color-danger-hover: #ff5630;
+  --sep-color-danger-active: #bf2600;
+  --sep-color-warning: #ffab00;
+  --sep-color-warning-hover: #ffc400;
+  --sep-color-warning-active: #ff991f;
+  --sep-color-success: #00875a;
+  --sep-color-success-light: #36b37e;
+  --sep-color-success-subtle: #e3fcef;
+  --sep-color-success-subtle-alt: #d4edda;
+
+  /* Spacing */
+  --sep-space-0: 0;
+  --sep-space-1: 4px;
+  --sep-space-2: 8px;
+  --sep-space-3: 12px;
+  --sep-space-4: 16px;
+  --sep-space-5: 20px;
+  --sep-space-6: 24px;
+  --sep-space-8: 32px;
+
+  /* Radius */
+  --sep-radius-sm: 3px;
+  --sep-radius-md: 6px;
+  --sep-radius-lg: 12px;
+  --sep-radius-pill: 999px;
+
+  /* Typography */
+  --sep-font-family:
+    -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  --sep-font-size-xs: 11px;
+  --sep-font-size-sm: 12px;
+  --sep-font-size-md: 14px;
+  --sep-font-size-lg: 16px;
+  --sep-font-weight-regular: 400;
+  --sep-font-weight-medium: 500;
+  --sep-font-weight-semibold: 600;
+  --sep-line-height-tight: 16px;
+  --sep-line-height-normal: 20px;
+  --sep-line-height-relaxed: 24px;
+
+  /* Text on filled/colored backgrounds */
+  --sep-color-text-inverse: #ffffff;
+
+  /* Elevation and focus */
+  --sep-shadow-raised: 0 4px 12px rgba(9, 30, 66, 0.15);
+  --sep-shadow-overlay: 0 8px 24px rgba(9, 30, 66, 0.25);
+  --sep-focus-ring-color: #4c9aff;
+  --sep-focus-ring: 0 0 0 2px var(--sep-focus-ring-color);
+
+  /* Layering */
+  --sep-z-dropdown: 1000;
+  --sep-z-sticky: 1100;
+  --sep-z-modal: 1400;
+  --sep-z-toast: 1500;
+}
+
+/**
+ * Dark theme. Opt in with `<html data-theme="dark">` (or any ancestor) and the
+ * same variables are overridden; components need no dark-specific selectors.
+ */
+[data-theme="dark"] {
+  --sep-color-surface: #1d2125;
+  --sep-color-surface-muted: #22272b;
+  --sep-color-surface-raised: #22272b;
+  --sep-color-surface-sunken: #2c333a;
+
+  --sep-color-border: #3b4149;
+  --sep-color-neutral-250: #4b5563;
+  --sep-color-neutral-300: #6b778c;
+  --sep-color-neutral-350: #8993a4;
+  --sep-color-neutral-400: #9aa5b8;
+  --sep-color-neutral-500: #b6c2cf;
+  --sep-color-neutral-550: #b6c2cf;
+  --sep-color-neutral-800: #dee4ea;
+  --sep-color-neutral-900: #f7f8f9;
+  --sep-color-text-dark: #e6edf3;
+
+  --sep-color-text: #dee4ea;
+  --sep-color-text-strong: #f7f8f9;
+  --sep-color-text-secondary: #b6c2cf;
+  --sep-color-text-muted: #9aa5b8;
+  /* Dark filled surfaces (primary/danger) are light in dark mode, so text on
+     them must be dark to keep WCAG AA contrast. */
+  --sep-color-text-inverse: #091e42;
+
+  --sep-color-primary: #579dff;
+  --sep-color-primary-hover: #85b8ff;
+  --sep-color-primary-active: #388bff;
+  --sep-color-primary-light: #85b8ff;
+  --sep-color-primary-subtle: #09326c;
+
+  --sep-color-danger: #f87168;
+  --sep-color-danger-hover: #fd9891;
+  --sep-color-danger-active: #c9372c;
+  --sep-color-warning: #f5cd47;
+  --sep-color-warning-hover: #f8e6a0;
+  --sep-color-warning-active: #e2b203;
+  --sep-color-success: #4bce97;
+  --sep-color-success-light: #7ee2b8;
+  --sep-color-success-subtle: #143c2e;
+  --sep-color-success-subtle-alt: #143c2e;
+
+  --sep-shadow-raised: 0 4px 12px rgba(0, 0, 0, 0.45);
+  --sep-shadow-overlay: 0 8px 24px rgba(0, 0, 0, 0.55);
+}

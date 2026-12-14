@@ -3,7 +3,7 @@
   align-items: center;
   gap: 6px;
   width: 100%;
-  color: var(--neutral-light-n-400, #505f79);
+  color: var(--neutral-light-n-400, var(--sep-color-neutral-500, #505f79));
   font-size: 12px;
   font-style: normal;
   font-weight: 400;
@@ -25,15 +25,15 @@
 }
 
 .fieldStatus-error {
-  color: var(--Red-R500, #bf2600);
+  color: var(--Red-R500, var(--sep-color-danger-active, #bf2600));
 }
 
 .fieldStatus-success {
-  color: var(--Green-G400, #00875a);
+  color: var(--Green-G400, var(--sep-color-success, #00875a));
 }
 
 .fieldStatus-empty {
-  color: var(--neutral-light-n-90, #8993a4);
+  color: var(--neutral-light-n-90, var(--sep-color-neutral-350, #8993a4));
 }
 
 .fieldStatus-retry {
@@ -42,7 +42,7 @@
   border: none;
   background: none;
   padding: 2px 4px;
-  color: var(--Blue-B400, #0052cc);
+  color: var(--Blue-B400, var(--sep-color-primary, #0052cc));
   font-size: 12px;
   font-weight: 600;
   cursor: pointer;
@@ -54,7 +54,7 @@
 }
 
 .fieldStatus-retry:focus-visible {
-  outline: 2px solid var(--Blue-B400, #0052cc);
+  outline: 2px solid var(--Blue-B400, var(--sep-color-primary, #0052cc));
   outline-offset: 2px;
 }
 

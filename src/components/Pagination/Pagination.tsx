@@ -80,7 +80,7 @@ export function getPageItems(currentPage: number, totalPage: number): PageItem[]
   return items;
 }
 
-const Pagination: React.FC<PaginationPropsType> = ({
+const Pagination = React.forwardRef<HTMLElement, PaginationPropsType>(({
   currentPage,
   totalPage,
   className,
@@ -90,7 +90,7 @@ const Pagination: React.FC<PaginationPropsType> = ({
   disabled = false,
   loadingText,
   labels,
-}) => {
+}, ref) => {
   const mergedLabels = { ...defaultPaginationLabels, ...labels };
   const [gotoValue, setGotoValue] = useState("");
   const inputId = useId();
@@ -126,6 +126,7 @@ const Pagination: React.FC<PaginationPropsType> = ({
 
   return (
     <nav
+      ref={ref}
       className={`paginationParent select-none ${className ? className : ""}`.trim()}
       style={{ direction }}
       aria-label={mergedLabels.pagination}
@@ -213,6 +214,8 @@ const Pagination: React.FC<PaginationPropsType> = ({
       ) : null}
     </nav>
   );
-};
+});
+
+Pagination.displayName = "Pagination";
 
 export default Pagination;

@@ -36,6 +36,7 @@ const PickerShell: React.FC<PickerShellProps> = ({
   open,
   onOpenChange,
   displayValue,
+  locale,
   direction,
   dropdownPosition,
   children,
@@ -60,7 +61,7 @@ const PickerShell: React.FC<PickerShellProps> = ({
       setResolvedPosition(requested);
       return;
     }
-    if (inputRef.current) {
+    if (inputRef.current && typeof window !== "undefined") {
       const rect = inputRef.current.getBoundingClientRect();
       const spaceBelow = window.innerHeight - rect.bottom;
       const spaceAbove = rect.top;
@@ -73,7 +74,7 @@ const PickerShell: React.FC<PickerShellProps> = ({
   }, [open]);
 
   useEffect(() => {
-    if (!open) return;
+    if (!open || typeof document === "undefined") return;
 
     const handleClickOutside = (event: MouseEvent) => {
       if (containerRef.current && !containerRef.current.contains(event.target as Node)) {
@@ -187,7 +188,7 @@ const PickerShell: React.FC<PickerShellProps> = ({
         <FieldStatus
           id={loadingId}
           kind="loading"
-          message={loadingText ?? "در حال بارگذاری..."}
+          message={loadingText ?? (locale === "en" ? "Loading..." : "در حال بارگذاری...")}
           className="datePicker-status"
         />
       ) : guidMessage || successMessage || errorMessage ? (

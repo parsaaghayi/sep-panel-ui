@@ -44,48 +44,48 @@
 
 /* Variants */
 .datePicker-outlined .datePicker-input {
-  border: 2px solid var(--neutral-light-n-40, #dfe1e6);
-  background: var(--neutral-light-n-10, #fafbfc);
+  border: 2px solid var(--neutral-light-n-40, var(--sep-color-border, #dfe1e6));
+  background: var(--neutral-light-n-10, var(--sep-color-surface-muted, #fafbfc));
 }
 
 .datePicker-filled .datePicker-input {
   border: none;
-  border-bottom: 2px solid var(--neutral-light-n-40, #dfe1e6);
-  background: var(--neutral-light-n-20, #f4f5f7);
+  border-bottom: 2px solid var(--neutral-light-n-40, var(--sep-color-border, #dfe1e6));
+  background: var(--neutral-light-n-20, var(--sep-color-surface-raised, #f4f5f7));
   border-radius: 4px 4px 0 0;
 }
 
 .datePicker-standard .datePicker-input {
   border: none;
-  border-bottom: 1px solid var(--neutral-light-n-40, #dfe1e6);
+  border-bottom: 1px solid var(--neutral-light-n-40, var(--sep-color-border, #dfe1e6));
   background: transparent;
   border-radius: 0;
 }
 
 /* Colors */
 .datePicker-primary .datePicker-input:focus-within {
-  border-color: var(--Blue-B100, #4c9aff);
+  border-color: var(--Blue-B100, var(--sep-color-primary-light, #4c9aff));
 }
 
 .datePicker-secondary .datePicker-input:focus-within {
-  border-color: var(--Purple-P100, #8b5cf6);
+  border-color: var(--Purple-P100, var(--sep-color-accent-purple, #8b5cf6));
 }
 
 .datePicker-error .datePicker-input:focus-within {
-  border-color: var(--Red-R400, #de350b);
+  border-color: var(--Red-R400, var(--sep-color-danger, #de350b));
 }
 
 .datePicker-warning .datePicker-input:focus-within {
-  border-color: var(--Yellow-Y400, #ffab00);
+  border-color: var(--Yellow-Y400, var(--sep-color-warning, #ffab00));
 }
 
 .datePicker-success .datePicker-input:focus-within {
-  border-color: var(--Green-G400, #00875a);
+  border-color: var(--Green-G400, var(--sep-color-success, #00875a));
 }
 
 /* Label */
 .datePicker-container .datePicker-label {
-  color: var(--neutral-light-n-200, #6b778c);
+  color: var(--neutral-light-n-200, var(--sep-color-text-muted, #6b778c));
   font-size: 12px;
   font-style: normal;
   font-weight: 600;
@@ -93,7 +93,7 @@
 }
 
 .datePicker-required {
-  color: var(--Red-R400, #de350b);
+  color: var(--Red-R400, var(--sep-color-danger, #de350b));
 }
 
 /* Input Container */
@@ -104,8 +104,8 @@
   padding: 8px;
   height: 40px;
   border-radius: 4px;
-  background: var(--neutral-light-n-10, #fafbfc);
-  border: 2px solid var(--neutral-light-n-40, #dfe1e6);
+  background: var(--neutral-light-n-10, var(--sep-color-surface-muted, #fafbfc));
+  border: 2px solid var(--neutral-light-n-40, var(--sep-color-border, #dfe1e6));
   gap: 6px;
   transition: all 0.2s ease-in-out;
   cursor: text;
@@ -127,7 +127,7 @@
   outline: none;
   border: none;
   width: 100%;
-  color: var(--neutral-light-n-100, #7a869a);
+  color: var(--neutral-light-n-100, var(--sep-color-neutral-400, #7a869a));
   font-size: 14px;
   font-style: normal;
   font-weight: 400;
@@ -145,7 +145,7 @@
 
 /* Read-only state */
 .datePicker-input.readOnly {
-  background: var(--neutral-light-n-20, #f4f5f7);
+  background: var(--neutral-light-n-20, var(--sep-color-surface-raised, #f4f5f7));
   cursor: default;
 }
 
@@ -184,7 +184,7 @@
 }
 
 .datePicker-container .datePicker-input.errorMessage {
-  border: 2px solid var(--Red-R400, #de350b);
+  border: 2px solid var(--Red-R400, var(--sep-color-danger, #de350b));
 }
 
 .datePicker-container .datePicker-guidMessage,
@@ -198,15 +198,15 @@
 }
 
 .datePicker-container .datePicker-guidMessage {
-  color: var(--neutral-light-n-100, #7a869a);
+  color: var(--neutral-light-n-100, var(--sep-color-neutral-400, #7a869a));
 }
 
 .datePicker-container .datePicker-successMessage {
-  color: var(--Green-G400, #00875a);
+  color: var(--Green-G400, var(--sep-color-success, #00875a));
 }
 
 .datePicker-container .datePicker-errorMessage {
-  color: var(--Red-R400, #de350b);
+  color: var(--Red-R400, var(--sep-color-danger, #de350b));
 }
 
 .datePicker-container .datePicker-guidIcon {
@@ -232,23 +232,23 @@
 
 /* Hover and Focus states */
 .datePicker-container .datePicker-input:hover {
-  border: 2px solid var(--neutral-light-n-40, #dfe1e6);
-  background: var(--neutral-light-n-30, #ebecf0);
+  border: 2px solid var(--neutral-light-n-40, var(--sep-color-border, #dfe1e6));
+  background: var(--neutral-light-n-30, var(--sep-color-surface-sunken, #ebecf0));
 }
 
 .datePicker-container .datePicker-input:focus-within {
-  background: var(--neutral-light-no, #fff);
-  border: 2px solid var(--Blue-B100, #4c9aff);
+  background: var(--neutral-light-no, var(--sep-color-surface, #fff));
+  border: 2px solid var(--Blue-B100, var(--sep-color-primary-light, #4c9aff));
 }
 
 .datePicker-container .datePicker-input.disabled {
-  background: var(--neutral-light-n-10, #fafbfc);
-  border-color: var(--neutral-light-n-30, #ebecf0);
+  background: var(--neutral-light-n-10, var(--sep-color-surface-muted, #fafbfc));
+  border-color: var(--neutral-light-n-30, var(--sep-color-surface-sunken, #ebecf0));
   cursor: not-allowed;
 }
 
 .datePicker-container .datePicker-input.disabled .datePicker-inputElement {
-  color: var(--neutral-light-n-70, #a5adba);
+  color: var(--neutral-light-n-70, var(--sep-color-neutral-300, #a5adba));
   cursor: not-allowed;
 }
 
@@ -269,7 +269,7 @@
   inset-inline-end: auto;
   z-index: 1000;
   background: white;
-  border: 1px solid var(--neutral-light-n-40, #dfe1e6);
+  border: 1px solid var(--neutral-light-n-40, var(--sep-color-border, #dfe1e6));
   border-radius: 8px;
   box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
   margin-top: 4px;
@@ -391,7 +391,7 @@
   gap: 4px;
   padding: 8px;
   background: white;
-  border: 1px solid var(--neutral-light-n-40, #dfe1e6);
+  border: 1px solid var(--neutral-light-n-40, var(--sep-color-border, #dfe1e6));
   border-radius: 8px;
   box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
   min-width: 92px;
@@ -403,8 +403,8 @@
   padding: 6px 10px;
   border: none;
   border-radius: 4px;
-  background: var(--neutral-light-n-20, #f4f5f7);
-  color: var(--neutral-light-n-200, #6b778c);
+  background: var(--neutral-light-n-20, var(--sep-color-surface-raised, #f4f5f7));
+  color: var(--neutral-light-n-200, var(--sep-color-text-muted, #6b778c));
   font-size: 12px;
   font-weight: 500;
   cursor: pointer;
@@ -414,20 +414,20 @@
 }
 
 .datePicker-preset:hover {
-  background: var(--Blue-B50, #deebff);
-  color: var(--Blue-B200, #3b82f6);
+  background: var(--Blue-B50, var(--sep-color-primary-subtle, #deebff));
+  color: var(--Blue-B200, var(--sep-color-accent-blue, #3b82f6));
 }
 
 .datePicker-preset:disabled,
 .datePicker-preset-disabled {
-  color: var(--neutral-light-n-70, #a5adba);
+  color: var(--neutral-light-n-70, var(--sep-color-neutral-300, #a5adba));
   cursor: not-allowed;
   opacity: 0.5;
 }
 
 .datePicker-preset:disabled:hover,
 .datePicker-preset-disabled:hover {
-  background: var(--neutral-light-n-20, #f4f5f7);
+  background: var(--neutral-light-n-20, var(--sep-color-surface-raised, #f4f5f7));
 }
 
 /* Calendar Header */
@@ -436,7 +436,7 @@
   align-items: center;
   justify-content: space-between;
   padding: 16px;
-  border-bottom: 1px solid var(--neutral-light-n-30, #ebecf0);
+  border-bottom: 1px solid var(--neutral-light-n-30, var(--sep-color-surface-sunken, #ebecf0));
 }
 
 .datePicker-calendar-navButton {
@@ -446,13 +446,13 @@
   padding: 8px;
   border-radius: 4px;
   font-size: 16px;
-  color: var(--neutral-light-n-100, #7a869a);
+  color: var(--neutral-light-n-100, var(--sep-color-neutral-400, #7a869a));
   transition: all 0.2s ease;
 }
 
 .datePicker-calendar-navButton:hover {
-  background: var(--neutral-light-n-20, #f4f5f7);
-  color: var(--neutral-light-n-200, #6b778c);
+  background: var(--neutral-light-n-20, var(--sep-color-surface-raised, #f4f5f7));
+  color: var(--neutral-light-n-200, var(--sep-color-text-muted, #6b778c));
 }
 
 .datePicker-calendar-navButton svg {
@@ -466,7 +466,7 @@
 .datePicker-calendar-monthYear {
   font-size: 16px;
   font-weight: 600;
-  color: var(--neutral-light-n-200, #6b778c);
+  color: var(--neutral-light-n-200, var(--sep-color-text-muted, #6b778c));
   text-align: center;
   flex: 1;
 }
@@ -477,14 +477,14 @@
   grid-template-columns: repeat(7, 1fr);
   gap: 1px;
   padding: 8px 16px;
-  background: var(--neutral-light-n-20, #f4f5f7);
+  background: var(--neutral-light-n-20, var(--sep-color-surface-raised, #f4f5f7));
 }
 
 .datePicker-calendar-weekday {
   text-align: center;
   font-size: 12px;
   font-weight: 600;
-  color: var(--neutral-light-n-100, #7a869a);
+  color: var(--neutral-light-n-100, var(--sep-color-neutral-400, #7a869a));
   padding: 8px 4px;
 }
 
@@ -505,38 +505,38 @@
   cursor: pointer;
   border-radius: 4px;
   transition: all 0.2s ease;
-  color: var(--neutral-light-n-200, #6b778c);
+  color: var(--neutral-light-n-200, var(--sep-color-text-muted, #6b778c));
 }
 
 .datePicker-calendar-day:hover {
-  background: var(--neutral-light-n-20, #f4f5f7);
+  background: var(--neutral-light-n-20, var(--sep-color-surface-raised, #f4f5f7));
 }
 
 .datePicker-calendar-day-selected {
-  background: var(--Blue-B100, #4c9aff);
+  background: var(--Blue-B100, var(--sep-color-primary-light, #4c9aff));
   color: white;
   font-weight: 600;
 }
 
 .datePicker-calendar-day-selected:hover {
-  background: var(--Blue-B200, #3b82f6);
+  background: var(--Blue-B200, var(--sep-color-accent-blue, #3b82f6));
 }
 
 .datePicker-calendar-day-today {
-  background: var(--neutral-light-n-30, #ebecf0);
+  background: var(--neutral-light-n-30, var(--sep-color-surface-sunken, #ebecf0));
   font-weight: 600;
 }
 
 .datePicker-calendar-day-today:hover {
-  background: var(--neutral-light-n-40, #dfe1e6);
+  background: var(--neutral-light-n-40, var(--sep-color-border, #dfe1e6));
 }
 
 .datePicker-calendar-day-otherMonth {
-  color: var(--neutral-light-n-70, #a5adba);
+  color: var(--neutral-light-n-70, var(--sep-color-neutral-300, #a5adba));
 }
 
 .datePicker-calendar-day-disabled {
-  color: var(--neutral-light-n-70, #a5adba);
+  color: var(--neutral-light-n-70, var(--sep-color-neutral-300, #a5adba));
   cursor: not-allowed;
   opacity: 0.5;
 }
@@ -568,7 +568,7 @@
 }
 
 .calendarPicker-headerLabel:hover {
-  color: var(--neutral-light-n-200, #42526e);
+  color: var(--neutral-light-n-200, var(--sep-color-text-secondary, #42526e));
 }
 
 /* ------------------------------------------------------------------ */
@@ -597,7 +597,7 @@
   height: 44px;
   font-size: 13px;
   font-weight: 500;
-  color: var(--neutral-light-n-200, #6b778c);
+  color: var(--neutral-light-n-200, var(--sep-color-text-muted, #6b778c));
   border-radius: 4px;
   cursor: pointer;
   transition: all 0.2s ease;
@@ -609,21 +609,21 @@
 
 .calendarPicker-month:hover,
 .calendarPicker-year:hover {
-  background: var(--neutral-light-n-20, #f4f5f7);
+  background: var(--neutral-light-n-20, var(--sep-color-surface-raised, #f4f5f7));
 }
 
 .calendarPicker-cell-selected {
-  background: var(--Blue-B100, #4c9aff);
-  color: #fff;
+  background: var(--Blue-B100, var(--sep-color-primary-light, #4c9aff));
+  color: var(--sep-color-text-inverse, #fff);
   font-weight: 600;
 }
 
 .calendarPicker-cell-selected:hover {
-  background: var(--Blue-B200, #3b82f6);
+  background: var(--Blue-B200, var(--sep-color-accent-blue, #3b82f6));
 }
 
 .calendarPicker-cell-disabled {
-  color: var(--neutral-light-n-70, #a5adba);
+  color: var(--neutral-light-n-70, var(--sep-color-neutral-300, #a5adba));
   cursor: not-allowed;
   opacity: 0.5;
 }
@@ -634,7 +634,7 @@
 
 .calendarPicker-month-viewing,
 .calendarPicker-year-viewing {
-  outline: 1px solid var(--Blue-B100, #4c9aff);
+  outline: 1px solid var(--Blue-B100, var(--sep-color-primary-light, #4c9aff));
   outline-offset: -1px;
 }
 
@@ -644,19 +644,19 @@
 
 .datePicker-calendar-day-start,
 .datePicker-calendar-day-end {
-  background: var(--Blue-B100, #4c9aff);
-  color: #fff;
+  background: var(--Blue-B100, var(--sep-color-primary-light, #4c9aff));
+  color: var(--sep-color-text-inverse, #fff);
   font-weight: 600;
   border-radius: 4px;
 }
 
 .datePicker-calendar-day-start:hover,
 .datePicker-calendar-day-end:hover {
-  background: var(--Blue-B200, #3b82f6);
+  background: var(--Blue-B200, var(--sep-color-accent-blue, #3b82f6));
 }
 
 .datePicker-calendar-day-inRange {
-  background: var(--Blue-B50, #deebff);
+  background: var(--Blue-B50, var(--sep-color-primary-subtle, #deebff));
 }
 
 /* ------------------------------------------------------------------ */
@@ -672,7 +672,7 @@
 .dayPicker-wrapper .datePicker-label {
   display: block;
   margin-bottom: 8px;
-  color: var(--neutral-light-n-200, #6b778c);
+  color: var(--neutral-light-n-200, var(--sep-color-text-muted, #6b778c));
   font-size: 12px;
   font-weight: 600;
   line-height: 16px;
@@ -686,7 +686,7 @@
   min-width: 0;
   max-width: none;
   background: white;
-  border: 1px solid var(--neutral-light-n-40, #dfe1e6);
+  border: 1px solid var(--neutral-light-n-40, var(--sep-color-border, #dfe1e6));
   border-radius: 8px;
   padding: 8px 0;
 }
@@ -701,17 +701,17 @@
   margin: 0 16px 12px;
   padding: 6px;
   background: none;
-  border: 1px solid var(--neutral-light-n-40, #dfe1e6);
+  border: 1px solid var(--neutral-light-n-40, var(--sep-color-border, #dfe1e6));
   border-radius: 4px;
   font-size: 12px;
   font-weight: 500;
-  color: var(--neutral-light-n-100, #7a869a);
+  color: var(--neutral-light-n-100, var(--sep-color-neutral-400, #7a869a));
   cursor: pointer;
   transition: all 0.2s ease;
 }
 
 .calendarPicker-clear:hover {
-  background: var(--neutral-light-n-20, #f4f5f7);
-  color: var(--Red-R400, #de350b);
-  border-color: var(--Red-R400, #de350b);
+  background: var(--neutral-light-n-20, var(--sep-color-surface-raised, #f4f5f7));
+  color: var(--Red-R400, var(--sep-color-danger, #de350b));
+  border-color: var(--Red-R400, var(--sep-color-danger, #de350b));
 }

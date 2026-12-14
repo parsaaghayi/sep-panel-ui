@@ -19,15 +19,15 @@
 }
 .button.base {
   background: var(--neutral-light-alpha-n-20-a, rgba(9, 30, 66, 0.04));
-  color: var(--neutral-light-n-500, #42526e);
+  color: var(--neutral-light-n-500, var(--sep-color-text-secondary, #42526e));
 }
 .button.base img {
   filter: brightness(0) saturate(100%) invert(32%) sepia(11%) saturate(1263%) hue-rotate(179deg)
     brightness(95%) contrast(95%);
 }
 .button.primary {
-  background: var(--Blue-B400, #0052cc);
-  color: var(--neutral-light-no, #fff);
+  background: var(--Blue-B400, var(--sep-color-primary, #0052cc));
+  color: var(--neutral-light-no, var(--sep-color-text-inverse, #fff));
 }
 .button.primary img {
   filter: brightness(0) saturate(100%) invert(100%) sepia(100%) saturate(5%) hue-rotate(86deg)
@@ -35,24 +35,24 @@
 }
 .button.secondary {
   background: var(--neutral-light-no-1, rgba(255, 255, 255, 0));
-  color: var(--Blue-B400, #0052cc);
-  border: 1px solid #0052cc;
+  color: var(--Blue-B400, var(--sep-color-primary, #0052cc));
+  border: 1px solid var(--sep-color-primary, #0052cc);
 }
 .button.secondary img {
   filter: brightness(0) saturate(100%) invert(23%) sepia(86%) saturate(1869%) hue-rotate(203deg)
     brightness(94%) contrast(114%);
 }
 .button.warning {
-  background: var(--Yellow-Y300, #ffab00);
-  color: var(--neutral-light-n-800, #172b4d);
+  background: var(--Yellow-Y300, var(--sep-color-warning, #ffab00));
+  color: var(--neutral-light-n-800, var(--sep-color-text, #172b4d));
 }
 .button.warning img {
   filter: brightness(0) saturate(100%) invert(15%) sepia(9%) saturate(4664%) hue-rotate(179deg)
     brightness(94%) contrast(94%);
 }
 .button.danger {
-  background: var(--Red-R400, #de350b);
-  color: var(--neutral-light-no, #fff);
+  background: var(--Red-R400, var(--sep-color-danger, #de350b));
+  color: var(--neutral-light-no, var(--sep-color-text-inverse, #fff));
 }
 .button.danger img {
   filter: brightness(0) saturate(100%) invert(100%) sepia(100%) saturate(5%) hue-rotate(86deg)
@@ -60,7 +60,7 @@
 }
 .button.link {
   background: var(--neutral-light-no-1, rgba(255, 255, 255, 0));
-  color: var(--Blue-B400, #0052cc);
+  color: var(--Blue-B400, var(--sep-color-primary, #0052cc));
 }
 .button.link img {
   filter: brightness(0) saturate(100%) invert(23%) sepia(86%) saturate(1869%) hue-rotate(203deg)
@@ -68,7 +68,7 @@
 }
 .button.subtle {
   background: var(--neutral-light-no-1, rgba(255, 255, 255, 0));
-  color: var(--neutral-light-n-500, #42526e);
+  color: var(--neutral-light-n-500, var(--sep-color-text-secondary, #42526e));
 }
 .button.subtle img {
   filter: brightness(0) saturate(100%) invert(30%) sepia(10%) saturate(1555%) hue-rotate(179deg)
@@ -76,7 +76,7 @@
 }
 .button.subtleLink {
   background: var(--neutral-light-no-1, rgba(255, 255, 255, 0));
-  color: var(--neutral-light-n-500, #42526e);
+  color: var(--neutral-light-n-500, var(--sep-color-text-secondary, #42526e));
 }
 .button.subtleLink img {
   filter: brightness(0) saturate(100%) invert(30%) sepia(10%) saturate(1555%) hue-rotate(179deg)
@@ -84,39 +84,39 @@
 }
 .button.base:hover {
   background: var(--neutral-light-alpha-n-30-a, rgba(9, 30, 66, 0.08));
-  color: var(--neutral-light-n-500, #42526e);
+  color: var(--neutral-light-n-500, var(--sep-color-text-secondary, #42526e));
 }
 .button.base:hover img {
   filter: brightness(0) saturate(100%) invert(30%) sepia(10%) saturate(1555%) hue-rotate(179deg)
     brightness(97%) contrast(92%);
 }
 .button.primary:hover {
-  background: var(--Blue-B300, #0065ff);
-  color: var(--neutral-light-no, #fff);
+  background: var(--Blue-B300, var(--sep-color-primary-hover, #0065ff));
+  color: var(--neutral-light-no, var(--sep-color-text-inverse, #fff));
 }
 .button.primary:hover img {
   filter: brightness(0) saturate(100%) invert(100%) sepia(100%) saturate(5%) hue-rotate(86deg)
     brightness(102%) contrast(101%);
 }
 .button.secondary:hover {
-  border: 1px solid #0065ff;
-  color: var(--Blue-B300, #0065ff);
+  border: 1px solid var(--sep-color-primary-hover, #0065ff);
+  color: var(--Blue-B300, var(--sep-color-primary-hover, #0065ff));
 }
 .button.secondary:hover img {
   background: var(--neutral-light-no-1, rgba(255, 255, 255, 0));
-  color: var(--Blue-B300, #0065ff);
+  color: var(--Blue-B300, var(--sep-color-primary-hover, #0065ff));
 }
 .button.warning:hover {
-  background: var(--Yellow-Y200, #ffc400);
-  color: var(--neutral-light-n-800, #172b4d);
+  background: var(--Yellow-Y200, var(--sep-color-warning-hover, #ffc400));
+  color: var(--neutral-light-n-800, var(--sep-color-text, #172b4d));
 }
 .button.warning:hover img {
   filter: brightness(0) saturate(100%) invert(16%) sepia(25%) saturate(1239%) hue-rotate(176deg)
     brightness(96%) contrast(100%);
 }
 .button.danger:hover {
-  background: var(--Red-R300, #ff5630);
-  color: var(--neutral-light-no, #fff);
+  background: var(--Red-R300, var(--sep-color-danger-hover, #ff5630));
+  color: var(--neutral-light-no, var(--sep-color-text-inverse, #fff));
 }
 .button.danger:hover img {
   filter: brightness(0) saturate(100%) invert(100%) sepia(100%) saturate(5%) hue-rotate(86deg)
@@ -124,7 +124,7 @@
 }
 .button.link:hover {
   background: var(--neutral-light-no-1, rgba(255, 255, 255, 0));
-  color: var(--Blue-B300, #0065ff);
+  color: var(--Blue-B300, var(--sep-color-primary-hover, #0065ff));
 }
 .button.link:hover img {
   filter: brightness(0) saturate(100%) invert(21%) sepia(75%) saturate(3665%) hue-rotate(213deg)
@@ -132,7 +132,7 @@
 }
 .button.subtle:hover {
   background: var(--neutral-light-alpha-n-30-a, rgba(9, 30, 66, 0.08));
-  color: var(--neutral-light-n-500, #42526e);
+  color: var(--neutral-light-n-500, var(--sep-color-text-secondary, #42526e));
 }
 .button.subtle:hover img {
   filter: brightness(0) saturate(100%) invert(31%) sepia(12%) saturate(1256%) hue-rotate(179deg)
@@ -140,7 +140,7 @@
 }
 .button.subtleLink:hover {
   background: var(--neutral-light-no-1, rgba(255, 255, 255, 0));
-  color: var(--neutral-light-n-90, #8993a4);
+  color: var(--neutral-light-n-90, var(--sep-color-neutral-350, #8993a4));
 }
 .button.subtleLink:hover img {
   filter: brightness(0) saturate(100%) invert(63%) sepia(7%) saturate(677%) hue-rotate(179deg)
@@ -148,15 +148,15 @@
 }
 .button.base:active {
   background: var(--blue-b-7560, rgba(179, 212, 255, 0.6));
-  color: var(--Blue-B400, #0052cc);
+  color: var(--Blue-B400, var(--sep-color-primary, #0052cc));
 }
 .button.base:active img {
   filter: brightness(0) saturate(100%) invert(20%) sepia(91%) saturate(2359%) hue-rotate(208deg)
     brightness(97%) contrast(104%);
 }
 .button.primary:active {
-  background: var(--Blue-B500, #0747a6);
-  color: var(--neutral-light-no, #fff);
+  background: var(--Blue-B500, var(--sep-color-primary-active, #0747a6));
+  color: var(--neutral-light-no, var(--sep-color-text-inverse, #fff));
 }
 .button.primary:active img {
   filter: brightness(0) saturate(100%) invert(100%) sepia(0%) saturate(6027%) hue-rotate(47deg)
@@ -164,24 +164,24 @@
 }
 .button.secondary:active {
   background: var(--neutral-light-no-1, rgba(255, 255, 255, 0));
-  color: var(--Blue-B500, #0747a6);
-  border: 1px solid #0747a6;
+  color: var(--Blue-B500, var(--sep-color-primary-active, #0747a6));
+  border: 1px solid var(--sep-color-primary-active, #0747a6);
 }
 .button.secondary:active img {
   filter: brightness(0) saturate(100%) invert(16%) sepia(34%) saturate(6695%) hue-rotate(211deg)
     brightness(100%) contrast(95%);
 }
 .button.warning:active {
-  background: var(--Yellow-Y400, #ff991f);
-  color: var(--neutral-light-n-800, #172b4d);
+  background: var(--Yellow-Y400, var(--sep-color-warning-active, #ff991f));
+  color: var(--neutral-light-n-800, var(--sep-color-text, #172b4d));
 }
 .button.warning:active img {
   filter: brightness(0) saturate(100%) invert(13%) sepia(56%) saturate(704%) hue-rotate(176deg)
     brightness(97%) contrast(94%);
 }
 .button.danger:active {
-  background: var(--Red-R500, #bf2600);
-  color: var(--neutral-light-no, #fff);
+  background: var(--Red-R500, var(--sep-color-danger-active, #bf2600));
+  color: var(--neutral-light-no, var(--sep-color-text-inverse, #fff));
 }
 .button.danger:active img {
   filter: brightness(0) saturate(100%) invert(100%) sepia(0%) saturate(6027%) hue-rotate(47deg)
@@ -189,7 +189,7 @@
 }
 .button.link:active {
   background: var(--neutral-light-no-1, rgba(255, 255, 255, 0));
-  color: var(--Blue-B500, #0747a6);
+  color: var(--Blue-B500, var(--sep-color-primary-active, #0747a6));
 }
 .button.link:active img {
   filter: brightness(0) saturate(100%) invert(16%) sepia(34%) saturate(6695%) hue-rotate(211deg)
@@ -197,7 +197,7 @@
 }
 .button.subtle:active {
   background: var(--blue-b-7560, rgba(179, 212, 255, 0.6));
-  color: var(--Blue-B400, #0052cc);
+  color: var(--Blue-B400, var(--sep-color-primary, #0052cc));
 }
 .button.subtle:active img {
   filter: brightness(0) saturate(100%) invert(18%) sepia(96%) saturate(2779%) hue-rotate(210deg)
@@ -205,7 +205,7 @@
 }
 .button.subtleLink:active {
   background: var(--neutral-light-no-1, rgba(255, 255, 255, 0));
-  color: var(--neutral-light-n-400, #505f79);
+  color: var(--neutral-light-n-400, var(--sep-color-neutral-500, #505f79));
 }
 .button.subtleLink:active img {
   filter: brightness(0) saturate(100%) invert(37%) sepia(4%) saturate(2842%) hue-rotate(180deg)
@@ -215,7 +215,7 @@
 .button.disabled:hover,
 .button.disabled:active {
   background: var(--neutral-light-alpha-n-20-a, rgba(9, 30, 66, 0.04));
-  color: var(--neutral-light-n-70, #a5adba);
+  color: var(--neutral-light-n-70, var(--sep-color-neutral-300, #a5adba));
   cursor: default;
 }
 .button.disabled img,

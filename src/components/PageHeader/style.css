@@ -13,7 +13,7 @@
   justify-content: space-between;
 }
 .pageHeader-title {
-  color: var(--neutral-light-n-800, #172b4d);
+  color: var(--neutral-light-n-800, var(--sep-color-text, #172b4d));
   font-size: 24px;
   font-style: normal;
   font-weight: 500;

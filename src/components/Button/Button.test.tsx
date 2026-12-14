@@ -67,4 +67,20 @@ describe("Button", () => {
     rerender(<Button label="More" hasMore />);
     expect(screen.getByRole("button", { name: "More" })).toBeInTheDocument();
   });
+
+  test("forwards the button ref", () => {
+    const ref = React.createRef<HTMLButtonElement>();
+    render(<Button ref={ref} label="Ref" />);
+    expect(ref.current).toBe(screen.getByRole("button", { name: "Ref" }));
+  });
+
+  test("supports firstIconSrc while preserving the legacy fistIconSrc alias", () => {
+    const { container, rerender } = render(
+      <Button label="Legacy" fistIconSrc="/legacy.svg" />,
+    );
+    expect(container.querySelector(".first-icon")).toHaveAttribute("src", "/legacy.svg");
+
+    rerender(<Button label="Preferred" fistIconSrc="/legacy.svg" firstIconSrc="/first.svg" />);
+    expect(container.querySelector(".first-icon")).toHaveAttribute("src", "/first.svg");
+  });
 });

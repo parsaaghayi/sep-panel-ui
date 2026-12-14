@@ -100,4 +100,22 @@ describe("DropDownMenu", () => {
     fireEvent.click(trigger());
     expect(screen.getByText("Nothing to show")).toBeInTheDocument();
   });
+
+  test("forwards a ref to the trigger button while preserving Escape focus restore", () => {
+    const ref = React.createRef<HTMLButtonElement>();
+    render(
+      <DropDownMenu
+        ref={ref}
+        label="Ref menu"
+        isOpen
+        setIsOpen={() => {}}
+        openningDirection="end"
+      >
+        <div>Menu content</div>
+      </DropDownMenu>,
+    );
+    expect(ref.current).toBe(screen.getByRole("button", { name: /Ref menu/ }));
+    fireEvent.keyDown(document, { key: "Escape" });
+    expect(ref.current).toHaveFocus();
+  });
 });

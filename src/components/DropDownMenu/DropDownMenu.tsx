@@ -25,7 +25,7 @@ export type DropDownMenuPropsType = AsyncStateProps & {
   isEmpty?: boolean;
 };
 
-const DropDownMenu: React.FC<DropDownMenuPropsType> = ({
+const DropDownMenu = React.forwardRef<HTMLButtonElement, DropDownMenuPropsType>(({
   label,
   disabled,
   children,
@@ -43,7 +43,7 @@ const DropDownMenu: React.FC<DropDownMenuPropsType> = ({
   onRetry,
   retryText,
   isEmpty = false,
-}) => {
+}, ref) => {
   const containerRef = useRef<HTMLDivElement>(null);
   const triggerRef = useRef<HTMLButtonElement>(null);
   const reactId = useId();
@@ -98,7 +98,11 @@ const DropDownMenu: React.FC<DropDownMenuPropsType> = ({
   return (
     <div className="DropDownMenu-container" ref={containerRef}>
       <button
-        ref={triggerRef}
+        ref={(node) => {
+          triggerRef.current = node;
+          if (typeof ref === "function") ref(node);
+          else if (ref) ref.current = node;
+        }}
         id={triggerId}
         type="button"
         className={`DropDownMenu-button ${disabled ? "disabled" : ""} ${isOpen ? "opened" : ""}`.trim()}
@@ -140,6 +144,8 @@ const DropDownMenu: React.FC<DropDownMenuPropsType> = ({
       ) : null}
     </div>
   );
-};
+});
+
+DropDownMenu.displayName = "DropDownMenu";
 
 export default DropDownMenu;

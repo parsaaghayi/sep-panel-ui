@@ -43,46 +43,46 @@
 
 /* Variants */
 .textField-outlined .textField-input {
-  border: 2px solid var(--neutral-light-n-40, #dfe1e6);
-  background: var(--neutral-light-n-10, #fafbfc);
+  border: 2px solid var(--neutral-light-n-40, var(--sep-color-border, #dfe1e6));
+  background: var(--neutral-light-n-10, var(--sep-color-surface-muted, #fafbfc));
 }
 
 .textField-filled .textField-input {
   border: none;
-  border-bottom: 2px solid var(--neutral-light-n-40, #dfe1e6);
-  background: var(--neutral-light-n-20, #f4f5f7);
+  border-bottom: 2px solid var(--neutral-light-n-40, var(--sep-color-border, #dfe1e6));
+  background: var(--neutral-light-n-20, var(--sep-color-surface-raised, #f4f5f7));
   border-radius: 4px 4px 0 0;
 }
 
 .textField-standard .textField-input {
   border: none;
-  border-bottom: 1px solid var(--neutral-light-n-40, #dfe1e6);
+  border-bottom: 1px solid var(--neutral-light-n-40, var(--sep-color-border, #dfe1e6));
   background: transparent;
   border-radius: 0;
 }
 
 /* Colors */
 .textField-primary .textField-input:focus-within {
-  border-color: var(--Blue-B100, #4c9aff);
+  border-color: var(--Blue-B100, var(--sep-color-primary-light, #4c9aff));
 }
 
 .textField-secondary .textField-input:focus-within {
-  border-color: var(--Purple-P100, #8b5cf6);
+  border-color: var(--Purple-P100, var(--sep-color-accent-purple, #8b5cf6));
 }
 
 .textField-error .textField-input:focus-within {
-  border-color: var(--Red-R400, #de350b);
+  border-color: var(--Red-R400, var(--sep-color-danger, #de350b));
 }
 
 .textField-warning .textField-input:focus-within {
-  border-color: var(--Yellow-Y400, #ffab00);
+  border-color: var(--Yellow-Y400, var(--sep-color-warning, #ffab00));
 }
 
 .textField-success .textField-input:focus-within {
-  border-color: var(--Green-G400, #00875a);
+  border-color: var(--Green-G400, var(--sep-color-success, #00875a));
 }
 .textField-container .textField-label {
-  color: var(--neutral-light-n-200, #6b778c);
+  color: var(--neutral-light-n-200, var(--sep-color-text-muted, #6b778c));
   font-size: 12px;
   font-style: normal;
   font-weight: 600;
@@ -90,7 +90,7 @@
 }
 
 .textField-required {
-  color: var(--Red-R400, #de350b);
+  color: var(--Red-R400, var(--sep-color-danger, #de350b));
 }
 .textField-container .textField-input {
   display: flex;
@@ -99,8 +99,8 @@
   padding: 8px;
   height: 40px;
   border-radius: 4px;
-  background: var(--neutral-light-n-10, #fafbfc);
-  border: 2px solid var(--neutral-light-n-40, #dfe1e6);
+  background: var(--neutral-light-n-10, var(--sep-color-surface-muted, #fafbfc));
+  border: 2px solid var(--neutral-light-n-40, var(--sep-color-border, #dfe1e6));
   gap: 6px;
   transition: all 0.2s ease-in-out;
   cursor: text;
@@ -121,7 +121,7 @@
   outline: none;
   border: none;
   width: 100%;
-  color: var(--neutral-light-n-100, #7a869a);
+  color: var(--neutral-light-n-100, var(--sep-color-neutral-400, #7a869a));
   font-size: 14px;
   font-style: normal;
   font-weight: 400;
@@ -139,7 +139,7 @@
 
 /* Read-only state */
 .textField-input.readOnly {
-  background: var(--neutral-light-n-20, #f4f5f7);
+  background: var(--neutral-light-n-20, var(--sep-color-surface-raised, #f4f5f7));
   cursor: default;
 }
 
@@ -151,7 +151,7 @@
   outline: none;
   border: none;
   width: 100%;
-  color: var(--neutral-light-n-100, #7a869a);
+  color: var(--neutral-light-n-100, var(--sep-color-neutral-400, #7a869a));
   font-size: 14px;
   font-style: normal;
   font-weight: 400;
@@ -191,7 +191,7 @@
 }
 
 .textField-container .textField-input.errorMessage {
-  border: 2px solid var(--Red-R400, #de350b);
+  border: 2px solid var(--Red-R400, var(--sep-color-danger, #de350b));
 }
 
 .textField-container .textField-guidMessage,
@@ -204,13 +204,13 @@
   width: 100%;
 }
 .textField-container .textField-guidMessage {
-  color: var(--neutral-light-n-100, #7a869a);
+  color: var(--neutral-light-n-100, var(--sep-color-neutral-400, #7a869a));
 }
 .textField-container .textField-successMessage {
-  color: var(--Green-G400, #00875a);
+  color: var(--Green-G400, var(--sep-color-success, #00875a));
 }
 .textField-container .textField-errorMessage {
-  color: var(--Red-R400, #de350b);
+  color: var(--Red-R400, var(--sep-color-danger, #de350b));
 }
 .textField-container .textField-guidIcon {
   width: 16px;
@@ -232,22 +232,22 @@
 }
 
 .textField-container .textField-input:hover {
-  border: 2px solid var(--neutral-light-n-40, #dfe1e6);
-  background: var(--neutral-light-n-30, #ebecf0);
+  border: 2px solid var(--neutral-light-n-40, var(--sep-color-border, #dfe1e6));
+  background: var(--neutral-light-n-30, var(--sep-color-surface-sunken, #ebecf0));
 }
 .textField-container .textField-input:focus-within {
-  background: var(--neutral-light-no, #fff);
-  border: 2px solid var(--Blue-B100, #4c9aff);
+  background: var(--neutral-light-no, var(--sep-color-surface, #fff));
+  border: 2px solid var(--Blue-B100, var(--sep-color-primary-light, #4c9aff));
 }
 
 .textField-container .textField-input.disabled {
-  background: var(--neutral-light-n-10, #fafbfc);
-  border-color: var(--neutral-light-n-30, #ebecf0);
+  background: var(--neutral-light-n-10, var(--sep-color-surface-muted, #fafbfc));
+  border-color: var(--neutral-light-n-30, var(--sep-color-surface-sunken, #ebecf0));
   cursor: not-allowed;
 }
 
 .textField-container .textField-input.disabled .textField-inputElement {
-  color: var(--neutral-light-n-70, #a5adba);
+  color: var(--neutral-light-n-70, var(--sep-color-neutral-300, #a5adba));
   cursor: not-allowed;
 }
 

@@ -4,13 +4,14 @@ import cross from "./../../images/cross.svg";
 import check from "./../../images/check.svg";
 import dot from "./../../images/dot.svg";
 
-type ToggleProps = {
+export type ToggleProps = {
   status: boolean;
   disabled?: boolean;
+  /** Called without arguments on activation. The parent must update status; disabled suppresses it. */
   onChange: () => void;
 };
 
-const Toggle: React.FC<ToggleProps> = ({ status, disabled = false, onChange }) => {
+const Toggle = React.forwardRef<HTMLDivElement, ToggleProps>(({ status, disabled = false, onChange }, ref) => {
   function handleClick() {
     if (!disabled) {
       onChange();
@@ -20,6 +21,7 @@ const Toggle: React.FC<ToggleProps> = ({ status, disabled = false, onChange }) =
   return (
     <div className="toggle-container">
       <div
+        ref={ref}
         className={`toggle-body ${status ? "active" : "not-active"} ${disabled ? "disable" : ""}`}
         onClick={handleClick}
       >
@@ -28,6 +30,8 @@ const Toggle: React.FC<ToggleProps> = ({ status, disabled = false, onChange }) =
       </div>
     </div>
   );
-};
+});
+
+Toggle.displayName = "Toggle";
 
 export default Toggle;
