@@ -1,5 +1,5 @@
 import React, { useState } from "react";
-import { render } from "@testing-library/react";
+import { fireEvent, render } from "@testing-library/react";
 import Checkbox from "./Checkbox";
 
 const CheckboxHost = () => {
@@ -16,7 +16,8 @@ describe("Checkbox", () => {
     const { container } = render(<CheckboxHost />);
     const input = container.querySelector("input[type='checkbox']");
     expect(input).not.toBeChecked();
-    input?.dispatchEvent(new MouseEvent("click", { bubbles: true }));
+    fireEvent.click(input as Element);
+    expect(input).toBeChecked();
   });
 
   test("forwards the native input ref", () => {
