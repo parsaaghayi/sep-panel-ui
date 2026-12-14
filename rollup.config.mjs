@@ -6,6 +6,15 @@ import { dts } from "rollup-plugin-dts";
 import postcss from "rollup-plugin-postcss";
 import image from "@rollup/plugin-image";
 import peerDepsExternal from "rollup-plugin-peer-deps-external";
+import { copyFileSync, writeFileSync } from "node:fs";
+
+const packageMetadata = {
+  name: "package-metadata",
+  closeBundle() {
+    writeFileSync("dist/esm/package.json", '{"type":"module"}\n');
+    copyFileSync("dist/index.d.ts", "dist/index.d.mts");
+  },
+};
 
 export default [
   {
@@ -47,7 +56,7 @@ export default [
   {
     input: "dist/types/index.d.ts",
     output: [{ file: "dist/index.d.ts", format: "esm" }],
-    plugins: [dts()],
+    plugins: [dts(), packageMetadata],
     external: [/\.css$/, "react", "react-dom"],
   },
 ];

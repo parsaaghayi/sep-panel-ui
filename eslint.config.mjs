@@ -11,7 +11,7 @@ import globals from "globals";
 export default tseslint.config({
   ignores: ["dist/", "node_modules/", "storybook-static/", "docs/", "test/"],
 }, js.configs.recommended, ...tseslint.configs.recommended, react.configs.flat.recommended, react.configs.flat["jsx-runtime"], {
-  files: ["**/*.config.{js,mjs,cjs}", "babel.config.js", "jest.config.js"],
+  files: ["**/*.config.{js,mjs,cjs}", "babel.config.js", "jest.config.js", "scripts/**/*.mjs"],
   languageOptions: {
     globals: globals.node,
   },

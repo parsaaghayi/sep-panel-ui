@@ -9,12 +9,62 @@ fixes or internal refactors as patch releases.
 
 ## [Unreleased]
 
+## [0.15.0] - 2026-12-14
+
+Hardening release: SSR safety, package-surface verification, deeper tests and
+documentation. No public props were removed or renamed.
+
 ### Added
 
-- `SelectInput`: optional partial `labels` for loading/retry translations. Existing
-  `loadingText` and `retryText` take precedence, and Persian defaults are unchanged.
-- Public `SelectInputPropsType`, `SelectOptionType`, `SelectInputLabels` types and
-  `defaultSelectInputLabels` export.
+- `npm run test:ssr`: imports the built ESM entry and server-renders
+  representative components without `window`/`document`.
+- `npm run test:package` and `npm run verify:package`: resolve the ESM, CJS and
+  type entry points and verify `npm pack --dry-run` contains only intended files.
+- Jest coverage reporting with global thresholds for statements, branches,
+  functions and lines.
+- Behaviour and accessibility tests for `DayPicker`, `MonthPicker`, `YearPicker`,
+  `useControllableState` and `usePopoverPosition`.
+
+### Changed
+
+- Conditional package exports now point ESM consumers to `dist/index.d.mts` and
+  CJS consumers to `dist/index.d.ts`; CSS and both bundle entries are declared
+  as side effects so the styles shipped with the root entry are preserved.
+
+### Fixed
+
+- Picker and SelectInput positioning handlers no longer touch browser globals
+  when a DOM is unavailable.
+
+## [0.14.0] - 2026-12-14
+
+Theme and API-consistency release. Existing props, callbacks and Persian
+defaults remain backward compatible.
+
+### Added
+
+- Design tokens in `src/styles/tokens.css`, imported automatically by the
+  package root entry. Component colours now reference `--sep-color-*` tokens
+  with their previous literal values as fallbacks.
+- Opt-in dark palette through a `[data-theme="dark"]` ancestor, with
+  Light/Dark Storybook previews under **Foundation → Theme Tokens**.
+- `forwardRef` on `Button`, `Checkbox`, `Toggle`, `SelectInput`, `Pagination`
+  and `DropDownMenu` (in addition to the existing `TextField`), plus exported
+  `CheckboxPropsType` and `ToggleProps` types.
+- `Button`: additive `firstIconSrc` alias; the legacy `fistIconSrc` prop keeps
+  working and `firstIconSrc` wins when both are supplied.
+- `SelectInput`: optional partial `labels` for loading/retry translations.
+  Existing `loadingText` and `retryText` take precedence, and Persian defaults
+  are unchanged. `SelectInputPropsType`, `SelectOptionType`,
+  `SelectInputLabels` and `defaultSelectInputLabels` are exported.
+
+### Changed
+
+- Documented the intentionally component-specific callback contracts for
+  `Button`, `Checkbox`, `Toggle` and `SelectInput` in their prop types and
+  READMEs.
+- Calendar pickers announce the default loading message in English when
+  `locale="en"`; Persian remains the default for other locales.
 
 ## [0.13.0] - 2026-12-07
 
@@ -120,7 +170,9 @@ is additive: no existing prop, export, or DOM contract was changed.
 - Priority order for SelectInput states: loading > error > options > empty.
 - Keyboard navigation and an accessible retry action for the error state.
 
-[Unreleased]: https://github.com/parsaaghayi/sep-panel-ui/compare/v0.13.0...HEAD
+[Unreleased]: https://github.com/parsaaghayi/sep-panel-ui/compare/v0.15.0...HEAD
+[0.15.0]: https://github.com/parsaaghayi/sep-panel-ui/compare/v0.14.0...v0.15.0
+[0.14.0]: https://github.com/parsaaghayi/sep-panel-ui/compare/v0.13.0...v0.14.0
 [0.13.0]: https://github.com/parsaaghayi/sep-panel-ui/compare/v0.12.0...v0.13.0
 [0.12.0]: https://github.com/parsaaghayi/sep-panel-ui/compare/v0.11.0...v0.12.0
 [0.11.0]: https://github.com/parsaaghayi/sep-panel-ui/compare/v0.10.0...v0.11.0
