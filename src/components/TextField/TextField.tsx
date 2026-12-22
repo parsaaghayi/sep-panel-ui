@@ -521,6 +521,7 @@ const TextField = React.forwardRef<HTMLInputElement, TextFieldPropsType>(functio
         }`}
         data-value-direction={resolvedValueDirection}
         data-placeholder-direction={resolvedPlaceholderDirection}
+        dir={resolvedValueDirection}
         onClick={handleContainerClick}
       >
         {/* Start Icon */}

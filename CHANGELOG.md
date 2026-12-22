@@ -9,6 +9,52 @@ fixes or internal refactors as patch releases.
 
 ## [Unreleased]
 
+## [0.17.0] - 2026-12-22
+
+Package-wide input enhancements. All changes are additive and backward
+compatible: existing props, defaults and usages keep working unchanged.
+
+### Added
+
+- Simultaneous leading/trailing adornments: `prefix`/`suffix` on `TextField`,
+  all calendar pickers, `SelectInput` and the `Pagination` go-to-page input,
+  independent of icon props, rendered at the logical start/end (mirrored in
+  RTL) and `aria-hidden`.
+- Independent value/placeholder direction: `valueDirection` and
+  `placeholderDirection` everywhere (each falls back to `direction`); the
+  input `dir` follows the value while the placeholder is styled via a
+  wrapper-class `::placeholder` rule.
+- Automatic character counter: whenever `maxLength` is a finite positive
+  number, a live `{current}/{maxLength}` counter (tabular numerals, min-width
+  from the digit count, `aria-hidden`) is shown at the logical end counting
+  the displayed string. An explicit `suffix` wins; `showCharacterCounter={false}`
+  opts out; no counter without `maxLength`.
+- `SelectInput`: built-in `searchable` mode (search input pinned atop the
+  dropdown, filters by label, hides empty groups, explicit no-results state)
+  and grouped options (`menuItems` accepts flat options and/or
+  `{ label, options }` groups, with group headers and the same
+  selection/keyboard behaviour).
+- Built-in thousands grouping for `TextField`: `numericFormat="thousands"`
+  (alias `format="thousands"`, `groupSeparator` override). Display is grouped
+  (`1,234,567` LTR, `1٬234٬567` RTL), `onChange` yields the raw digit string,
+  and the caret is preserved by digit count across regrouping.
+- New `Textarea` component sharing TextField's visual system, with `rows`,
+  `autosize`, adornments, decoupled directions and the automatic counter.
+- New `PinInput` (alias `OTPInput`): segmented code entry with `length`,
+  auto-advance, Backspace/Delete/arrow navigation, paste distribution,
+  joined-string `onChange`, once-only `onComplete`, `masked` mode and
+  `one-time-code` autocomplete.
+- Calendar pickers: `preset="persian"` one-prop Persian preset (fa locale,
+  Jalali calendar, RTL, `YYYY/MM/DD`; explicit props still win) and manual
+  text entry by default (`manualEntry={false}` restores pick-only): typed
+  dates parse in the display calendar/format, invalid text shows the standard
+  error without emitting.
+- Label flexibility: `label` accepts any `ReactNode` and new `hint`
+  descriptions render below the field with guidance styling on text inputs,
+  pickers, `SelectInput`, `Textarea` and `PinInput`.
+- New `Skeleton` primitive: rect/circle/text variants, `width`/`height`/`lines`,
+  token-based pulse respecting `prefers-reduced-motion`, `aria-hidden`.
+
 ## [0.16.0] - 2026-12-14
 
 Localisation completion, Next.js/RSC readiness and full release automation.
@@ -214,7 +260,8 @@ is additive: no existing prop, export, or DOM contract was changed.
 - Priority order for SelectInput states: loading > error > options > empty.
 - Keyboard navigation and an accessible retry action for the error state.
 
-[Unreleased]: https://github.com/parsaaghayi/sep-panel-ui/compare/v0.16.0...HEAD
+[Unreleased]: https://github.com/parsaaghayi/sep-panel-ui/compare/v0.17.0...HEAD
+[0.17.0]: https://github.com/parsaaghayi/sep-panel-ui/compare/v0.16.0...v0.17.0
 [0.16.0]: https://github.com/parsaaghayi/sep-panel-ui/compare/v0.15.0...v0.16.0
 [0.15.0]: https://github.com/parsaaghayi/sep-panel-ui/compare/v0.14.0...v0.15.0
 [0.14.0]: https://github.com/parsaaghayi/sep-panel-ui/compare/v0.13.0...v0.14.0

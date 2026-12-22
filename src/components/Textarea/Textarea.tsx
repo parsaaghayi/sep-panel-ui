@@ -198,6 +198,7 @@ const Textarea = React.forwardRef<HTMLTextAreaElement, TextareaPropsType>(functi
         }`}
         data-value-direction={resolvedValueDirection}
         data-placeholder-direction={resolvedPlaceholderDirection}
+        dir={resolvedValueDirection}
         onClick={() => {
           if (!disabled && !readOnly) textareaRef.current?.focus();
         }}
