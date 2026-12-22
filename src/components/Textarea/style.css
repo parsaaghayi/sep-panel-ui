@@ -1,0 +1,248 @@
+.textarea-container {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  width: 100%;
+  gap: 4px;
+  box-sizing: border-box;
+}
+
+.textarea-fullWidth {
+  width: 100%;
+}
+
+.textarea-sm .textarea-inputElement {
+  font-size: 12px;
+}
+
+.textarea-md .textarea-inputElement {
+  font-size: 14px;
+}
+
+.textarea-lg .textarea-inputElement {
+  font-size: 16px;
+}
+
+.textarea-outlined .textarea-input {
+  border: 2px solid var(--neutral-light-n-40, var(--sep-color-border, #dfe1e6));
+  background: var(--neutral-light-n-10, var(--sep-color-surface-muted, #fafbfc));
+}
+
+.textarea-filled .textarea-input {
+  border: none;
+  border-bottom: 2px solid var(--neutral-light-n-40, var(--sep-color-border, #dfe1e6));
+  background: var(--neutral-light-n-20, var(--sep-color-surface-raised, #f4f5f7));
+  border-radius: 4px 4px 0 0;
+}
+
+.textarea-standard .textarea-input {
+  border: none;
+  border-bottom: 1px solid var(--neutral-light-n-40, var(--sep-color-border, #dfe1e6));
+  background: transparent;
+  border-radius: 0;
+}
+
+.textarea-primary .textarea-input:focus-within {
+  border-color: var(--Blue-B100, var(--sep-color-primary-light, #4c9aff));
+}
+
+.textarea-secondary .textarea-input:focus-within {
+  border-color: var(--Purple-P100, var(--sep-color-accent-purple, #8b5cf6));
+}
+
+.textarea-error .textarea-input:focus-within {
+  border-color: var(--Red-R400, var(--sep-color-danger, #de350b));
+}
+
+.textarea-warning .textarea-input:focus-within {
+  border-color: var(--Yellow-Y400, var(--sep-color-warning, #ffab00));
+}
+
+.textarea-success .textarea-input:focus-within {
+  border-color: var(--Green-G400, var(--sep-color-success, #00875a));
+}
+
+.textarea-container .textarea-label {
+  color: var(--neutral-light-n-200, var(--sep-color-text-muted, #6b778c));
+  font-size: 12px;
+  font-style: normal;
+  font-weight: 600;
+  line-height: 16px;
+}
+
+.textarea-required {
+  color: var(--Red-R400, var(--sep-color-danger, #de350b));
+}
+
+.textarea-container .textarea-input {
+  display: flex;
+  align-items: flex-start;
+  padding: 8px;
+  border-radius: 4px;
+  background: var(--neutral-light-n-10, var(--sep-color-surface-muted, #fafbfc));
+  border: 2px solid var(--neutral-light-n-40, var(--sep-color-border, #dfe1e6));
+  gap: 6px;
+  transition: all 0.2s ease-in-out;
+  cursor: text;
+  position: relative;
+}
+
+.textarea-container .textarea-input.disabled {
+  cursor: not-allowed;
+}
+
+.textarea-container .textarea-input.readOnly {
+  cursor: default;
+}
+
+.textarea-container .textarea-inputElement {
+  outline: none;
+  border: none;
+  width: 100%;
+  color: var(--neutral-light-n-100, var(--sep-color-neutral-400, #7a869a));
+  font-size: 14px;
+  font-style: normal;
+  font-weight: 400;
+  line-height: 20px;
+  background-color: rgba(0, 0, 0, 0);
+  flex: 1;
+  min-width: 0;
+  cursor: text;
+  resize: vertical;
+  font-family: inherit;
+}
+
+.textarea-input.focused {
+  box-shadow: 0 0 0 2px rgba(76, 154, 255, 0.2);
+}
+
+.textarea-input.readOnly {
+  background: var(--neutral-light-n-20, var(--sep-color-surface-raised, #f4f5f7));
+}
+
+.textarea-input.readOnly .textarea-inputElement {
+  cursor: default;
+}
+
+/* Adornments */
+.textarea-prefix,
+.textarea-suffix {
+  display: flex;
+  align-items: center;
+  flex: 0 0 auto;
+  white-space: nowrap;
+  color: var(--neutral-light-n-100, var(--sep-color-neutral-400, #7a869a));
+  font-size: 14px;
+  font-weight: 400;
+  line-height: 20px;
+  padding-top: 2px;
+}
+
+.textarea-suffix {
+  align-self: flex-end;
+}
+
+.textarea-characterCounter {
+  flex: 0 0 auto;
+  white-space: nowrap;
+  text-align: end;
+  font-size: 12px;
+  font-weight: 400;
+  line-height: 20px;
+  font-variant-numeric: tabular-nums;
+  color: var(--neutral-light-n-100, var(--sep-color-neutral-400, #7a869a));
+  align-self: flex-end;
+}
+
+/* Placeholder direction, decoupled from the value direction */
+.textarea-placeholder-rtl .textarea-inputElement::placeholder,
+.textarea-placeholderDirection-rtl .textarea-inputElement::placeholder,
+.placeholder-rtl .textarea-inputElement::placeholder {
+  direction: rtl;
+  text-align: right;
+}
+
+.textarea-placeholder-ltr .textarea-inputElement::placeholder,
+.textarea-placeholderDirection-ltr .textarea-inputElement::placeholder,
+.placeholder-ltr .textarea-inputElement::placeholder {
+  direction: ltr;
+  text-align: left;
+}
+
+.textarea-container .textarea-message {
+  display: flex;
+  width: 100%;
+  align-items: center;
+  gap: 2px;
+}
+
+.textarea-container .textarea-input.errorMessage {
+  border: 2px solid var(--Red-R400, var(--sep-color-danger, #de350b));
+}
+
+.textarea-container .textarea-hint,
+.textarea-container .textarea-guidMessage,
+.textarea-container .textarea-successMessage,
+.textarea-container .textarea-errorMessage {
+  font-size: 12px;
+  font-style: normal;
+  font-weight: 400;
+  line-height: 20px;
+  width: 100%;
+  margin: 0;
+}
+
+.textarea-container .textarea-hint,
+.textarea-container .textarea-guidMessage {
+  color: var(--neutral-light-n-100, var(--sep-color-neutral-400, #7a869a));
+}
+
+.textarea-container .textarea-successMessage {
+  color: var(--Green-G400, var(--sep-color-success, #00875a));
+}
+
+.textarea-container .textarea-errorMessage {
+  color: var(--Red-R400, var(--sep-color-danger, #de350b));
+}
+
+.textarea-container .textarea-guidIcon {
+  width: 16px;
+  height: 16px;
+  filter: brightness(0) saturate(100%) invert(52%) sepia(8%) saturate(773%) hue-rotate(177deg)
+    brightness(99%) contrast(94%);
+}
+
+.textarea-container .textarea-successIcon {
+  width: 16px;
+  height: 16px;
+  filter: brightness(0) saturate(100%) invert(37%) sepia(52%) saturate(887%) hue-rotate(113deg)
+    brightness(94%) contrast(100%);
+}
+
+.textarea-container .textarea-errorIcon {
+  width: 16px;
+  height: 16px;
+  filter: brightness(0) saturate(100%) invert(21%) sepia(90%) saturate(3998%) hue-rotate(9deg)
+    brightness(96%) contrast(91%);
+}
+
+.textarea-container .textarea-input:hover {
+  border: 2px solid var(--neutral-light-n-40, var(--sep-color-border, #dfe1e6));
+  background: var(--neutral-light-n-30, var(--sep-color-surface-sunken, #ebecf0));
+}
+
+.textarea-container .textarea-input:focus-within {
+  background: var(--neutral-light-no, var(--sep-color-surface, #fff));
+  border: 2px solid var(--Blue-B100, var(--sep-color-primary-light, #4c9aff));
+}
+
+.textarea-container .textarea-input.disabled {
+  background: var(--neutral-light-n-10, var(--sep-color-surface-muted, #fafbfc));
+  border-color: var(--neutral-light-n-30, var(--sep-color-surface-sunken, #ebecf0));
+  cursor: not-allowed;
+}
+
+.textarea-container .textarea-input.disabled .textarea-inputElement {
+  color: var(--neutral-light-n-70, var(--sep-color-neutral-300, #a5adba));
+  cursor: not-allowed;
+}

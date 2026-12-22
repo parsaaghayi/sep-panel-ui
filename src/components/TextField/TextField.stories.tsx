@@ -30,6 +30,15 @@ const meta = {
       control: { type: "select" },
       options: ["rtl", "ltr"],
     },
+    valueDirection: {
+      control: { type: "select" },
+      options: ["rtl", "ltr"],
+    },
+    placeholderDirection: {
+      control: { type: "select" },
+      options: ["rtl", "ltr"],
+    },
+    showCharacterCounter: { control: { type: "boolean" } },
   },
 } satisfies Meta<typeof TextField>;
 
@@ -322,4 +331,39 @@ export const States: Story = {
       />
     </div>
   ),
+};
+
+// Prefix + suffix together, decoupled directions, automatic counter.
+// valueDirection="ltr" keeps numbers/emails left-aligned while the
+// placeholder stays RTL/right-aligned. Note: an explicit suffix wins over
+// the automatic counter, so the second field (no suffix) shows "n/24".
+export const AdornmentsAndCounter: Story = {
+  args: {
+    type: "text",
+    label: "Amount",
+    id: "amount",
+    placeholder: "Enter amount",
+    valueDirection: "ltr",
+    placeholderDirection: "rtl",
+    maxLength: 24,
+    value: "",
+    onChange: () => {},
+  },
+  render: (args) => {
+    const [value, setValue] = useState("");
+    const [counted, setCounted] = useState("");
+    return (
+      <div style={{ display: "flex", flexDirection: "column", gap: "20px", width: "400px" }}>
+        <TextField {...args} value={value} onChange={setValue} prefix="USD" suffix="cents" />
+        <TextField
+          {...args}
+          id="amount-counted"
+          label="Amount (with counter)"
+          value={counted}
+          onChange={setCounted}
+          prefix="USD"
+        />
+      </div>
+    );
+  },
 };

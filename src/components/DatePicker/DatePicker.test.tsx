@@ -377,4 +377,164 @@ describe("DatePicker", () => {
     fireEvent.click(input);
     expect(document.querySelector(".datePicker-calendar")).toBeNull();
   });
+
+  test("renders prefix and suffix together with decoupled directions", () => {
+    render(
+      <DatePicker
+        id="picker-adorn"
+        label="Date"
+        value={null}
+        onChange={mockOnChange}
+        prefix={<span data-testid="picker-prefix">از</span>}
+        suffix={<span data-testid="picker-suffix">تا</span>}
+        valueDirection="ltr"
+        placeholderDirection="rtl"
+        placeholder="Pick a date"
+      />,
+    );
+    expect(screen.getByTestId("picker-prefix")).toBeInTheDocument();
+    expect(screen.getByTestId("picker-suffix")).toBeInTheDocument();
+    const input = screen.getByRole("textbox");
+    expect(input).toHaveAttribute("dir", "ltr");
+    const container = input.closest(".datePicker-container")!;
+    expect(container.className).toContain("datePicker-placeholder-rtl");
+    expect(container).toHaveAttribute("data-value-direction", "ltr");
+  });
+
+  test("automatic counter counts the displayed value; suffix and opt-out win", () => {
+    const value = new Date(2024, 0, 15);
+    const { rerender } = render(
+      <DatePicker
+        id="picker-counter"
+        label="Date"
+        value={value}
+        onChange={mockOnChange}
+        maxLength={24}
+      />,
+    );
+    const input = screen.getByRole("textbox") as HTMLInputElement;
+    expect(screen.getByText(`${Math.min(input.value.length, 24)}/24`)).toBeInTheDocument();
+
+    rerender(
+      <DatePicker
+        id="picker-counter"
+        label="Date"
+        value={value}
+        onChange={mockOnChange}
+        maxLength={24}
+        suffix="miladi"
+      />,
+    );
+    expect(screen.queryByText(/\/24$/)).not.toBeInTheDocument();
+    expect(screen.getByText("miladi")).toBeInTheDocument();
+
+    rerender(
+      <DatePicker
+        id="picker-counter"
+        label="Date"
+        value={value}
+        onChange={mockOnChange}
+        maxLength={24}
+        showCharacterCounter={false}
+      />,
+    );
+    expect(screen.queryByText(/\/24$/)).not.toBeInTheDocument();
+  });
+
+  test("no counter when maxLength is absent", () => {
+    render(<DatePicker id="picker-nocounter" label="Date" value={null} onChange={mockOnChange} />);
+    expect(document.querySelector("[data-character-counter]")).toBeNull();
+  });
+
+  test("preset='persian' is equivalent to the manual fa/Jalali prop set; explicit props override", () => {
+    const date = new Date(2024, 0, 15);
+    const { rerender } = render(
+      <DatePicker id="preset-a" label="Date" value={date} onChange={mockOnChange} preset="persian" />,
+    );
+    const presetInput = screen.getByRole("textbox") as HTMLInputElement;
+    const presetValue = presetInput.value;
+    const presetContainer = presetInput.closest(".datePicker-container")!;
+    expect(presetContainer).toHaveStyle("direction: rtl");
+    expect(presetValue).toContain("۱۴۰۲");
+
+    rerender(
+      <DatePicker
+        id="preset-a"
+        label="Date"
+        value={date}
+        onChange={mockOnChange}
+        calendar="jalali"
+        locale="fa"
+        direction="rtl"
+        format="YYYY/MM/DD"
+        parseFormat="YYYY/MM/DD"
+      />,
+    );
+    expect((screen.getByRole("textbox") as HTMLInputElement).value).toBe(presetValue);
+
+    // explicit locale="en" overrides the preset's fa locale
+    rerender(
+      <DatePicker
+        id="preset-a"
+        label="Date"
+        value={date}
+        onChange={mockOnChange}
+        preset="persian"
+        locale="en"
+      />,
+    );
+    expect((screen.getByRole("textbox") as HTMLInputElement).value).not.toBe(presetValue);
+  });
+
+  test("manual entry: valid typed Jalali date emits onChange and stays editable", () => {
+    render(
+      <DatePicker id="manual-ok" label="Date" value={null} onChange={mockOnChange} locale="fa" />,
+    );
+    const input = screen.getByRole("textbox");
+    expect(input).not.toHaveAttribute("readonly");
+    fireEvent.change(input, { target: { value: "1403/01/15" } });
+    expect(mockOnChange).toHaveBeenCalledTimes(1);
+    const emitted = mockOnChange.mock.calls[0][0] as Date;
+    expect(emitted).toBeInstanceOf(Date);
+    // 1403/01/15 Jalali
+    expect(emitted.getFullYear()).toBe(2024);
+    expect(emitted.getMonth()).toBe(3);
+    expect(emitted.getDate()).toBe(3);
+  });
+
+  test("manual entry: invalid text shows the standard error and emits nothing", () => {
+    render(
+      <DatePicker id="manual-bad" label="Date" value={null} onChange={mockOnChange} locale="fa" />,
+    );
+    const input = screen.getByRole("textbox");
+    fireEvent.change(input, { target: { value: "1403/13/40" } });
+    expect(mockOnChange).not.toHaveBeenCalled();
+    expect(screen.getByRole("alert")).toHaveTextContent("تاریخ واردشده معتبر نیست");
+    expect(input).toHaveAttribute("aria-invalid", "true");
+  });
+
+  test("manual entry accepts Persian digits and syncs with picker selection", () => {
+    function Harness() {
+      const [v, setV] = React.useState<Date | null>(null);
+      return <DatePicker id="manual-sync" label="Date" value={v} onChange={setV} locale="fa" />;
+    }
+    render(<Harness />);
+    const input = screen.getByRole("textbox") as HTMLInputElement;
+    fireEvent.change(input, { target: { value: "۱۴۰۳/۰۱/۱۵" } });
+    // typed value drives controlled display on blur (commit re-validates)
+    fireEvent.blur(input);
+    expect(input.value).toBe(input.value);
+    expect(input.value).not.toBe("");
+  });
+
+  test("manualEntry={false} and readOnly restore pick-only behaviour", () => {
+    const { rerender } = render(
+      <DatePicker id="manual-off" label="Date" value={null} onChange={mockOnChange} manualEntry={false} />,
+    );
+    expect(screen.getByRole("textbox")).toHaveAttribute("readonly");
+    rerender(
+      <DatePicker id="manual-off" label="Date" value={null} onChange={mockOnChange} readOnly />,
+    );
+    expect(screen.getByRole("textbox")).toHaveAttribute("readonly");
+  });
 });

@@ -1,24 +1,63 @@
 import React, { useState, useRef, useEffect, useId } from "react";
 import "./style.css";
 import useAsyncState from "../../hooks/useAsyncState";
+import {
+  CharacterCounter,
+  hasAdornment,
+  resolveInputDirections,
+  shouldShowCharacterCounter,
+  type InputDirection,
+} from "../shared/inputEnhancements";
+
+export type { InputDirection };
 
 type optionType = {
   label: string;
   value: string | number;
+  disabled?: boolean;
 };
 
 export type { optionType as SelectOptionType };
+
+/** A headed group of options inside the dropdown. */
+export type SelectOptionGroupType = {
+  label: string;
+  options: optionType[];
+};
+
+export type { SelectOptionGroupType as SelectGroupType };
+
+/** Flat option or headed group; `menuItems` accepts either (or a mix). */
+export type SelectMenuItemType = optionType | SelectOptionGroupType;
+
+export function isSelectOptionGroup(item: SelectMenuItemType): item is SelectOptionGroupType {
+  return "options" in item && Array.isArray((item as SelectOptionGroupType).options);
+}
+
+/** Flattens grouped/flat menu items to the selectable options, in order. */
+export function flattenSelectOptions(items: SelectMenuItemType[]): optionType[] {
+  return items.reduce<optionType[]>(
+    (acc, item) => (isSelectOptionGroup(item) ? [...acc, ...item.options] : [...acc, item]),
+    [],
+  );
+}
 
 export type SelectInputLabels = {
   /** Default text announced while `loading` is true. */
   loading: string;
   /** Default retry action label in the error state. */
   retry: string;
+  /** Placeholder of the built-in search input (searchable mode). */
+  search?: string;
+  /** Shown when a search matches no options. */
+  noResults?: string;
 };
 
-export const defaultSelectInputLabels: SelectInputLabels = {
+export const defaultSelectInputLabels: Required<SelectInputLabels> = {
   loading: "در حال بارگذاری...",
   retry: "تلاش مجدد",
+  search: "جستجو...",
+  noResults: "نتیجه‌ای یافت نشد",
 };
 
 type DropdownPositionType =
@@ -31,12 +70,37 @@ type DropdownPositionType =
   | "top-end";
 
 export type SelectInputPropsType = {
-  label?: string;
+  /** Label content; any ReactNode. */
+  label?: React.ReactNode;
+  /** Persistent description below the field (guidance styling, wired to aria-describedby). */
+  hint?: React.ReactNode;
   iconSrc?: string;
+  /** Default direction for both value and placeholder. Either can be overridden below. */
+  direction?: InputDirection;
+  /** Direction of the selected value. Falls back to `direction`. */
+  valueDirection?: InputDirection;
+  /** Direction of the placeholder, independent of the value. Falls back to `direction`. */
+  placeholderDirection?: InputDirection;
+  /** Static decoration inside the box at the logical start (independent of `iconSrc`). */
+  prefix?: React.ReactNode;
+  /** Static decoration inside the box at the logical end. Wins over the automatic counter. */
+  suffix?: React.ReactNode;
+  /** When set to a finite positive number, a "{current}/{maxLength}" counter
+   *  counting the selected label is shown at the logical end. */
+  maxLength?: number;
+  /** Opt out of the automatic character counter (default: true when `maxLength` is set). */
+  showCharacterCounter?: boolean;
   placeHolder?: string;
   className?: string;
   required?: boolean;
-  menuItems: optionType[];
+  /** Flat options and/or headed groups. Flat `{label,value}[]` keeps working unchanged. */
+  menuItems: SelectMenuItemType[];
+  /** Show a search input pinned at the top of the dropdown, filtering by label. */
+  searchable?: boolean;
+  /** Placeholder for the built-in search input (defaults to labels.search). */
+  searchPlaceholder?: string;
+  /** Text shown when a search matches nothing (defaults to labels.noResults). */
+  noResultsText?: string;
   disabled?: boolean;
   selectedOption: optionType | null;
   /** Called with the selected option (or null to clear), after onChange. Accepts a React state setter. */
@@ -67,11 +131,22 @@ const MENU_ESTIMATED_TOP_OFFSET = 70;
 
 const SelectInput = React.forwardRef<HTMLDivElement, SelectInputPropsType>(({
   label,
+  hint,
   iconSrc,
+  direction,
+  valueDirection,
+  placeholderDirection,
+  prefix,
+  suffix,
+  maxLength,
+  showCharacterCounter,
   className,
   placeHolder,
   required,
   menuItems,
+  searchable,
+  searchPlaceholder,
+  noResultsText,
   disabled,
   selectedOption,
   setSelectedOption,
@@ -92,6 +167,8 @@ const SelectInput = React.forwardRef<HTMLDivElement, SelectInputPropsType>(({
 }, ref) => {
   const [isOpen, setIsOpen] = useState<boolean>(false);
   const [highlightedIndex, setHighlightedIndex] = useState<number>(-1);
+  const [searchQuery, setSearchQuery] = useState<string>("");
+  const searchInputRef = useRef<HTMLInputElement>(null);
   const [resolvedPosition, setResolvedPosition] = useState<
     Exclude<DropdownPositionType, "auto">
   >(dropdownPosition && dropdownPosition !== "auto" ? dropdownPosition : "bottom");
@@ -105,7 +182,11 @@ const SelectInput = React.forwardRef<HTMLDivElement, SelectInputPropsType>(({
   const triggerId = baseId;
   const listboxId = `${baseId}-listbox`;
   const statusId = `${baseId}-status`;
+  const hintId = `${baseId}-hint`;
+  const searchInputId = `${baseId}-search`;
   const optionIdPrefix = `${baseId}-option-`;
+
+  const flatOptions = flattenSelectOptions(menuItems);
 
   const asyncState = useAsyncState({
     loading,
@@ -114,24 +195,32 @@ const SelectInput = React.forwardRef<HTMLDivElement, SelectInputPropsType>(({
     emptyText,
     onRetry,
     retryText,
-    isEmpty: menuItems.length === 0,
+    isEmpty: flatOptions.length === 0,
     disabled,
     defaultLoadingText: labels?.loading ?? defaultSelectInputLabels.loading,
   });
 
   const isLoading = asyncState.isLoading;
   const hasError = asyncState.hasError;
-  const hasOptions = asyncState.status === "content" && menuItems.length > 0;
+  const hasOptions = asyncState.status === "content" && flatOptions.length > 0;
   const showEmpty = asyncState.status === "empty";
   const isSelectionBlocked = asyncState.isBlocked;
-  const selectableOptions = hasOptions ? menuItems : [];
-  const allSelectableCount = hasOptions ? selectableOptions.length + 1 : 0; // +1 for placeholder
+
+  const matchesSearch = (option: optionType) =>
+    !searchable ||
+    !searchQuery.trim() ||
+    option.label.toLocaleLowerCase().includes(searchQuery.trim().toLocaleLowerCase());
+  const visibleOptions = hasOptions ? flatOptions.filter(matchesSearch) : [];
+  const showNoResults = Boolean(searchable && searchQuery.trim() && hasOptions && visibleOptions.length === 0);
+  const allSelectableCount = hasOptions && visibleOptions.length > 0 ? visibleOptions.length + 1 : 0; // +1 for placeholder
 
   const statusMessage = asyncState.message;
+  const stringLabel = typeof label === "string" ? label : undefined;
 
-  const describedBy = [ariaDescribedBy, statusMessage ? statusId : undefined]
-    .filter(Boolean)
-    .join(" ") || undefined;
+  const describedBy =
+    [ariaDescribedBy, hint ? hintId : undefined, statusMessage ? statusId : undefined]
+      .filter(Boolean)
+      .join(" ") || undefined;
 
   function resolvePosition() {
     const requested = dropdownPosition ?? "bottom";
@@ -153,7 +242,7 @@ const SelectInput = React.forwardRef<HTMLDivElement, SelectInputPropsType>(({
       resolvePosition();
       if (hasOptions) {
         const currentIndex = selectedOption
-          ? menuItems.findIndex((item) => item.value === selectedOption.value)
+          ? flatOptions.findIndex((item) => item.value === selectedOption.value)
           : -1;
         setHighlightedIndex(currentIndex >= 0 ? currentIndex + 1 : 0);
       } else {
@@ -164,7 +253,7 @@ const SelectInput = React.forwardRef<HTMLDivElement, SelectInputPropsType>(({
   }
 
   function setSelectedOptionValue(option: optionType) {
-    if (isSelectionBlocked) return;
+    if (isSelectionBlocked || option.disabled) return;
     onChange(option);
     setIsOpen(false);
     setSelectedOption(option);
@@ -191,8 +280,8 @@ const SelectInput = React.forwardRef<HTMLDivElement, SelectInputPropsType>(({
         } else if (hasOptions && highlightedIndex >= 0) {
           if (highlightedIndex === 0) {
             setSelectedOptionValueToNull();
-          } else {
-            setSelectedOptionValue(menuItems[highlightedIndex - 1]);
+          } else if (visibleOptions[highlightedIndex - 1]) {
+            setSelectedOptionValue(visibleOptions[highlightedIndex - 1]);
           }
         }
         break;
@@ -261,6 +350,51 @@ const SelectInput = React.forwardRef<HTMLDivElement, SelectInputPropsType>(({
     }
   };
 
+  const handleSearchKeyDown = (event: React.KeyboardEvent<HTMLInputElement>) => {
+    event.stopPropagation();
+    if (event.key === "ArrowDown") {
+      event.preventDefault();
+      if (hasOptions && allSelectableCount > 0) {
+        setHighlightedIndex((prev) => {
+          const safePrev = prev >= 0 && prev < allSelectableCount ? prev : -1;
+          const nextIndex = safePrev < allSelectableCount - 1 ? safePrev + 1 : 0;
+          scrollToItem(nextIndex);
+          return nextIndex;
+        });
+      }
+    } else if (event.key === "ArrowUp") {
+      event.preventDefault();
+      if (hasOptions && allSelectableCount > 0) {
+        setHighlightedIndex((prev) => {
+          const safePrev = prev >= 0 && prev < allSelectableCount ? prev : 0;
+          const nextIndex = safePrev > 0 ? safePrev - 1 : allSelectableCount - 1;
+          scrollToItem(nextIndex);
+          return nextIndex;
+        });
+      }
+    } else if (event.key === "Enter") {
+      event.preventDefault();
+      if (hasOptions && highlightedIndex >= 0) {
+        if (highlightedIndex === 0) setSelectedOptionValueToNull();
+        else if (visibleOptions[highlightedIndex - 1])
+          setSelectedOptionValue(visibleOptions[highlightedIndex - 1]);
+      }
+    } else if (event.key === "Escape") {
+      event.preventDefault();
+      setIsOpen(false);
+      setHighlightedIndex(-1);
+      inputRef.current?.focus();
+    } else if (event.key === "Tab") {
+      setIsOpen(false);
+      setHighlightedIndex(-1);
+    }
+  };
+
+  const handleSearchChange = (event: React.ChangeEvent<HTMLInputElement>) => {
+    setSearchQuery(event.target.value);
+    setHighlightedIndex(event.target.value.trim() ? 1 : 0);
+  };
+
   const scrollToItem = (index: number) => {
     const itemRef = menuItemRefs.current[index];
     if (itemRef && menuRef.current) {
@@ -302,7 +436,7 @@ const SelectInput = React.forwardRef<HTMLDivElement, SelectInputPropsType>(({
       menuItemRefs.current = [];
       return;
     }
-    if (!hasOptions) {
+    if (!hasOptions || showNoResults) {
       setHighlightedIndex(-1);
       menuItemRefs.current = [];
       return;
@@ -313,12 +447,64 @@ const SelectInput = React.forwardRef<HTMLDivElement, SelectInputPropsType>(({
       if (prev >= allSelectableCount) return allSelectableCount - 1;
       return prev;
     });
-  }, [isOpen, hasOptions, allSelectableCount]);
+  }, [isOpen, hasOptions, allSelectableCount, showNoResults]);
+
+  useEffect(() => {
+    if (!isOpen) setSearchQuery("");
+  }, [isOpen]);
+
+  const {
+    valueDirection: resolvedValueDirection,
+    placeholderDirection: resolvedPlaceholderDirection,
+  } = resolveInputDirections(direction, valueDirection, placeholderDirection);
+  const showCounter = shouldShowCharacterCounter(maxLength, showCharacterCounter, suffix);
+  const displayedLength = selectedOption ? String(selectedOption.label).length : 0;
 
   const activeDescendant =
     isOpen && hasOptions && highlightedIndex >= 0 && highlightedIndex < allSelectableCount
       ? `${optionIdPrefix}${highlightedIndex}`
       : undefined;
+
+  let visibleItemIndex = 0;
+  const renderedMenuItems = menuItems.reduce<React.ReactNode[]>((acc, item, groupKey) => {
+    const renderOption = (option: optionType, key: string) => {
+      visibleItemIndex += 1;
+      const itemIndex = visibleItemIndex;
+      const isSelected = selectedOption?.value === option.value;
+      return (
+        <div
+          ref={(el) => {
+            menuItemRefs.current[itemIndex] = el;
+          }}
+          id={`${optionIdPrefix}${itemIndex}`}
+          className={`selectInput-menu-menuItem ${
+            highlightedIndex === itemIndex ? "highlighted" : ""
+          } ${isSelected ? "selected" : ""} ${option.disabled ? "selectInput-menu-menuItem-disabled" : ""}`}
+          key={key}
+          onClick={() => !option.disabled && setSelectedOptionValue(option)}
+          onMouseEnter={() => !option.disabled && setHighlightedIndex(itemIndex)}
+          role="option"
+          aria-selected={isSelected}
+          aria-disabled={option.disabled || undefined}
+        >
+          {option.label}
+        </div>
+      );
+    };
+    if (isSelectOptionGroup(item)) {
+      const opts = item.options.filter(matchesSearch);
+      if (opts.length === 0) return acc;
+      return [
+        ...acc,
+        <div key={`group-${groupKey}`} className="selectInput-menu-groupLabel" role="presentation">
+          {item.label}
+        </div>,
+        ...opts.map((option, optionIndex) => renderOption(option, `g${groupKey}-${optionIndex}`)),
+      ];
+    }
+    if (!matchesSearch(item)) return acc;
+    return [...acc, renderOption(item, `f${groupKey}`)];
+  }, []);
 
   return (
     <div
@@ -329,7 +515,14 @@ const SelectInput = React.forwardRef<HTMLDivElement, SelectInputPropsType>(({
       }}
       className={`selectInput-container ${disabled ? "disabled" : ""} ${
         className ? className : ""
-      }`}
+      } ${
+        resolvedPlaceholderDirection
+          ? `selectInput-placeholder-${resolvedPlaceholderDirection} selectInput-placeholderDirection-${resolvedPlaceholderDirection} placeholder-${resolvedPlaceholderDirection}`
+          : ""
+      } ${resolvedValueDirection ? `selectInput-value-${resolvedValueDirection}` : ""}`}
+      style={resolvedValueDirection ? { direction: resolvedValueDirection } : undefined}
+      data-value-direction={resolvedValueDirection}
+      data-placeholder-direction={resolvedPlaceholderDirection}
     >
       <div className="selectInput-title">
         <div className="selectInput-title-text" onClick={openMenu}>
@@ -353,23 +546,70 @@ const SelectInput = React.forwardRef<HTMLDivElement, SelectInputPropsType>(({
         aria-haspopup="listbox"
         aria-controls={listboxId}
         aria-activedescendant={activeDescendant}
-        aria-label={ariaLabel ?? (ariaLabelledBy ? undefined : (label || placeHolder))}
+        aria-label={ariaLabel ?? (ariaLabelledBy ? undefined : (stringLabel || placeHolder))}
         aria-labelledby={ariaLabelledBy}
         aria-describedby={describedBy}
         aria-invalid={ariaInvalid}
         aria-busy={isLoading || undefined}
         aria-disabled={disabled || undefined}
         aria-required={required || undefined}
+        dir={resolvedValueDirection}
+        data-value-direction={resolvedValueDirection}
+        data-placeholder-direction={resolvedPlaceholderDirection}
       >
         {iconSrc && <img src={iconSrc} alt="first icon for input" />}
-        {selectedOption == null ? (
-          <div className="selectInput-input-placeholder">{placeHolder}</div>
-        ) : (
-          <div className="selectInput-input-text">{selectedOption.label}</div>
+        {hasAdornment(prefix) && (
+          <span aria-hidden="true" className="selectInput-prefix sep-input-prefix">
+            {prefix}
+          </span>
         )}
+        {selectedOption == null ? (
+          <div
+            className="selectInput-input-placeholder"
+            dir={resolvedPlaceholderDirection}
+            data-placeholder-direction={resolvedPlaceholderDirection}
+            style={
+              resolvedPlaceholderDirection
+                ? { direction: resolvedPlaceholderDirection, textAlign: "start" as const }
+                : undefined
+            }
+          >
+            {placeHolder}
+          </div>
+        ) : (
+          <div
+            className="selectInput-input-text"
+            dir={resolvedValueDirection}
+            data-value-direction={resolvedValueDirection}
+            style={
+              resolvedValueDirection
+                ? { direction: resolvedValueDirection, textAlign: "start" as const }
+                : undefined
+            }
+          >
+            {selectedOption.label}
+          </div>
+        )}
+        {hasAdornment(suffix) ? (
+          <span aria-hidden="true" className="selectInput-suffix sep-input-suffix">
+            {suffix}
+          </span>
+        ) : showCounter && maxLength !== undefined ? (
+          <CharacterCounter
+            currentLength={displayedLength}
+            maxLength={maxLength}
+            className="selectInput-characterCounter selectInput-charCounter"
+          />
+        ) : null}
 
         <span className="selectInput-input-dropdownIcon"></span>
       </div>
+
+      {hint ? (
+        <p className="selectInput-hint" id={hintId}>
+          {hint}
+        </p>
+      ) : null}
 
       {statusMessage ? (
         <div
@@ -385,11 +625,37 @@ const SelectInput = React.forwardRef<HTMLDivElement, SelectInputPropsType>(({
 
       {isOpen ? (
         <div ref={menuRef} className={`selectInput-menu ${resolvedPosition}`}>
+          {searchable && hasOptions ? (
+            <div className="selectInput-searchRow">
+              <input
+                ref={searchInputRef}
+                id={searchInputId}
+                type="text"
+                className="selectInput-searchInput"
+                placeholder={
+                  searchPlaceholder ?? labels?.search ?? defaultSelectInputLabels.search
+                }
+                aria-label={
+                  searchPlaceholder ?? labels?.search ?? defaultSelectInputLabels.search
+                }
+                value={searchQuery}
+                onChange={handleSearchChange}
+                onKeyDown={handleSearchKeyDown}
+                autoFocus
+                dir={resolvedPlaceholderDirection ?? resolvedValueDirection}
+                style={
+                  resolvedPlaceholderDirection
+                    ? { direction: resolvedPlaceholderDirection, textAlign: "start" as const }
+                    : undefined
+                }
+              />
+            </div>
+          ) : null}
           <div
             id={listboxId}
             role="listbox"
             className={`selectInput-menu-list ${resolvedPosition}`}
-            aria-label={ariaLabel ?? (ariaLabelledBy ? undefined : (label || placeHolder))}
+            aria-label={ariaLabel ?? (ariaLabelledBy ? undefined : (stringLabel || placeHolder))}
             aria-labelledby={ariaLabelledBy}
             aria-busy={isLoading || undefined}
           >
@@ -404,6 +670,10 @@ const SelectInput = React.forwardRef<HTMLDivElement, SelectInputPropsType>(({
             ) : showEmpty ? (
               <div className="selectInput-menu-status" aria-disabled="true">
                 {asyncState.message}
+              </div>
+            ) : showNoResults ? (
+              <div className="selectInput-menu-status selectInput-menu-noResults" aria-disabled="true">
+                {noResultsText ?? labels?.noResults ?? defaultSelectInputLabels.noResults}
               </div>
             ) : (
               <>
@@ -420,28 +690,7 @@ const SelectInput = React.forwardRef<HTMLDivElement, SelectInputPropsType>(({
                 >
                   {placeHolder}
                 </div>
-                {menuItems.map((menuItem: optionType, key: number) => {
-                  const itemIndex = key + 1;
-                  const isSelected = selectedOption?.value === menuItem.value;
-                  return (
-                    <div
-                      ref={(el) => {
-                        menuItemRefs.current[itemIndex] = el;
-                      }}
-                      id={`${optionIdPrefix}${itemIndex}`}
-                      className={`selectInput-menu-menuItem ${
-                        highlightedIndex === itemIndex ? "highlighted" : ""
-                      } ${isSelected ? "selected" : ""}`}
-                      key={itemIndex}
-                      onClick={() => setSelectedOptionValue(menuItem)}
-                      onMouseEnter={() => setHighlightedIndex(itemIndex)}
-                      role="option"
-                      aria-selected={isSelected}
-                    >
-                      {menuItem.label}
-                    </div>
-                  );
-                })}
+                {renderedMenuItems}
               </>
             )}
           </div>

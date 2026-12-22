@@ -19,6 +19,7 @@ describe("DatePicker labels", () => {
       clear: "Clear",
       loading: "Loading...",
       presets: "range presets",
+      invalidDate: "Invalid date",
     });
     expect(resolveDatePickerLabels("en", { previous: "Back" }).previous).toBe("Back");
     expect(resolveDatePickerLabels("en", { previous: undefined }).previous).toBe("previous");
@@ -28,6 +29,7 @@ describe("DatePicker labels", () => {
       clear: "پاک کردن",
       loading: "در حال بارگذاری...",
       presets: "پیش‌تنظیم‌های بازه",
+      invalidDate: "تاریخ واردشده معتبر نیست",
     });
   });
 

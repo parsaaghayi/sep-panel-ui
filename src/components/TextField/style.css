@@ -171,11 +171,60 @@
 }
 
 .textField-startIcon {
-  order: -1;
+  order: -2;
 }
 
 .textField-endIcon {
+  order: 2;
+}
+
+/* Adornments: logical start/end inside the box, independent of icons */
+.textField-prefix,
+.textField-suffix {
+  display: flex;
+  align-items: center;
+  flex: 0 0 auto;
+  white-space: nowrap;
+  color: var(--neutral-light-n-100, var(--sep-color-neutral-400, #7a869a));
+  font-size: 14px;
+  font-weight: 400;
+  line-height: 20px;
+}
+
+.textField-prefix {
+  order: -1;
+}
+
+.textField-suffix {
   order: 1;
+}
+
+/* Automatic character counter (shown when maxLength is set) */
+.textField-characterCounter {
+  order: 1;
+  flex: 0 0 auto;
+  white-space: nowrap;
+  text-align: end;
+  font-size: 12px;
+  font-weight: 400;
+  line-height: 20px;
+  font-variant-numeric: tabular-nums;
+  color: var(--neutral-light-n-100, var(--sep-color-neutral-400, #7a869a));
+}
+
+/* Placeholder direction, decoupled from the value direction */
+.textField-placeholder-rtl .textField-inputElement::placeholder,
+.textField-placeholderDirection-rtl .textField-inputElement::placeholder,
+.placeholder-rtl .textField-inputElement::placeholder {
+  direction: rtl;
+  text-align: right;
+}
+
+.textField-placeholder-ltr .textField-inputElement::placeholder,
+.textField-placeholderDirection-ltr .textField-inputElement::placeholder,
+.placeholder-ltr .textField-inputElement::placeholder {
+  direction: ltr;
+  text-align: left;
 }
 
 .textField-container .textField-input img {
@@ -205,6 +254,15 @@
 }
 .textField-container .textField-guidMessage {
   color: var(--neutral-light-n-100, var(--sep-color-neutral-400, #7a869a));
+}
+.textField-container .textField-hint {
+  color: var(--neutral-light-n-100, var(--sep-color-neutral-400, #7a869a));
+  font-size: 12px;
+  font-style: normal;
+  font-weight: 400;
+  line-height: 20px;
+  margin: 0;
+  width: 100%;
 }
 .textField-container .textField-successMessage {
   color: var(--Green-G400, var(--sep-color-success, #00875a));

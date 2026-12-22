@@ -1,0 +1,49 @@
+.skeleton {
+  display: block;
+  background: var(--neutral-light-n-20, var(--sep-color-surface-raised, #f4f5f7));
+  border-radius: var(--sep-radius-md, 6px);
+  animation: sep-skeleton-pulse 1.6s ease-in-out infinite;
+}
+
+.skeleton-rect {
+  width: 100%;
+  height: 16px;
+}
+
+.skeleton-circle {
+  width: 40px;
+  height: 40px;
+  border-radius: var(--sep-radius-pill, 999px);
+  flex: 0 0 auto;
+}
+
+.skeleton-text {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  background: transparent;
+  animation: none;
+}
+
+.skeleton-text-line {
+  width: 100%;
+  height: 12px;
+  animation: sep-skeleton-pulse 1.6s ease-in-out infinite;
+}
+
+@keyframes sep-skeleton-pulse {
+  0%,
+  100% {
+    opacity: 1;
+  }
+  50% {
+    opacity: 0.45;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .skeleton,
+  .skeleton-text-line {
+    animation: none;
+  }
+}

@@ -256,7 +256,13 @@ describe("TextField", () => {
     expect(screen.getByText("Help")).toHaveAttribute("id", "aria-guidance-guidance");
 
     rerender(
-      <TextField type="text" id="aria-guidance" value="" onChange={() => {}} successMessage="Saved" />,
+      <TextField
+        type="text"
+        id="aria-guidance"
+        value=""
+        onChange={() => {}}
+        successMessage="Saved"
+      />,
     );
     input = screen.getByRole("textbox");
     expect(input.getAttribute("aria-describedby")).toBe("aria-guidance-success");
@@ -354,5 +360,264 @@ describe("TextField", () => {
     const ref = React.createRef<HTMLInputElement>();
     render(<TextField ref={ref} type="text" id="ref-test" value="" onChange={() => {}} />);
     expect(ref.current).toBe(screen.getByRole("textbox"));
+  });
+
+  test("renders prefix and suffix together, alongside icons", () => {
+    render(
+      <TextField
+        type="text"
+        id="adornments"
+        value=""
+        onChange={() => {}}
+        prefix={<span data-testid="prefix">تومان</span>}
+        suffix={<span data-testid="suffix">kg</span>}
+        startIcon={<span data-testid="start-icon">S</span>}
+        iconPosition="start"
+        endIcon={<span data-testid="end-icon">E</span>}
+      />,
+    );
+    expect(screen.getByTestId("prefix")).toBeInTheDocument();
+    expect(screen.getByTestId("suffix")).toBeInTheDocument();
+    // icons are independent of adornments (endIcon needs iconPosition="end" default check below)
+    expect(screen.getByTestId("prefix").closest(".textField-prefix")).toHaveAttribute(
+      "aria-hidden",
+      "true",
+    );
+    expect(screen.getByTestId("suffix").closest(".textField-suffix")).toHaveAttribute(
+      "aria-hidden",
+      "true",
+    );
+    const box = screen.getByRole("textbox").closest(".textField-input")!;
+    // DOM order: prefix before input, suffix after input (mirrored by flex in RTL)
+    expect(box.contains(screen.getByTestId("prefix"))).toBe(true);
+    expect(
+      screen.getByTestId("prefix").compareDocumentPosition(screen.getByRole("textbox")) &
+        Node.DOCUMENT_POSITION_FOLLOWING,
+    ).toBeTruthy();
+    expect(
+      screen.getByRole("textbox").compareDocumentPosition(screen.getByTestId("suffix")) &
+        Node.DOCUMENT_POSITION_FOLLOWING,
+    ).toBeTruthy();
+  });
+
+  test("prefix/suffix mirror in RTL (same DOM order, rtl container direction)", () => {
+    render(
+      <div dir="rtl">
+        <TextField
+          type="text"
+          id="adornments-rtl"
+          value=""
+          onChange={() => {}}
+          direction="rtl"
+          prefix="تومان"
+          suffix="ریال"
+        />
+      </div>,
+    );
+    const input = screen.getByRole("textbox");
+    expect(input).toHaveAttribute("dir", "rtl");
+    expect(screen.getByText("تومان").className).toContain("textField-prefix");
+    expect(screen.getByText("ریال").className).toContain("textField-suffix");
+    // flex row follows direction, so prefix (DOM first) renders at the right in RTL
+    expect(input.closest(".textField-container")).toHaveAttribute("data-value-direction", "rtl");
+  });
+
+  test("decoupled value/placeholder direction (ltr value, rtl placeholder)", () => {
+    render(
+      <TextField
+        type="text"
+        id="dirs-1"
+        value="user@example.com"
+        onChange={() => {}}
+        placeholder="ایمیل را وارد کنید"
+        valueDirection="ltr"
+        placeholderDirection="rtl"
+      />,
+    );
+    const input = screen.getByRole("textbox");
+    expect(input).toHaveAttribute("dir", "ltr");
+    const container = input.closest(".textField-container")!;
+    expect(container.className).toContain("textField-placeholder-rtl");
+    expect(container).toHaveAttribute("data-placeholder-direction", "rtl");
+    expect(container).toHaveAttribute("data-value-direction", "ltr");
+  });
+
+  test("decoupled value/placeholder direction (rtl value, ltr placeholder) and direction fallback", () => {
+    const { rerender } = render(
+      <TextField
+        type="text"
+        id="dirs-2"
+        value="مقدار"
+        onChange={() => {}}
+        valueDirection="rtl"
+        placeholderDirection="ltr"
+      />,
+    );
+    let input = screen.getByRole("textbox");
+    expect(input).toHaveAttribute("dir", "rtl");
+    expect(input.closest(".textField-container")!.className).toContain("textField-placeholder-ltr");
+
+    rerender(
+      <TextField type="text" id="dirs-2" value="مقدار" onChange={() => {}} direction="rtl" />,
+    );
+    input = screen.getByRole("textbox");
+    expect(input).toHaveAttribute("dir", "rtl");
+    expect(input.closest(".textField-container")!.className).toContain("textField-placeholder-rtl");
+  });
+
+  test("automatic character counter: absent without maxLength, live with it", () => {
+    function Harness() {
+      const [v, setV] = React.useState("");
+      return <TextField type="text" id="counter" value={v} onChange={setV} maxLength={24} />;
+    }
+    render(<Harness />);
+    const counter = screen.getByText("0/24");
+    expect(counter).toHaveAttribute("aria-hidden", "true");
+    expect(counter.className).toContain("textField-characterCounter");
+    expect(counter.style.minWidth).toBeTruthy();
+
+    fireEvent.change(screen.getByRole("textbox"), { target: { value: "hello" } });
+    expect(screen.getByText("5/24")).toBeInTheDocument();
+
+    fireEvent.change(screen.getByRole("textbox"), { target: { value: "x".repeat(24) } });
+    expect(screen.getByText("24/24")).toBeInTheDocument();
+  });
+
+  test("no counter without maxLength; opt-out and suffix precedence", () => {
+    const { rerender } = render(
+      <TextField type="text" id="counter-2" value="" onChange={() => {}} />,
+    );
+    expect(screen.queryByText(/\/\d+$/)).not.toBeInTheDocument();
+
+    rerender(
+      <TextField
+        type="text"
+        id="counter-2"
+        value=""
+        onChange={() => {}}
+        maxLength={10}
+        showCharacterCounter={false}
+      />,
+    );
+    expect(screen.queryByText("0/10")).not.toBeInTheDocument();
+
+    rerender(
+      <TextField
+        type="text"
+        id="counter-2"
+        value=""
+        onChange={() => {}}
+        maxLength={10}
+        suffix="واحد"
+      />,
+    );
+    expect(screen.queryByText("0/10")).not.toBeInTheDocument();
+    expect(screen.getByText("واحد")).toBeInTheDocument();
+  });
+
+  test("thousands formatting: grouped display, raw onChange, caret after same digit", () => {
+    const onChange = jest.fn();
+    function Harness() {
+      const [v, setV] = React.useState("");
+      return (
+        <TextField
+          type="text"
+          id="numeric"
+          value={v}
+          onChange={(next) => {
+            onChange(next);
+            setV(next);
+          }}
+          numericFormat="thousands"
+        />
+      );
+    }
+    render(<Harness />);
+    const input = screen.getByRole("textbox") as HTMLInputElement;
+    fireEvent.change(input, { target: { value: "1234567" } });
+    expect(input.value).toBe("1,234,567");
+    expect(onChange).toHaveBeenLastCalledWith("1234567");
+    // caret sits after the 7th digit, past the inserted separators
+    expect(input.selectionStart).toBe("1,234,567".length);
+  });
+
+  test("thousands formatting with maxLength: counter and limit count raw digits, not separators", () => {
+    const onChange = jest.fn();
+    function Harness() {
+      const [v, setV] = React.useState("");
+      return (
+        <TextField
+          type="text"
+          id="numeric-counter"
+          value={v}
+          onChange={(next) => {
+            onChange(next);
+            setV(next);
+          }}
+          numericFormat="thousands"
+          maxLength={7}
+        />
+      );
+    }
+    render(<Harness />);
+    const input = screen.getByRole("textbox") as HTMLInputElement;
+
+    fireEvent.change(input, { target: { value: "1234567" } });
+    expect(input.value).toBe("1,234,567");
+    // Counter counts raw digits only — separators are display-only
+    expect(screen.getByText("7/7")).toBeInTheDocument();
+    expect(onChange).toHaveBeenLastCalledWith("1234567");
+
+    // One more digit would exceed the raw limit and is truncated away
+    fireEvent.change(input, { target: { value: "12345678" } });
+    expect(input.value).toBe("1,234,567");
+    expect(screen.getByText("7/7")).toBeInTheDocument();
+    expect(onChange).toHaveBeenLastCalledWith("1234567");
+  });
+
+  test("thousands formatting works with format alias, allowOnlyNumbers, RTL separator, external value", () => {
+    const { rerender } = render(
+      <TextField
+        type="text"
+        id="numeric-2"
+        value="1234567"
+        onChange={() => {}}
+        format="thousands"
+      />,
+    );
+    expect(screen.getByRole("textbox")).toHaveValue("1,234,567");
+
+    rerender(
+      <TextField
+        type="text"
+        id="numeric-2"
+        value="1234567"
+        onChange={() => {}}
+        numericFormat
+        direction="rtl"
+      />,
+    );
+    expect(screen.getByRole("textbox")).toHaveValue("1٬234٬567");
+  });
+
+  test("ReactNode label and hint with aria-describedby wiring", () => {
+    render(
+      <TextField
+        type="text"
+        id="hint-test"
+        value=""
+        onChange={() => {}}
+        label={
+          <>
+            Amount <span data-testid="req-mark">*</span>
+          </>
+        }
+        hint="In Toman"
+      />,
+    );
+    expect(screen.getByTestId("req-mark")).toBeInTheDocument();
+    expect(screen.getByLabelText(/Amount/)).toBeInTheDocument();
+    expect(screen.getByText("In Toman")).toHaveAttribute("id", "hint-test-hint");
+    expect(screen.getByRole("textbox").getAttribute("aria-describedby")).toContain("hint-test-hint");
   });
 });

@@ -96,6 +96,8 @@
   font-weight: 400;
   line-height: 20px;
   user-select: none;
+  flex: 1;
+  min-width: 0;
 }
 .selectInput-input-text {
   color: var(--sep-color-text-strong, #091e42);
@@ -104,6 +106,48 @@
   font-weight: 400;
   line-height: 20px;
   user-select: none;
+  flex: 1;
+  min-width: 0;
+}
+
+/* Adornments: logical start/end inside the box, independent of iconSrc */
+.selectInput-prefix,
+.selectInput-suffix {
+  display: flex;
+  align-items: center;
+  flex: 0 0 auto;
+  white-space: nowrap;
+  color: var(--sep-color-neutral-400, #7a869a);
+  font-size: 14px;
+  font-weight: 400;
+  line-height: 20px;
+}
+
+/* Automatic character counter (shown when maxLength is set) */
+.selectInput-characterCounter {
+  flex: 0 0 auto;
+  white-space: nowrap;
+  text-align: end;
+  font-size: 12px;
+  font-weight: 400;
+  line-height: 20px;
+  font-variant-numeric: tabular-nums;
+  color: var(--sep-color-neutral-400, #7a869a);
+}
+
+/* Placeholder direction, decoupled from the value direction */
+.selectInput-placeholder-rtl .selectInput-input-placeholder,
+.selectInput-placeholderDirection-rtl .selectInput-input-placeholder,
+.placeholder-rtl .selectInput-input-placeholder {
+  direction: rtl;
+  text-align: right;
+}
+
+.selectInput-placeholder-ltr .selectInput-input-placeholder,
+.selectInput-placeholderDirection-ltr .selectInput-input-placeholder,
+.placeholder-ltr .selectInput-input-placeholder {
+  direction: ltr;
+  text-align: left;
 }
 .selectInput-menu {
   position: absolute;
@@ -182,6 +226,51 @@
 }
 .selectInput-container.disabled .selectInput-input-text {
   color: var(--sep-color-neutral-300, #a5adba);
+}
+
+.selectInput-hint {
+  color: var(--sep-color-neutral-400, #7a869a);
+  font-size: 12px;
+  font-style: normal;
+  font-weight: 400;
+  line-height: 20px;
+  margin: 0;
+}
+
+.selectInput-searchRow {
+  padding: 8px 8px 4px;
+}
+
+.selectInput-searchInput {
+  width: 100%;
+  box-sizing: border-box;
+  padding: 6px 8px;
+  border: 1px solid var(--sep-color-border, #dfe1e6);
+  border-radius: 3px;
+  background: var(--sep-color-surface, #fff);
+  color: var(--sep-color-text, #172b4d);
+  font-size: 14px;
+  font-weight: 400;
+  line-height: 20px;
+  outline: none;
+}
+
+.selectInput-searchInput:focus {
+  border-color: var(--sep-color-primary, #0052cc);
+}
+
+.selectInput-menu-groupLabel {
+  padding: 8px 16px 4px;
+  color: var(--sep-color-text-muted, #6b778c);
+  font-size: 12px;
+  font-weight: 600;
+  line-height: 16px;
+  user-select: none;
+}
+
+.selectInput-menu-menuItem-disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
 }
 
 .selectInput-menu-status {

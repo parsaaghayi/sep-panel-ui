@@ -52,9 +52,18 @@ function MyComponent() {
 - `startIcon`: کامپوننت آیکون اول
 - `endIcon`: کامپوننت آیکون آخر
 - `iconPosition`: موقعیت آیکون ("start" | "end")
+- `prefix` / `suffix`: تزئین ثابت (متن یا ReactNode) داخل باکس در ابتدا/انتهای منطقی؛ مستقل از آیکون‌ها و قابل استفاده همزمان با آن‌ها (`aria-hidden`). `suffix` صریح بر شمارنده کاراکتر اولویت دارد
+- `valueDirection` / `placeholderDirection`: جهت نمایش مقدار تاریخ و placeholder به‌صورت مستقل؛ اگر ست نشوند از `direction` ارث می‌برند (سازگار با گذشته)
+- `maxLength`: در صورت ست شدن، شمارنده خودکار `"{طول مقدار نمایشی}/{maxLength}"` در انتهای منطقی باکس نشان داده می‌شود
+- `showCharacterCounter`: خاموش کردن شمارنده خودکار — پیش‌فرض `true` وقتی `maxLength` ست است
+
+- `label`: هر `ReactNode` (نه فقط string)؛ `hint`: توضیح ثابت زیر فیلد با استایل راهنما
 
 ### Locale Props
 
+- `preset="persian"`: پیش‌فرض یک‌پراپ فارسی — `locale="fa"`، تقویم جلالی، جهت RTL و فرمت `YYYY/MM/DD`؛ هر پراپ صریح روی preset اولویت دارد
+- `manualEntry`: ورود دستی متن تاریخ (پیش‌فرض `true` مگر `readOnly`)؛ تاریخ تایپ‌شده معتبر در همان تقویم/فرمت نمایش پارس و `onChange` صادر می‌شود، متن نامعتبر پیام خطای استاندارد (`invalidDateMessage` یا برچسب locale) نشان می‌دهد و چیزی صادر نمی‌کند. با `manualEntry={false}` رفتار قبلی (فقط انتخاب از تقویم) برمی‌گردد
+- `invalidDateMessage`: متن خطای تاریخ نامعتبر تایپ‌شده
 - `locale`: زبان ("fa" | "en") - پیش‌فرض: "fa"
 - `direction`: جهت ("rtl" | "ltr") - پیش‌فرض: بر اساس locale
 - `labels`: ترجمه رشته‌های داخلی پیکر — `Partial<DatePickerLabels>` شامل `previous`، `next`، `clear`، `loading` و `presets` (نام گروه presetهای سریع)؛ فیلدهای جاافتاده از پیش‌فرض `locale` در `defaultDatePickerLabels` می‌آیند. مثال: `labels={{ previous: "ماه قبل", next: "ماه بعد" }}`. توجه: `loadingText` صریح همیشه بر `labels.loading` اولویت دارد

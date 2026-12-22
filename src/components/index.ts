@@ -21,8 +21,17 @@ export { defaultSelectInputLabels } from "./SelectInput/SelectInput";
 export type {
   SelectInputLabels,
   SelectInputPropsType,
+  SelectMenuItemType,
+  SelectOptionGroupType,
   SelectOptionType,
 } from "./SelectInput/SelectInput";
+export { default as PinInput } from "./PinInput";
+export { default as OTPInput } from "./PinInput";
+export type { PinInputPropsType } from "./PinInput/PinInput";
+export { default as Skeleton } from "./Skeleton";
+export type { SkeletonPropsType, SkeletonVariant } from "./Skeleton/Skeleton";
+export { default as Textarea } from "./Textarea";
+export type { TextareaPropsType } from "./Textarea/Textarea";
 export { default as Spinner } from "./Spinner";
 export { default as Tabs } from "./Tabs";
 export { default as Toggle } from "./Toggle";
@@ -57,5 +66,10 @@ export type { RadioGroupPropsType, RadioOptionType } from "./RadioGroup/RadioGro
 export type { SpinnerColor, SpinnerPropsType, SpinnerSize } from "./Spinner/Spinner";
 export type { TabsPropsType } from "./Tabs/Tabs";
 export { defaultTextFieldLabels } from "./TextField/TextField";
-export type { TextFieldLabels, TextFieldPropsType, ValidationRule } from "./TextField/TextField";
+export type {
+  InputDirection,
+  TextFieldLabels,
+  TextFieldPropsType,
+  ValidationRule,
+} from "./TextField/TextField";
 export type { ToggleProps } from "./Toggle/Toggle";

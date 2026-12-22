@@ -162,4 +162,24 @@ describe("Pagination", () => {
     );
     expect(ref.current).toBe(screen.getByRole("navigation"));
   });
+
+  test("go-to input supports prefix/suffix, decoupled directions and counter", () => {
+    render(
+      <Pagination
+        currentPage={1}
+        totalPage={10}
+        setPageNumber={() => {}}
+        direction="rtl"
+        valueDirection="ltr"
+        placeholderDirection="rtl"
+        prefix="صفحه"
+        maxLength={3}
+      />,
+    );
+    expect(screen.getByText("صفحه")).toBeInTheDocument();
+    const input = screen.getByPlaceholderText(/رفتن/);
+    expect(input).toHaveAttribute("dir", "ltr");
+    expect(input.closest(".paginationGotoBox")!.className).toContain("pagination-placeholder-rtl");
+    expect(screen.getByText("0/3")).toBeInTheDocument();
+  });
 });

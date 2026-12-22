@@ -2,6 +2,13 @@ import React, { useId, useState } from "react";
 import "./style.css";
 import arrowRight from "./../../images/arrow-right.svg";
 import arrowLeft from "./../../images/arrow-left.svg";
+import {
+  CharacterCounter,
+  hasAdornment,
+  resolveInputDirections,
+  shouldShowCharacterCounter,
+  type InputDirection,
+} from "../shared/inputEnhancements";
 
 export type PageItem = number | "ellipsis";
 
@@ -28,6 +35,18 @@ export type PaginationPropsType = {
   className?: string;
   setPageNumber?: (pageNumber: number) => void;
   direction: "rtl" | "ltr";
+  /** Direction of the go-to-page input's value. Falls back to `direction`. */
+  valueDirection?: InputDirection;
+  /** Direction of the go-to-page input's placeholder. Falls back to `direction`. */
+  placeholderDirection?: InputDirection;
+  /** Static decoration inside the go-to-page box at its logical start. */
+  prefix?: React.ReactNode;
+  /** Static decoration inside the go-to-page box at its logical end. Wins over the counter. */
+  suffix?: React.ReactNode;
+  /** When set, enables `maxLength` on the go-to-page input plus its automatic counter. */
+  maxLength?: number;
+  /** Opt out of the automatic character counter (default: true when `maxLength` is set). */
+  showCharacterCounter?: boolean;
   /** Blocks every interaction while page data is loading. */
   loading?: boolean;
   /** Blocks every interaction (without showing a loading message). */
@@ -86,6 +105,12 @@ const Pagination = React.forwardRef<HTMLElement, PaginationPropsType>(({
   className,
   setPageNumber,
   direction,
+  valueDirection,
+  placeholderDirection,
+  prefix,
+  suffix,
+  maxLength,
+  showCharacterCounter,
   loading = false,
   disabled = false,
   loadingText,
@@ -121,6 +146,11 @@ const Pagination = React.forwardRef<HTMLElement, PaginationPropsType>(({
   const pageItems = getPageItems(currentPage, totalPage);
   const isFirst = Number(currentPage) <= 1;
   const isLast = Number(currentPage) >= Number(totalPage) || Number(totalPage) <= 0;
+  const {
+    valueDirection: resolvedValueDirection,
+    placeholderDirection: resolvedPlaceholderDirection,
+  } = resolveInputDirections(direction, valueDirection, placeholderDirection);
+  const showCounter = shouldShowCharacterCounter(maxLength, showCharacterCounter, suffix);
   const prevIcon = direction === "rtl" ? arrowRight : arrowLeft;
   const nextIcon = direction === "rtl" ? arrowLeft : arrowRight;
 
@@ -176,17 +206,38 @@ const Pagination = React.forwardRef<HTMLElement, PaginationPropsType>(({
         <img src={nextIcon} alt="" aria-hidden="true" />
       </button>
 
-      <div className="paginationGotoBox">
+      <div
+        className={`paginationGotoBox ${
+          resolvedPlaceholderDirection
+            ? `pagination-placeholder-${resolvedPlaceholderDirection} pagination-placeholderDirection-${resolvedPlaceholderDirection} placeholder-${resolvedPlaceholderDirection}`
+            : ""
+        } ${resolvedValueDirection ? `pagination-value-${resolvedValueDirection}` : ""}`}
+        data-value-direction={resolvedValueDirection}
+        data-placeholder-direction={resolvedPlaceholderDirection}
+      >
         <label className="paginationGotoLabel" htmlFor={inputId}>
           {mergedLabels.gotoPlaceholder}
         </label>
+        {hasAdornment(prefix) && (
+          <span aria-hidden="true" className="pagination-prefix sep-input-prefix">
+            {prefix}
+          </span>
+        )}
         <input
           id={inputId}
           type="number"
           min={1}
           max={totalPage}
+          maxLength={maxLength}
           placeholder={mergedLabels.gotoPlaceholder}
           className="paginationGotoInput"
+          dir={resolvedValueDirection}
+          data-value-direction={resolvedValueDirection}
+          data-placeholder-direction={resolvedPlaceholderDirection}
+          style={{
+            direction: resolvedValueDirection,
+            ...(resolvedValueDirection ? { textAlign: "start" as const } : {}),
+          }}
           value={gotoValue}
           disabled={!isInteractive}
           onChange={(event) => setGotoValue(event.target.value)}
@@ -197,6 +248,17 @@ const Pagination = React.forwardRef<HTMLElement, PaginationPropsType>(({
             }
           }}
         />
+        {hasAdornment(suffix) ? (
+          <span aria-hidden="true" className="pagination-suffix sep-input-suffix">
+            {suffix}
+          </span>
+        ) : showCounter && maxLength !== undefined ? (
+          <CharacterCounter
+            currentLength={gotoValue.length}
+            maxLength={maxLength}
+            className="pagination-characterCounter pagination-charCounter"
+          />
+        ) : null}
         <button
           type="button"
           className="paginationGotoButton"

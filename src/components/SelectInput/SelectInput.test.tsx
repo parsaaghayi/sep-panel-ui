@@ -150,7 +150,10 @@ describe("SelectInput", () => {
     const retry = screen.getByRole("button", { name: "Retry" });
     fireEvent.click(retry);
     expect(onRetry).toHaveBeenCalledTimes(1);
-    expect(screen.getByRole("combobox", { name: "status" })).toHaveAttribute("aria-expanded", "true");
+    expect(screen.getByRole("combobox", { name: "status" })).toHaveAttribute(
+      "aria-expanded",
+      "true",
+    );
   });
 
   test("shows error without retry button when onRetry is not provided", () => {
@@ -436,5 +439,123 @@ describe("SelectInput", () => {
     expect(ref.current).toBe(container.querySelector(".selectInput-container"));
     fireEvent.click(screen.getByRole("combobox", { name: "ref select" }));
     expect(screen.getByRole("listbox")).toBeInTheDocument();
+  });
+
+  test("renders prefix and suffix together with decoupled directions", () => {
+    render(
+      <SelectInput
+        label="adorn"
+        placeHolder="choose"
+        menuItems={[{ label: "One", value: 1 }]}
+        selectedOption={null}
+        setSelectedOption={() => {}}
+        onChange={() => {}}
+        prefix={<span data-testid="sel-prefix">P</span>}
+        suffix={<span data-testid="sel-suffix">S</span>}
+        valueDirection="ltr"
+        placeholderDirection="rtl"
+      />,
+    );
+    expect(screen.getByTestId("sel-prefix")).toBeInTheDocument();
+    expect(screen.getByTestId("sel-suffix")).toBeInTheDocument();
+    const combobox = screen.getByRole("combobox", { name: "adorn" });
+    expect(combobox).toHaveAttribute("dir", "ltr");
+    const container = combobox.closest(".selectInput-container")!;
+    expect(container.className).toContain("selectInput-placeholder-rtl");
+    const placeholder = combobox.querySelector(".selectInput-input-placeholder")!;
+    expect(placeholder).toHaveAttribute("dir", "rtl");
+  });
+
+  test("automatic counter counts selected label; absent without maxLength; suffix wins", () => {
+    const base = {
+      label: "counter-select",
+      placeHolder: "choose",
+      menuItems: [{ label: "One", value: 1 }],
+      setSelectedOption: () => {},
+      onChange: () => {},
+    };
+    const { rerender } = render(<SelectInput {...base} selectedOption={null} maxLength={24} />);
+    expect(screen.getByText("0/24")).toBeInTheDocument();
+
+    rerender(<SelectInput {...base} selectedOption={{ label: "One", value: 1 }} maxLength={24} />);
+    expect(screen.getByText("3/24")).toBeInTheDocument();
+
+    rerender(<SelectInput {...base} selectedOption={null} />);
+    expect(screen.queryByText(/\/24$/)).not.toBeInTheDocument();
+
+    rerender(<SelectInput {...base} selectedOption={null} maxLength={24} suffix="unit" />);
+    expect(screen.queryByText("0/24")).not.toBeInTheDocument();
+    expect(screen.getByText("unit")).toBeInTheDocument();
+  });
+
+  const groupedItems = [
+    { label: "Fruits", options: [{ label: "Apple", value: "apple" }, { label: "Banana", value: "banana" }] },
+    { label: "Vegetables", options: [{ label: "Carrot", value: "carrot" }] },
+  ];
+
+  test("grouped options render headers and select items", () => {
+    const onChange = jest.fn();
+    render(
+      <SelectInput
+        label="grouped"
+        placeHolder="choose"
+        menuItems={groupedItems}
+        selectedOption={null}
+        setSelectedOption={() => {}}
+        onChange={onChange}
+      />,
+    );
+    fireEvent.click(screen.getByRole("combobox"));
+    expect(screen.getByText("Fruits")).toBeInTheDocument();
+    expect(screen.getByText("Vegetables")).toBeInTheDocument();
+    fireEvent.click(screen.getByRole("option", { name: "Carrot" }));
+    expect(onChange).toHaveBeenCalledWith({ label: "Carrot", value: "carrot" });
+    // keyboard navigation still works across groups
+    fireEvent.click(screen.getByRole("combobox"));
+    fireEvent.keyDown(screen.getByRole("combobox"), { key: "ArrowDown" });
+    fireEvent.keyDown(screen.getByRole("combobox"), { key: "Enter" });
+    expect(onChange).toHaveBeenLastCalledWith({ label: "Apple", value: "apple" });
+  });
+
+  test("searchable mode filters by label, hides empty groups, shows no-results", () => {
+    render(
+      <SelectInput
+        label="searchable"
+        placeHolder="choose"
+        menuItems={groupedItems}
+        selectedOption={null}
+        setSelectedOption={() => {}}
+        onChange={() => {}}
+        searchable
+      />,
+    );
+    fireEvent.click(screen.getByRole("combobox"));
+    const search = screen.getByPlaceholderText("جستجو...");
+    fireEvent.change(search, { target: { value: "app" } });
+    expect(screen.getByRole("option", { name: "Apple" })).toBeInTheDocument();
+    expect(screen.queryByRole("option", { name: "Banana" })).not.toBeInTheDocument();
+    expect(screen.queryByText("Vegetables")).not.toBeInTheDocument();
+
+    fireEvent.change(search, { target: { value: "zzz" } });
+    expect(screen.getByText("نتیجه‌ای یافت نشد")).toBeInTheDocument();
+    expect(screen.queryByRole("option", { name: "Apple" })).not.toBeInTheDocument();
+  });
+
+  test("ReactNode label and hint", () => {
+    render(
+      <SelectInput
+        label={<span data-testid="sel-label-node">City</span>}
+        hint="Pick one"
+        placeHolder="choose"
+        menuItems={[{ label: "Tehran", value: "t" }]}
+        selectedOption={null}
+        setSelectedOption={() => {}}
+        onChange={() => {}}
+      />,
+    );
+    expect(screen.getByTestId("sel-label-node")).toBeInTheDocument();
+    expect(screen.getByText("Pick one")).toBeInTheDocument();
+    const combobox = screen.getByRole("combobox");
+    expect(combobox.getAttribute("aria-describedby")).toContain("-hint");
   });
 });

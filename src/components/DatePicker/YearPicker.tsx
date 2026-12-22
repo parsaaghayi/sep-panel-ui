@@ -3,7 +3,13 @@ import { useState } from "react";
 import CalendarCore from "./CalendarCore";
 import PickerShell from "./PickerShell";
 import { YearPickerProps, PickerOutputValue } from "./types";
-import { formatForDisplay, makeOutput, resolveConfig, resolveValue } from "./valueUtils";
+import {
+  formatForDisplay,
+  makeOutput,
+  parseManualEntry,
+  resolveConfig,
+  resolveValue,
+} from "./valueUtils";
 
 function YearPicker<O extends "date" | "string" = "date">(
   props: YearPickerProps<O>,
@@ -13,6 +19,7 @@ function YearPicker<O extends "date" | "string" = "date">(
     onChange,
     minDate,
     maxDate,
+    preset,
     calendar,
     locale,
     direction,
@@ -29,6 +36,7 @@ function YearPicker<O extends "date" | "string" = "date">(
   } = props;
 
   const cfg = resolveConfig({
+    preset,
     calendar,
     locale,
     direction,
@@ -55,6 +63,12 @@ function YearPicker<O extends "date" | "string" = "date">(
       locale={cfg.locale}
       direction={cfg.direction}
       labels={labels}
+      onManualValueChange={(text) => {
+        const parsed = parseManualEntry(text, cfg);
+        if (parsed === undefined) return false;
+        onChange?.(makeOutput(parsed, cfg) as PickerOutputValue<O>);
+        return true;
+      }}
     >
       {open && (
         <CalendarCore

@@ -6,6 +6,12 @@ import infoIcon from "../../images/info.svg";
 import successIcon from "../../images/success.svg";
 import errorIcon from "../../images/error.svg";
 import "./style.css";
+import {
+  CharacterCounter,
+  hasAdornment,
+  resolveInputDirections,
+  shouldShowCharacterCounter,
+} from "../shared/inputEnhancements";
 
 const PickerShell: React.FC<PickerShellProps> = ({
   id,
@@ -18,9 +24,19 @@ const PickerShell: React.FC<PickerShellProps> = ({
   endIcon,
   iconPosition = "end",
   iconClick,
+  prefix,
+  suffix,
+  valueDirection,
+  placeholderDirection,
+  maxLength,
+  showCharacterCounter,
   guidMessage,
   successMessage,
   errorMessage,
+  hint,
+  manualEntry,
+  invalidDateMessage,
+  onManualValueChange,
   loading = false,
   loadingText,
   disabled = false,
@@ -49,13 +65,14 @@ const PickerShell: React.FC<PickerShellProps> = ({
   const successId = `${baseId}-success`;
   const guidanceId = `${baseId}-guidance`;
   const loadingId = `${baseId}-loading`;
+  const hintId = `${baseId}-hint`;
 
   const containerRef = useRef<HTMLDivElement>(null);
   const inputRef = useRef<HTMLInputElement>(null);
   const [isFocused, setIsFocused] = useState(false);
-  const [resolvedPosition, setResolvedPosition] = useState<
-    Exclude<DropdownPositionType, "auto">
-  >(dropdownPosition && dropdownPosition !== "auto" ? dropdownPosition : "bottom");
+  const [resolvedPosition, setResolvedPosition] = useState<Exclude<DropdownPositionType, "auto">>(
+    dropdownPosition && dropdownPosition !== "auto" ? dropdownPosition : "bottom",
+  );
 
   function resolvePosition() {
     const requested = dropdownPosition ?? "bottom";
@@ -96,8 +113,49 @@ const PickerShell: React.FC<PickerShellProps> = ({
     };
   }, [open, onOpenChange]);
 
+  const {
+    valueDirection: resolvedValueDirection,
+    placeholderDirection: resolvedPlaceholderDirection,
+  } = resolveInputDirections(direction, valueDirection, placeholderDirection);
+  const showCounter = shouldShowCharacterCounter(maxLength, showCharacterCounter, suffix);
+
   const canToggle = !disabled && !readOnly && !loading;
-  const hasError = Boolean(errorMessage);
+  const manualEnabled =
+    manualEntry !== false && !readOnly && !disabled && !loading && onManualValueChange !== undefined;
+
+  const [localText, setLocalTextState] = useState(displayValue);
+  const localTextRef = useRef(localText);
+  const setLocalText = (text: string) => {
+    localTextRef.current = text;
+    setLocalTextState(text);
+  };
+  const prevDisplayRef = useRef(displayValue);
+  useEffect(() => {
+    const prev = prevDisplayRef.current;
+    prevDisplayRef.current = displayValue;
+    if (displayValue === prev) return;
+    // Sync picker/external changes unless the user is mid-edit on diverged text
+    if (localTextRef.current === prev) setLocalText(displayValue);
+  }, [displayValue]);
+
+  const [internalError, setInternalError] = useState<string | null>(null);
+  const effectiveErrorMessage = errorMessage || internalError || undefined;
+  const effectiveDisplayText = manualEnabled ? localText : displayValue;
+
+  const commitManualText = (text: string, phase: "change" | "commit"): boolean => {
+    if (!onManualValueChange) return true;
+    const valid = onManualValueChange(text, phase);
+    if (!valid) {
+      setInternalError(
+        invalidDateMessage ?? resolvedLabels.invalidDate ?? "Invalid date",
+      );
+    } else if (phase === "commit" || phase === "change") {
+      setInternalError(null);
+    }
+    return valid;
+  };
+
+  const hasError = Boolean(effectiveErrorMessage);
   const activeMessageId = loading
     ? loadingId
     : hasError
@@ -108,7 +166,8 @@ const PickerShell: React.FC<PickerShellProps> = ({
           ? guidanceId
           : undefined;
   const describedBy =
-    [ariaDescribedby, activeMessageId].filter(Boolean).join(" ") || undefined;
+    [ariaDescribedby, hint ? hintId : undefined, activeMessageId].filter(Boolean).join(" ") ||
+    undefined;
 
   const handleContainerClick = () => {
     if (!canToggle) return;
@@ -129,7 +188,13 @@ const PickerShell: React.FC<PickerShellProps> = ({
       ref={containerRef}
       className={`datePicker-container datePicker-dropdown-${resolvedPosition} ${
         fullWidth ? "datePicker-fullWidth" : ""
-      } datePicker-${size} datePicker-${variant} datePicker-${color}`}
+      } datePicker-${size} datePicker-${variant} datePicker-${color} ${
+        resolvedPlaceholderDirection
+          ? `datePicker-placeholder-${resolvedPlaceholderDirection} datePicker-placeholderDirection-${resolvedPlaceholderDirection} placeholder-${resolvedPlaceholderDirection}`
+          : ""
+      } ${resolvedValueDirection ? `datePicker-value-${resolvedValueDirection}` : ""}`}
+      data-value-direction={resolvedValueDirection}
+      data-placeholder-direction={resolvedPlaceholderDirection}
       style={{ direction }}
     >
       {label && (
@@ -140,7 +205,13 @@ const PickerShell: React.FC<PickerShellProps> = ({
       )}
 
       <div
-        className={`datePicker-input ${hasError ? "errorMessage" : ""} ${disabled ? "disabled" : ""} ${isFocused ? "focused" : ""} ${readOnly ? "readOnly" : ""}`}
+        className={`datePicker-input ${hasError ? "errorMessage" : ""} ${disabled ? "disabled" : ""} ${isFocused ? "focused" : ""} ${readOnly ? "readOnly" : ""} ${
+          resolvedPlaceholderDirection
+            ? `datePicker-placeholder-${resolvedPlaceholderDirection} datePicker-placeholderDirection-${resolvedPlaceholderDirection} placeholder-${resolvedPlaceholderDirection}`
+            : ""
+        }`}
+        data-value-direction={resolvedValueDirection}
+        data-placeholder-direction={resolvedPlaceholderDirection}
       >
         {(firstIconSrc || (startIcon && iconPosition === "start")) && (
           <div
@@ -152,14 +223,28 @@ const PickerShell: React.FC<PickerShellProps> = ({
           </div>
         )}
 
+        {hasAdornment(prefix) && (
+          <span aria-hidden="true" className="datePicker-prefix sep-input-prefix">
+            {prefix}
+          </span>
+        )}
+
         <input
           ref={inputRef}
           type="text"
           className={`datePicker-inputElement ${className ? className : ""}`}
           id={baseId}
           placeholder={placeholder || ""}
-          value={displayValue}
-          readOnly
+          dir={resolvedValueDirection}
+          data-value-direction={resolvedValueDirection}
+          data-placeholder-direction={resolvedPlaceholderDirection}
+          style={{
+            direction: resolvedValueDirection,
+            ...(resolvedValueDirection ? { textAlign: "start" as const } : {}),
+          }}
+          maxLength={maxLength}
+          value={effectiveDisplayText}
+          readOnly={!manualEnabled}
           disabled={disabled}
           required={required}
           aria-label={ariaLabel}
@@ -169,9 +254,37 @@ const PickerShell: React.FC<PickerShellProps> = ({
           aria-busy={loading || undefined}
           role={role}
           onFocus={() => setIsFocused(true)}
-          onBlur={() => setIsFocused(false)}
+          onBlur={() => {
+            setIsFocused(false);
+            if (manualEnabled) {
+              const valid = commitManualText(localTextRef.current, "commit");
+              if (!valid) setLocalText(displayValue);
+            }
+          }}
+          onChange={(event) => {
+            setLocalText(event.target.value);
+            if (manualEnabled) commitManualText(event.target.value, "change");
+          }}
+          onKeyDown={(event) => {
+            if (event.key === "Enter" && manualEnabled) {
+              event.preventDefault();
+              commitManualText(localTextRef.current, "commit");
+            }
+          }}
           onClick={handleContainerClick}
         />
+
+        {hasAdornment(suffix) ? (
+          <span aria-hidden="true" className="datePicker-suffix sep-input-suffix">
+            {suffix}
+          </span>
+        ) : showCounter && maxLength !== undefined ? (
+          <CharacterCounter
+            currentLength={effectiveDisplayText.length}
+            maxLength={maxLength}
+            className="datePicker-characterCounter datePicker-charCounter"
+          />
+        ) : null}
 
         {(lastIconSrc || (endIcon && iconPosition === "end")) && (
           <div
@@ -184,6 +297,12 @@ const PickerShell: React.FC<PickerShellProps> = ({
         )}
       </div>
 
+      {hint ? (
+        <p className="datePicker-hint" id={hintId}>
+          {hint}
+        </p>
+      ) : null}
+
       {open && !loading && children}
 
       {loading ? (
@@ -193,7 +312,7 @@ const PickerShell: React.FC<PickerShellProps> = ({
           message={loadingText ?? resolvedLabels.loading}
           className="datePicker-status"
         />
-      ) : guidMessage || successMessage || errorMessage ? (
+      ) : guidMessage || successMessage || effectiveErrorMessage ? (
         <div
           className="datePicker-message"
           role={hasError ? "alert" : undefined}
@@ -210,7 +329,7 @@ const PickerShell: React.FC<PickerShellProps> = ({
 
           {hasError ? (
             <p className="datePicker-errorMessage" id={errorId}>
-              {errorMessage}
+              {effectiveErrorMessage}
             </p>
           ) : successMessage ? (
             <p className="datePicker-successMessage" id={successId}>

@@ -66,12 +66,23 @@ function MyComponent() {
 
 | Prop | Type | Default | Description |
 | --- | --- | --- | --- |
-| `label` | `string` | - | برچسب فیلد |
+| `label` | `ReactNode` | - | برچسب فیلد (هر ReactNode) |
+| `hint` | `ReactNode` | - | توضیح ثابت زیر فیلد (aria-describedby) |
 | `iconSrc` | `string` | - | آیکون ابتدای ورودی |
+| `direction` | `"rtl" \| "ltr"` | - | جهت پیش‌فرض مقدار و placeholder |
+| `valueDirection` | `"rtl" \| "ltr"` | `direction` | جهت مقدار انتخاب‌شده (مستقل از placeholder) |
+| `placeholderDirection` | `"rtl" \| "ltr"` | `direction` | جهت placeholder (مستقل از مقدار) |
+| `prefix` | `ReactNode` | - | تزئین ثابت در ابتدای باکس (مستقل از `iconSrc`) |
+| `suffix` | `ReactNode` | - | تزئین ثابت در انتهای باکس؛ بر شمارنده کاراکتر اولویت دارد |
+| `maxLength` | `number` | - | در صورت ست شدن، شمارنده `"{طول لیبل انتخاب‌شده}/{maxLength}"` نمایش داده می‌شود |
+| `showCharacterCounter` | `boolean` | `true` | خاموش کردن شمارنده خودکار (فقط وقتی `maxLength` ست است) |
 | `placeHolder` | `string` | - | متن راهنما؛ و اولین آیتم منو برای پاک کردن انتخاب |
 | `className` | `string` | - | کلاس سفارشی کانتینر |
 | `required` | `boolean` | `false` | نمایش ستاره اجباری |
-| `menuItems` | `{ label: string; value: string \| number }[]` | - | لیست گزینه‌ها (اجباری) |
+| `menuItems` | `SelectMenuItemType[]` | - | گزینه‌های تخت `{label,value}[]` یا گروه‌های `{label, options:[...]}` (یا ترکیب هر دو؛ اجباری) |
+| `searchable` | `boolean` | `false` | ورودی جستجو در بالای منو؛ فیلتر بر اساس لیبل، مخفی‌سازی گروه‌های خالی |
+| `searchPlaceholder` | `string` | از `labels.search` | placeholder ورودی جستجو |
+| `noResultsText` | `string` | از `labels.noResults` | متن حالت خالی هنگام نبود نتیجه |
 | `disabled` | `boolean` | `false` | غیرفعال کردن کامپوننت (اولویت بالاتر از حالت‌های async) |
 | `selectedOption` | `{ label: string; value: string \| number } \| null` | - | گزینه انتخاب‌شده (controlled) |
 | `setSelectedOption` | `React.Dispatch<React.SetStateAction<{ label: string; value: string \| number } \| null>>` | - | setter وضعیت انتخاب (controlled) |

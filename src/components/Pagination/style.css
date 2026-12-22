@@ -133,6 +133,43 @@
   background: var(--sep-color-surface, #fff);
 }
 
+/* Adornments + automatic counter inside the go-to-page box */
+.pagination-prefix,
+.pagination-suffix {
+  display: flex;
+  align-items: center;
+  flex: 0 0 auto;
+  white-space: nowrap;
+  color: var(--sep-color-neutral-400, #7a869a);
+  font-size: 14px;
+  line-height: 20px;
+}
+
+.pagination-characterCounter {
+  flex: 0 0 auto;
+  white-space: nowrap;
+  text-align: end;
+  font-size: 12px;
+  line-height: 20px;
+  font-variant-numeric: tabular-nums;
+  color: var(--sep-color-neutral-400, #7a869a);
+}
+
+/* Placeholder direction, decoupled from the value direction */
+.pagination-placeholder-rtl .paginationGotoInput::placeholder,
+.pagination-placeholderDirection-rtl .paginationGotoInput::placeholder,
+.placeholder-rtl .paginationGotoInput::placeholder {
+  direction: rtl;
+  text-align: right;
+}
+
+.pagination-placeholder-ltr .paginationGotoInput::placeholder,
+.pagination-placeholderDirection-ltr .paginationGotoInput::placeholder,
+.placeholder-ltr .paginationGotoInput::placeholder {
+  direction: ltr;
+  text-align: left;
+}
+
 .paginationGotoInput:focus {
   border: 1.5px solid var(--primary, var(--sep-color-primary, #0052cc));
 }

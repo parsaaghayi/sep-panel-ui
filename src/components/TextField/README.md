@@ -45,6 +45,26 @@
 - `iconPosition`: موقعیت آیکون (start, end)
 - `iconClick`: کلیک روی آیکون
 
+### 🧩 **Adornment ها، جهت‌دهی مستقل و شمارنده کاراکتر**
+
+- `prefix` / `suffix`: متن یا هر ReactNode دیگری داخل باکس ورودی، در ابتدا/انتهای منطقی (در RTL و LTR آینه‌ای می‌شوند). مستقل از آیکون‌ها هستند و می‌توانند همزمان با آن‌ها رندر شوند؛ `aria-hidden` هستند و لیبل ورودی تغییری نمی‌کند.
+- `valueDirection` / `placeholderDirection`: جهت مقدار و placeholder را جدا می‌کنند (مثلاً مقدار `ltr` برای ایمیل/عدد با placeholder راست‌چین فارسی). اگر ست نشوند از `direction` ارث می‌برند، پس استفاده قبلی بدون تغییر کار می‌کند.
+- شمارنده خودکار: وقتی `maxLength` ست شود، شمارنده `"{طول فعلی}/{maxLength}"` به‌صورت زنده در انتهای منطقی باکس نمایش داده می‌شود (طول مقدار خام، همان چیزی که به `onChange` می‌رسد — جداکننده‌های نمایشی فرمت هزارگان شمرده نمی‌شوند). اگر `suffix` صریح داده شود، شمارنده نمایش داده نمی‌شود؛ با `showCharacterCounter={false}` هم می‌توان آن را کامل خاموش کرد. بدون `maxLength` شمارنده‌ای رندر نمی‌شود.
+
+```tsx
+<TextField
+  type="text"
+  id="amount"
+  value={value}
+  onChange={setValue}
+  placeholder="مبلغ را وارد کنید"
+  valueDirection="ltr"
+  placeholderDirection="rtl"
+  prefix="تومان"
+  maxLength={24}
+/>
+```
+
 ### 🔧 **Input Formatting**
 
 - `formatter`: فرمت کردن ورودی
@@ -298,9 +318,15 @@ test("shows validation error", () => {
 | `id`               | `string`                                                        | -            | شناسه منحصر به فرد                      |
 | `value`            | `string \| number`                                              | -            | مقدار                                   |
 | `onChange`         | `function`                                                      | -            | تابع تغییر مقدار                        |
-| `label`            | `string`                                                        | -            | برچسب                                   |
+| `label`            | `ReactNode`                                                     | -            | برچسب (هر ReactNode؛ شامل آیکون/نشانه اجباری سفارشی) |
+| `hint`             | `ReactNode`                                                     | -            | توضیح ثابت زیر فیلد (aria-describedby)  |
 | `placeholder`      | `string`                                                        | -            | متن راهنما                              |
-| `direction`        | `"rtl" \| "ltr"`                                                | -            | جهت متن                                 |
+| `direction`        | `"rtl" \| "ltr"`                                                | -            | جهت پیش‌فرض متن (مقدار و placeholder)   |
+| `valueDirection`   | `"rtl" \| "ltr"`                                                | `direction`  | جهت مقدار واردشده (dir مستقل از placeholder) |
+| `placeholderDirection` | `"rtl" \| "ltr"`                                            | `direction`  | جهت placeholder (مستقل از مقدار)        |
+| `prefix`           | `ReactNode`                                                     | -            | تزئین ثابت در ابتدای باکس (داخل ورودی)  |
+| `suffix`           | `ReactNode`                                                     | -            | تزئین ثابت در انتهای باکس؛ بر شمارنده کاراکتر اولویت دارد |
+| `showCharacterCounter` | `boolean`                                                   | `true`       | خاموش کردن شمارنده خودکار `n/maxLength` |
 | `size`             | `"sm" \| "md" \| "lg"`                                          | `"md"`       | اندازه                                  |
 | `variant`          | `"outlined" \| "filled" \| "standard"`                          | `"outlined"` | نوع نمایش                               |
 | `color`            | `"primary" \| "secondary" \| "error" \| "warning" \| "success"` | `"primary"`  | رنگ                                     |
@@ -323,6 +349,9 @@ test("shows validation error", () => {
 | `allowOnlyNumbers` | `boolean`                                                       | `false`      | فقط اعداد                               |
 | `allowOnlyLetters` | `boolean`                                                       | `false`      | فقط حروف                                |
 | `formatter`        | `function`                                                      | -            | فرمت کردن                               |
+| `numericFormat`    | `"thousands" \| boolean`                                       | -            | گروه‌بندی هزارگان آماده؛ نمایش گروه‌بندی‌شده و onChange خام (بدون جداکننده). جداکننده بر اساس جهت: `,` در LTR و `٬` در RTL |
+| `format`           | `"thousands" \| function`                                       | -            | alias: `"thousands"` مثل numericFormat یا تابع فرمت مثل formatter |
+| `groupSeparator`   | `string`                                                        | بر اساس جهت | جداکننده سفارشی هزارگان                 |
 | `parser`           | `function`                                                      | -            | تجزیه کردن                              |
 | `startIcon`        | `ReactNode`                                                     | -            | آیکون شروع                              |
 | `endIcon`          | `ReactNode`                                                     | -            | آیکون پایان                             |

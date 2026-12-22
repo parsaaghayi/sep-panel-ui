@@ -17,6 +17,8 @@ export interface DatePickerLabels {
   loading: string;
   /** Accessible name of the quick-select presets group (RangePicker). */
   presets: string;
+  /** Error shown when manually typed text cannot be parsed as a date. */
+  invalidDate?: string;
 }
 
 /** Built-in picker strings per locale. Exported so consumers can spread and
@@ -28,6 +30,7 @@ export const defaultDatePickerLabels: Record<Locale, DatePickerLabels> = {
     clear: "پاک کردن",
     loading: "در حال بارگذاری...",
     presets: "پیش‌تنظیم‌های بازه",
+    invalidDate: "تاریخ واردشده معتبر نیست",
   },
   en: {
     previous: "previous",
@@ -35,6 +38,7 @@ export const defaultDatePickerLabels: Record<Locale, DatePickerLabels> = {
     clear: "Clear",
     loading: "Loading...",
     presets: "range presets",
+    invalidDate: "Invalid date",
   },
 };
 
@@ -61,13 +65,7 @@ export type PickerColor = "primary" | "secondary" | "error" | "warning" | "succe
  *  ("start"/"end" are logical sides that follow the direction:
  *  start = right when rtl, left when ltr). */
 export type DropdownPositionType =
-  | "auto"
-  | "bottom"
-  | "bottom-start"
-  | "bottom-end"
-  | "top"
-  | "top-start"
-  | "top-end";
+  "auto" | "bottom" | "bottom-start" | "bottom-end" | "top" | "top-start" | "top-end";
 
 /** A date expressed inside a specific calendar system */
 export interface ComponentDate {
@@ -100,11 +98,15 @@ export type PickerOutputValue<O extends "date" | "string"> = O extends "date"
  *      locale="fa" output="string" outputLocale="en" format="YYYY-MM-DD"
  */
 export interface CalendarConfigProps {
+  /** One-prop Persian preset: locale "fa", Jalali calendar, RTL direction and
+   *  "YYYY/MM/DD" format defaults. Any explicit prop below overrides the preset. */
+  preset?: "persian";
   /** Calendar shown (and by default used for parsing/output) */
   calendar?: CalendarSystem;
   /** Display language: digits, weekday names & Gregorian month names */
   locale?: Locale;
-  /** Text direction of the widget */
+  /** Text direction of the widget; default for both the value and the
+   *  placeholder (see `valueDirection` / `placeholderDirection`). */
   direction?: Direction;
   /** How months are written: by localized name or by number ("ماه ۶", "Month 6") */
   monthLabel?: MonthLabelStyle;
@@ -133,7 +135,10 @@ export interface CalendarConfigProps {
 /** Styling / accessibility props shared by the input-based pickers */
 export interface PickerInputProps {
   id?: string;
-  label?: string;
+  /** Label content; any ReactNode. */
+  label?: ReactNode;
+  /** Persistent description below the field (guidance styling, aria-describedby). */
+  hint?: ReactNode;
   className?: string;
   placeholder?: string;
   firstIconSrc?: string;
@@ -142,9 +147,30 @@ export interface PickerInputProps {
   endIcon?: ReactNode;
   iconPosition?: "start" | "end";
   iconClick?: () => void;
+  /** Static decoration rendered inside the box at the logical start, before the
+   *  input. Independent of the icon props; both may coexist. */
+  prefix?: ReactNode;
+  /** Static decoration rendered inside the box at the logical end, after the
+   *  input. Wins over the automatic character counter. */
+  suffix?: ReactNode;
+  /** Direction of the displayed value (input `dir`). Falls back to `direction`. */
+  valueDirection?: Direction;
+  /** Direction of the placeholder, independent of the value. Falls back to `direction`. */
+  placeholderDirection?: Direction;
+  /** When set to a finite positive number, an automatic "{current}/{maxLength}"
+   *  counter counting the displayed value is shown at the logical end. */
+  maxLength?: number;
+  /** Opt out of the automatic character counter (default: true when `maxLength` is set). */
+  showCharacterCounter?: boolean;
   guidMessage?: string;
   successMessage?: string;
   errorMessage?: string;
+  /** Allow typing the date text directly (default: true unless `readOnly`).
+   *  Valid typed dates emit `onChange`; invalid text shows `invalidDateMessage`
+   *  without emitting. Set false for the legacy pick-only behaviour. */
+  manualEntry?: boolean;
+  /** Error text for unparseable manually typed dates (defaults to locale label). */
+  invalidDateMessage?: string;
   disabled?: boolean;
   readOnly?: boolean;
   required?: boolean;
@@ -222,7 +248,10 @@ export interface DayPickerProps<O extends "date" | "string" = "date"> extends Ca
   output?: O;
   id?: string;
   className?: string;
-  label?: string;
+  /** Label content; any ReactNode. */
+  label?: ReactNode;
+  /** Persistent description below the calendar (guidance styling). */
+  hint?: ReactNode;
   value?: PickerValue;
   onChange?: (value: PickerOutputValue<O>) => void;
   minDate?: Date;
@@ -291,6 +320,9 @@ export interface PickerShellProps extends PickerInputProps {
   direction: Direction;
   labels?: Partial<DatePickerLabels>;
   children?: ReactNode;
+  /** Internal: called with manually typed text; return false when invalid
+   *  (shell then shows the invalid-date error and emits nothing further). */
+  onManualValueChange?: (text: string, phase: "change" | "commit") => boolean;
 }
 
 export interface LocaleConfig {

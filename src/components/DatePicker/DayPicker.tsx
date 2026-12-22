@@ -10,10 +10,12 @@ function DayPicker<O extends "date" | "string" = "date">(
     id,
     className,
     label,
+    hint,
     value,
     onChange,
     minDate,
     maxDate,
+    preset,
     calendar,
     locale,
     direction,
@@ -29,6 +31,7 @@ function DayPicker<O extends "date" | "string" = "date">(
   } = props;
 
   const cfg = resolveConfig({
+    preset,
     calendar,
     locale,
     direction,
@@ -68,6 +71,11 @@ function DayPicker<O extends "date" | "string" = "date">(
         inline
         onSelectDate={(date) => onChange?.(makeOutput(date, cfg) as PickerOutputValue<O>)}
       />
+      {hint ? (
+        <p className="datePicker-hint" id={id ? `${id}-hint` : undefined}>
+          {hint}
+        </p>
+      ) : null}
     </div>
   );
 }

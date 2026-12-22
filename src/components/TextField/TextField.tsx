@@ -4,6 +4,15 @@ import Info from "./../../images/info.svg";
 import Success from "./../../images/success.svg";
 import Error from "./../../images/error.svg";
 import Spinner from "../Spinner";
+import {
+  CharacterCounter,
+  hasAdornment,
+  resolveInputDirections,
+  shouldShowCharacterCounter,
+  type InputDirection,
+} from "../shared/inputEnhancements";
+
+export type { InputDirection };
 
 /** Localisable strings rendered by TextField itself. */
 export type TextFieldLabels = {
@@ -26,8 +35,17 @@ export interface ValidationRule {
 export type TextFieldPropsType = {
   // Basic Props
   type: "email" | "number" | "password" | "tel" | "text" | "url";
+  /** Default direction for both value and placeholder. Either can be overridden below. */
   direction?: "rtl" | "ltr";
-  label?: string;
+  /** Direction of the entered value (input `dir` + alignment start). Falls back to `direction`. */
+  valueDirection?: InputDirection;
+  /** Direction of the placeholder, independent of the value. Falls back to `direction`. */
+  placeholderDirection?: InputDirection;
+  /** Label content; any ReactNode (icons, hints, custom required markers). */
+  label?: React.ReactNode;
+  /** Persistent description shown below the field with guidance styling;
+   *  wired into `aria-describedby`. Independent of `guidMessage`. */
+  hint?: React.ReactNode;
   className?: string;
   placeholder?: string;
   id: string;
@@ -42,6 +60,13 @@ export type TextFieldPropsType = {
   endIcon?: React.ReactNode;
   iconPosition?: "start" | "end";
   iconClick?: () => void;
+
+  // Adornment Props (independent of the icon props above; both may coexist)
+  /** Static decoration rendered inside the box at the logical start, before the input. */
+  prefix?: React.ReactNode;
+  /** Static decoration rendered inside the box at the logical end, after the input.
+   *  Wins over the automatic character counter. */
+  suffix?: React.ReactNode;
 
   // Message Props
   guidMessage?: string;
@@ -61,6 +86,9 @@ export type TextFieldPropsType = {
 
   // HTML Input Attributes
   maxLength?: number;
+  /** Opt out of the automatic "{current}/{maxLength}" counter shown when
+   *  `maxLength` is set (default: true). An explicit `suffix` also wins over it. */
+  showCharacterCounter?: boolean;
   minLength?: number;
   pattern?: string;
   autoComplete?: string;
@@ -89,6 +117,13 @@ export type TextFieldPropsType = {
 
   // Formatting Props
   formatter?: (value: string) => string;
+  /** Alias for `formatter` when a function; `"thousands"` enables built-in grouping. */
+  format?: "thousands" | ((value: string) => string);
+  /** Built-in thousands grouping: displayed value is grouped, `onChange` yields
+   *  the raw ungrouped digit string. Separator follows direction (`","` LTR,
+   *  `"٬"` RTL) unless `groupSeparator` overrides it. */
+  numericFormat?: "thousands" | boolean;
+  groupSeparator?: string;
   parser?: (value: string) => string;
   mask?: string;
   allowOnlyNumbers?: boolean;
@@ -100,12 +135,32 @@ export type TextFieldPropsType = {
   role?: string;
 };
 
+/** Converts Persian/Arabic-Indic digits to Latin digits. */
+export function toLatinDigits(value: string): string {
+  return value
+    .replace(/[۰-۹]/g, (d) => String("۰۱۲۳۴۵۶۷۸۹".indexOf(d)))
+    .replace(/[٠-٩]/g, (d) => String("٠١٢٣٤٥٦٧٨٩".indexOf(d)));
+}
+
+/** Digits only (Latin), from a possibly grouped/localised string. */
+export function digitsOnly(value: string): string {
+  return toLatinDigits(value).replace(/[^0-9]/g, "");
+}
+
+/** Groups a raw digit string in thousands, e.g. "1234567" -> "1,234,567". */
+export function formatThousands(rawDigits: string, separator = ","): string {
+  return digitsOnly(rawDigits).replace(/\B(?=(\d{3})+(?!\d))/g, separator);
+}
+
 const TextField = React.forwardRef<HTMLInputElement, TextFieldPropsType>(function TextField(
   {
     // Basic Props
     type,
     direction,
+    valueDirection,
+    placeholderDirection,
     label,
+    hint,
     className,
     placeholder,
     id,
@@ -120,6 +175,8 @@ const TextField = React.forwardRef<HTMLInputElement, TextFieldPropsType>(functio
     endIcon,
     iconPosition = "end",
     iconClick,
+    prefix,
+    suffix,
 
     // Message Props
     guidMessage,
@@ -136,6 +193,7 @@ const TextField = React.forwardRef<HTMLInputElement, TextFieldPropsType>(functio
 
     // HTML Input Attributes
     maxLength,
+    showCharacterCounter,
     minLength,
     pattern,
     autoComplete,
@@ -164,6 +222,9 @@ const TextField = React.forwardRef<HTMLInputElement, TextFieldPropsType>(functio
 
     // Formatting Props
     formatter,
+    format,
+    numericFormat,
+    groupSeparator,
     parser,
     allowOnlyNumbers,
     allowOnlyLetters,
@@ -177,20 +238,55 @@ const TextField = React.forwardRef<HTMLInputElement, TextFieldPropsType>(functio
 ) {
   const reactId = useId();
   const baseId = id ?? `text-field-${reactId.replace(/:/g, "")}`;
+  const hintId = `${baseId}-hint`;
   const guidanceId = `${baseId}-guidance`;
   const successId = `${baseId}-success`;
   const errorId = `${baseId}-error`;
   const validatingId = `${baseId}-validating`;
 
-  const [internalValue, setInternalValue] = useState<string>(value?.toString() || "");
+  const numericEnabled =
+    numericFormat === true || numericFormat === "thousands" || format === "thousands";
+  const formatterFn =
+    typeof formatter === "function"
+      ? formatter
+      : typeof format === "function"
+        ? (format as (value: string) => string)
+        : undefined;
+  const { valueDirection: resolvedValueDirectionEarly } = resolveInputDirections(
+    direction,
+    valueDirection,
+    placeholderDirection,
+  );
+  const thousandsSeparator =
+    groupSeparator ?? (resolvedValueDirectionEarly === "rtl" ? "٬" : ",");
+  const displayOfExternal = (raw: string): string =>
+    numericEnabled ? formatThousands(raw, thousandsSeparator) : raw;
+
+  const [internalValue, setInternalValue] = useState<string>(() =>
+    displayOfExternal(value?.toString() || ""),
+  );
   const [validationError, setValidationError] = useState<string>("");
   const [isFocused, setIsFocused] = useState<boolean>(false);
   const inputRef = useRef<HTMLInputElement>(null);
+  const pendingCaretRef = useRef<number | null>(null);
 
   // Update internal value when external value changes
   useEffect(() => {
-    setInternalValue(value?.toString() || "");
-  }, [value]);
+    setInternalValue(displayOfExternal(value?.toString() || ""));
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [value, numericEnabled, thousandsSeparator]);
+
+  // Restore a preserved caret after regrouping (numeric formatting)
+  useEffect(() => {
+    if (pendingCaretRef.current !== null && inputRef.current) {
+      try {
+        inputRef.current.setSelectionRange(pendingCaretRef.current, pendingCaretRef.current);
+      } catch {
+        /* selection not supported (e.g. some input types) */
+      }
+      pendingCaretRef.current = null;
+    }
+  }, [internalValue]);
 
   // Validation function
   const validateInput = (inputValue: string): string => {
@@ -214,7 +310,10 @@ const TextField = React.forwardRef<HTMLInputElement, TextFieldPropsType>(functio
   const formatValue = (inputValue: string): string => {
     let formattedValue = inputValue;
 
-    if (allowOnlyNumbers) {
+    if (numericEnabled) {
+      // Thousands grouping implies digits only (Persian/Arabic digits normalised)
+      formattedValue = formatThousands(formattedValue, thousandsSeparator);
+    } else if (allowOnlyNumbers) {
       formattedValue = formattedValue.replace(/[^0-9]/g, "");
     }
 
@@ -222,30 +321,64 @@ const TextField = React.forwardRef<HTMLInputElement, TextFieldPropsType>(functio
       formattedValue = formattedValue.replace(/[^a-zA-Z\u0600-\u06FF]/g, "");
     }
 
-    if (formatter) {
-      formattedValue = formatter(formattedValue);
+    if (formatterFn) {
+      formattedValue = formatterFn(formattedValue);
     }
 
     return formattedValue;
   };
 
-  // Parse input value
+  // Parse input value: with numeric formatting, consumers get the raw digit string
   const parseValue = (inputValue: string): string => {
+    if (numericEnabled) {
+      const raw = digitsOnly(inputValue);
+      return parser ? parser(raw) : raw;
+    }
     if (parser) {
       return parser(inputValue);
     }
     return inputValue;
   };
 
+  // Caret position in `formatted` that keeps the same number of digits before it
+  const caretAfterDigits = (formatted: string, digitCount: number): number => {
+    if (digitCount <= 0) return 0;
+    let seen = 0;
+    for (let i = 0; i < formatted.length; i += 1) {
+      if (/[0-9]/.test(formatted[i])) {
+        seen += 1;
+        if (seen >= digitCount) return i + 1;
+      }
+    }
+    return formatted.length;
+  };
+
   // Handle input change
   const handleInputValue = (event: ChangeEvent<HTMLInputElement>) => {
-    let inputValue = event.target.value;
+    const rawInput = event.target.value;
+    let inputValue = formatValue(rawInput);
 
-    // Apply formatting
-    inputValue = formatValue(inputValue);
+    if (numericEnabled) {
+      const caret = event.target.selectionStart ?? rawInput.length;
+      const digitsBeforeCaret = digitsOnly(rawInput.slice(0, caret)).length;
+      pendingCaretRef.current = caretAfterDigits(inputValue, digitsBeforeCaret);
+    }
 
-    // Parse value
-    const parsedValue = parseValue(inputValue);
+    // Parse value (raw, unformatted — separators are display-only)
+    let parsedValue = parseValue(inputValue);
+
+    // With numeric formatting, maxLength limits the raw digit count, not the
+    // displayed string (which includes grouping separators).
+    if (numericEnabled && maxLength !== undefined && parsedValue.length > maxLength) {
+      const rawTruncated = digitsOnly(inputValue).slice(0, maxLength);
+      inputValue = formatValue(rawTruncated);
+      parsedValue = parser ? parser(rawTruncated) : rawTruncated;
+      const digitsBeforeCaret = Math.min(
+        digitsOnly(rawInput.slice(0, event.target.selectionStart ?? rawInput.length)).length,
+        maxLength,
+      );
+      pendingCaretRef.current = caretAfterDigits(inputValue, digitsBeforeCaret);
+    }
 
     // Update internal state
     setInternalValue(inputValue);
@@ -321,7 +454,8 @@ const TextField = React.forwardRef<HTMLInputElement, TextFieldPropsType>(functio
   const currentGuidMessage = guidMessage;
 
   const isShowingError = Boolean(currentErrorMessage);
-  const isShowingValidating = !isShowingError && !currentSuccessMessage && !currentGuidMessage && validating;
+  const isShowingValidating =
+    !isShowingError && !currentSuccessMessage && !currentGuidMessage && validating;
 
   const activeMessageKind = isShowingError
     ? "error"
@@ -345,7 +479,14 @@ const TextField = React.forwardRef<HTMLInputElement, TextFieldPropsType>(functio
             : undefined;
 
   const describedBy =
-    [ariaDescribedby, activeMessageId].filter(Boolean).join(" ") || undefined;
+    [ariaDescribedby, hint ? hintId : undefined, activeMessageId].filter(Boolean).join(" ") ||
+    undefined;
+
+  const {
+    valueDirection: resolvedValueDirection,
+    placeholderDirection: resolvedPlaceholderDirection,
+  } = resolveInputDirections(direction, valueDirection, placeholderDirection);
+  const showCounter = shouldShowCharacterCounter(maxLength, showCharacterCounter, suffix);
 
   const setInputRef = (element: HTMLInputElement | null) => {
     inputRef.current = element;
@@ -358,7 +499,13 @@ const TextField = React.forwardRef<HTMLInputElement, TextFieldPropsType>(functio
 
   return (
     <div
-      className={`textField-container ${fullWidth ? "textField-fullWidth" : ""} textField-${size} textField-${variant} textField-${color}`}
+      className={`textField-container ${fullWidth ? "textField-fullWidth" : ""} textField-${size} textField-${variant} textField-${color} ${
+        resolvedPlaceholderDirection
+          ? `textField-placeholder-${resolvedPlaceholderDirection} textField-placeholderDirection-${resolvedPlaceholderDirection} placeholder-${resolvedPlaceholderDirection}`
+          : ""
+      } ${resolvedValueDirection ? `textField-value-${resolvedValueDirection}` : ""}`}
+      data-value-direction={resolvedValueDirection}
+      data-placeholder-direction={resolvedPlaceholderDirection}
     >
       {label && (
         <label htmlFor={baseId} className="textField-label">
@@ -367,7 +514,13 @@ const TextField = React.forwardRef<HTMLInputElement, TextFieldPropsType>(functio
         </label>
       )}
       <div
-        className={`textField-input ${isShowingError ? "errorMessage" : ""} ${disabled ? "disabled" : ""} ${isFocused ? "focused" : ""} ${readOnly ? "readOnly" : ""}`}
+        className={`textField-input ${isShowingError ? "errorMessage" : ""} ${disabled ? "disabled" : ""} ${isFocused ? "focused" : ""} ${readOnly ? "readOnly" : ""} ${
+          resolvedPlaceholderDirection
+            ? `textField-placeholder-${resolvedPlaceholderDirection} textField-placeholderDirection-${resolvedPlaceholderDirection} placeholder-${resolvedPlaceholderDirection}`
+            : ""
+        }`}
+        data-value-direction={resolvedValueDirection}
+        data-placeholder-direction={resolvedPlaceholderDirection}
         onClick={handleContainerClick}
       >
         {/* Start Icon */}
@@ -377,12 +530,14 @@ const TextField = React.forwardRef<HTMLInputElement, TextFieldPropsType>(functio
             onClick={iconClick ? handleIconClick : undefined}
             style={{ cursor: iconClick ? "pointer" : "default" }}
           >
-            {firstIconSrc ? (
-              <img src={firstIconSrc} alt="" aria-hidden="true" />
-            ) : (
-              startIcon
-            )}
+            {firstIconSrc ? <img src={firstIconSrc} alt="" aria-hidden="true" /> : startIcon}
           </div>
+        )}
+
+        {hasAdornment(prefix) && (
+          <span aria-hidden="true" className="textField-prefix sep-input-prefix">
+            {prefix}
+          </span>
         )}
 
         <input
@@ -392,12 +547,18 @@ const TextField = React.forwardRef<HTMLInputElement, TextFieldPropsType>(functio
           id={baseId}
           name={name}
           placeholder={placeholder ? placeholder : ""}
-          style={{ direction: direction }}
+          dir={resolvedValueDirection}
+          data-value-direction={resolvedValueDirection}
+          data-placeholder-direction={resolvedPlaceholderDirection}
+          style={{
+            direction: resolvedValueDirection,
+            ...(resolvedValueDirection ? { textAlign: "start" as const } : {}),
+          }}
           disabled={disabled}
           readOnly={readOnly}
           required={required}
           value={internalValue}
-          maxLength={maxLength}
+          maxLength={numericEnabled ? undefined : maxLength}
           minLength={minLength}
           pattern={pattern}
           autoComplete={autoComplete}
@@ -418,6 +579,18 @@ const TextField = React.forwardRef<HTMLInputElement, TextFieldPropsType>(functio
           onPaste={handlePaste}
         />
 
+        {hasAdornment(suffix) ? (
+          <span aria-hidden="true" className="textField-suffix sep-input-suffix">
+            {suffix}
+          </span>
+        ) : showCounter && maxLength !== undefined ? (
+          <CharacterCounter
+            currentLength={parseValue(internalValue).length}
+            maxLength={maxLength}
+            className="textField-characterCounter textField-charCounter"
+          />
+        ) : null}
+
         {/* End Icon */}
         {(lastIconSrc || (endIcon && iconPosition === "end")) && (
           <div
@@ -429,6 +602,13 @@ const TextField = React.forwardRef<HTMLInputElement, TextFieldPropsType>(functio
           </div>
         )}
       </div>
+
+      {/* Persistent hint (below the field, guidance styling) */}
+      {hint ? (
+        <p className="textField-hint" id={hintId}>
+          {hint}
+        </p>
+      ) : null}
 
       {/* Messages */}
       {activeMessageKind ? (

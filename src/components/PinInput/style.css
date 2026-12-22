@@ -1,0 +1,88 @@
+.pinInput-container {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  box-sizing: border-box;
+}
+
+.pinInput-container .pinInput-label {
+  color: var(--neutral-light-n-200, var(--sep-color-text-muted, #6b778c));
+  font-size: 12px;
+  font-style: normal;
+  font-weight: 600;
+  line-height: 16px;
+}
+
+.pinInput-boxes {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.pinInput-box {
+  width: 44px;
+  height: 48px;
+  padding: 0;
+  text-align: center;
+  font-size: 18px;
+  font-weight: 600;
+  line-height: 24px;
+  color: var(--neutral-light-n-900, var(--sep-color-text-strong, #091e42));
+  background: var(--neutral-light-n-10, var(--sep-color-surface-muted, #fafbfc));
+  border: 2px solid var(--neutral-light-n-40, var(--sep-color-border, #dfe1e6));
+  border-radius: 6px;
+  outline: none;
+  transition: all 0.2s ease-in-out;
+  caret-color: var(--Blue-B100, var(--sep-color-primary-light, #4c9aff));
+}
+
+.pinInput-box:hover {
+  border-color: var(--neutral-light-n-40, var(--sep-color-border, #dfe1e6));
+  background: var(--neutral-light-n-30, var(--sep-color-surface-sunken, #ebecf0));
+}
+
+.pinInput-box:focus {
+  background: var(--neutral-light-no, var(--sep-color-surface, #fff));
+  border-color: var(--Blue-B100, var(--sep-color-primary-light, #4c9aff));
+  box-shadow: 0 0 0 2px rgba(76, 154, 255, 0.2);
+}
+
+.pinInput-box:disabled {
+  background: var(--neutral-light-n-10, var(--sep-color-surface-muted, #fafbfc));
+  border-color: var(--neutral-light-n-30, var(--sep-color-surface-sunken, #ebecf0));
+  color: var(--neutral-light-n-70, var(--sep-color-neutral-300, #a5adba));
+  cursor: not-allowed;
+}
+
+.pinInput-error .pinInput-box {
+  border-color: var(--Red-R400, var(--sep-color-danger, #de350b));
+}
+
+.pinInput-container .pinInput-hint {
+  color: var(--neutral-light-n-100, var(--sep-color-neutral-400, #7a869a));
+  font-size: 12px;
+  font-weight: 400;
+  line-height: 20px;
+  margin: 0;
+}
+
+.pinInput-container .pinInput-message {
+  display: flex;
+  align-items: center;
+  gap: 2px;
+}
+
+.pinInput-container .pinInput-errorMessage {
+  color: var(--Red-R400, var(--sep-color-danger, #de350b));
+  font-size: 12px;
+  font-weight: 400;
+  line-height: 20px;
+  margin: 0;
+}
+
+.pinInput-container .pinInput-errorIcon {
+  width: 16px;
+  height: 16px;
+  filter: brightness(0) saturate(100%) invert(21%) sepia(90%) saturate(3998%) hue-rotate(9deg)
+    brightness(96%) contrast(91%);
+}

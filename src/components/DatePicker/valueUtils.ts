@@ -25,21 +25,47 @@ export interface ResolvedConfig {
 }
 
 export function resolveConfig(props: CalendarConfigProps): ResolvedConfig {
+  const persianPreset = props.preset === "persian";
   const locale = props.locale ?? "fa";
   const calendar = props.calendar ?? (locale === "fa" ? "jalali" : "gregorian");
+  const presetFormat = persianPreset ? "YYYY/MM/DD" : undefined;
   return {
     locale,
     calendar,
     direction: props.direction ?? getDirection(locale),
     monthLabel: props.monthLabel ?? "name",
-    format: props.format ?? "YYYY/MM/DD",
-    parseFormat: props.parseFormat ?? "YYYY/MM/DD",
+    format: props.format ?? presetFormat ?? "YYYY/MM/DD",
+    parseFormat: props.parseFormat ?? presetFormat ?? "YYYY/MM/DD",
     parseCalendar: props.parseCalendar ?? calendar,
     output: props.output ?? "date",
-    outputFormat: props.outputFormat ?? "YYYY/MM/DD",
+    outputFormat: props.outputFormat ?? presetFormat ?? "YYYY/MM/DD",
     outputCalendar: props.outputCalendar ?? calendar,
     outputLocale: props.outputLocale ?? locale,
   };
+}
+
+/**
+ * Parses manually typed text in the display calendar/format.
+ * Returns the date, `null` for empty text, or `undefined` when invalid.
+ * Formats without a day token (Month/Year pickers) default the missing
+ * parts to the first day/month.
+ */
+export function parseManualEntry(text: string, cfg: ResolvedConfig): Date | null | undefined {
+  const trimmed = text.trim();
+  if (!trimmed) return null;
+  const direct = parseDateString(trimmed, cfg.calendar, cfg.locale, cfg.format);
+  if (direct) return direct;
+  const hasDay = /(^|[^Y])D/.test(cfg.format.replace("DD", "D"));
+  const hasMonth = /MMMM|M/.test(cfg.format);
+  if (!hasDay && hasMonth) {
+    return parseDateString(`${trimmed}/1`, cfg.calendar, cfg.locale, `${cfg.format}/D`) ?? undefined;
+  }
+  if (!hasDay && !hasMonth) {
+    return (
+      parseDateString(`${trimmed}/1/1`, cfg.calendar, cfg.locale, `${cfg.format}/M/D`) ?? undefined
+    );
+  }
+  return undefined;
 }
 
 export function resolveValue(value: PickerValue, cfg: ResolvedConfig): Date | null {
