@@ -15,7 +15,7 @@ const meta: Meta<typeof PageHeader> = {
 export default meta;
 type Story = StoryObj<typeof meta>;
 
-export const basic: Story = {
+export const Basic: Story = {
   render: () => (
     <div style={{ width: "800px", padding: "16px" }}>
       <PageHeader
@@ -32,7 +32,7 @@ export const basic: Story = {
   ),
 };
 
-export const withoutButtons: Story = {
+export const WithoutButtons: Story = {
   render: () => (
     <div style={{ width: "800px", padding: "16px" }}>
       <PageHeader breadcrumbTitles={["خانه", "تنظیمات"]} title="تنظیمات حساب" />
@@ -40,7 +40,7 @@ export const withoutButtons: Story = {
   ),
 };
 
-export const withManyActions: Story = {
+export const WithManyActions: Story = {
   render: () => (
     <div style={{ width: "800px", padding: "16px" }}>
       <PageHeader

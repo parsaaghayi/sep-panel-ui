@@ -14,11 +14,11 @@ const meta: Meta<typeof Breadcrumb> = {
 export default meta;
 type Story = StoryObj<typeof meta>;
 
-export const basic: Story = {
+export const Basic: Story = {
   render: () => <Breadcrumb titles={["خانه", "محصولات", "دسته‌بندی"]} />,
 };
 
-export const withLinks: Story = {
+export const WithLinks: Story = {
   render: () => (
     <Breadcrumb
       titles={[
@@ -31,11 +31,11 @@ export const withLinks: Story = {
   ),
 };
 
-export const singleItem: Story = {
+export const SingleItem: Story = {
   render: () => <Breadcrumb titles={["صفحه اصلی"]} />,
 };
 
-export const manyItems: Story = {
+export const ManyItems: Story = {
   render: () => (
     <Breadcrumb
       titles={["خانه", "فروشگاه", "موبایل", "گوشی", "سامسونگ", "Galaxy S24"]}
@@ -43,7 +43,7 @@ export const manyItems: Story = {
   ),
 };
 
-export const customClass: Story = {
+export const CustomClass: Story = {
   render: () => (
     <div style={{ display: "flex", flexDirection: "column", gap: "16px" }}>
       <Breadcrumb titles={["خانه", "محصولات"]} className="custom-extra-class" />

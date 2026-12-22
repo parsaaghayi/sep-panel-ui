@@ -16,11 +16,11 @@ const meta: Meta<typeof Spinner> = {
 export default meta;
 type Story = StoryObj<typeof meta>;
 
-export const primary: Story = {
+export const Primary: Story = {
   args: { size: "md", color: "primary" },
 };
 
-export const sizes: Story = {
+export const Sizes: Story = {
   render: () => (
     <div style={{ display: "flex", alignItems: "center", gap: "24px" }}>
       <Spinner size="sm" label="Loading small" />
@@ -30,7 +30,7 @@ export const sizes: Story = {
   ),
 };
 
-export const insideButton: Story = {
+export const InsideButton: Story = {
   render: () => (
     <button type="button" disabled style={{ display: "inline-flex", gap: "8px" }}>
       <Spinner size="sm" color="neutral" />

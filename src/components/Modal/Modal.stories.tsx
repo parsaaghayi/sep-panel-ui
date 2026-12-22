@@ -27,7 +27,7 @@ function DemoModalBody() {
   return <p>این متن بخش توضیحات مودال است. محتوای دلخواه خود را اینجا قرار دهید.</p>;
 }
 
-export const base: Story = {
+export const Base: Story = {
   render: () => {
     const [showModal, setShowModal] = useState(false);
     return (
@@ -52,7 +52,7 @@ export const base: Story = {
   },
 };
 
-export const warning: Story = {
+export const Warning: Story = {
   render: () => {
     const [showModal, setShowModal] = useState(false);
     return (
@@ -79,7 +79,7 @@ export const warning: Story = {
   },
 };
 
-export const danger: Story = {
+export const Danger: Story = {
   render: () => {
     const [showModal, setShowModal] = useState(false);
     return (

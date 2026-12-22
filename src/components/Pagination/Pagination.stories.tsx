@@ -48,7 +48,7 @@ export const English: Story = {
   },
 };
 
-export const firstPage: Story = {
+export const FirstPage: Story = {
   render: () => {
     const [currentPage, setCurrentPage] = useState(1);
     return (
@@ -62,7 +62,7 @@ export const firstPage: Story = {
   },
 };
 
-export const lastPage: Story = {
+export const LastPage: Story = {
   render: () => {
     const [currentPage, setCurrentPage] = useState(20);
     return (
@@ -76,7 +76,7 @@ export const lastPage: Story = {
   },
 };
 
-export const middlePage: Story = {
+export const MiddlePage: Story = {
   args: {
     currentPage: 10,
     totalPage: 20,
@@ -85,7 +85,7 @@ export const middlePage: Story = {
   },
 };
 
-export const singlePage: Story = {
+export const SinglePage: Story = {
   args: {
     currentPage: 1,
     totalPage: 1,
@@ -94,7 +94,7 @@ export const singlePage: Story = {
   },
 };
 
-export const manyPages: Story = {
+export const ManyPages: Story = {
   render: () => {
     const [currentPage, setCurrentPage] = useState(50);
     return (
@@ -108,7 +108,7 @@ export const manyPages: Story = {
   },
 };
 
-export const loading: Story = {
+export const Loading: Story = {
   args: {
     currentPage: 5,
     totalPage: 27,
@@ -118,7 +118,7 @@ export const loading: Story = {
   },
 };
 
-export const englishLabels: Story = {
+export const EnglishLabels: Story = {
   render: () => {
     const [currentPage, setCurrentPage] = useState(4);
     return (

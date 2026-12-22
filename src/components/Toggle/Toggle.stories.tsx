@@ -24,18 +24,18 @@ const meta: Meta<typeof Toggle> = {
 export default meta;
 type Story = StoryObj<typeof meta>;
 
-export const off: Story = {
+export const Off: Story = {
   render: () => <Toggle status={false} onChange={() => {}} />,
 };
 
-export const on: Story = {
+export const On: Story = {
   args: {
     status: true,
     onChange: () => console.log("toggle"),
   },
 };
 
-export const disabledOff: Story = {
+export const DisabledOff: Story = {
   args: {
     status: false,
     disabled: true,
@@ -43,7 +43,7 @@ export const disabledOff: Story = {
   },
 };
 
-export const disabledOn: Story = {
+export const DisabledOn: Story = {
   args: {
     status: true,
     disabled: true,
@@ -51,7 +51,7 @@ export const disabledOn: Story = {
   },
 };
 
-export const interactive: Story = {
+export const Interactive: Story = {
   render: () => {
     const [status, setStatus] = useState(false);
     return (

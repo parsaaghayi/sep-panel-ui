@@ -25,7 +25,7 @@ const meta: Meta<typeof Checkbox> = {
 export default meta;
 type Story = StoryObj<typeof meta>;
 
-export const unchecked: Story = {
+export const Unchecked: Story = {
   args: {
     id: "checkbox-1",
     label: "موافقم",
@@ -34,7 +34,7 @@ export const unchecked: Story = {
   },
 };
 
-export const checked: Story = {
+export const Checked: Story = {
   args: {
     id: "checkbox-2",
     label: "توافق نامه خوانده شده",
@@ -43,7 +43,7 @@ export const checked: Story = {
   },
 };
 
-export const required: Story = {
+export const Required: Story = {
   args: {
     id: "checkbox-3",
     label: "شرایط را می‌پذیرم",
@@ -53,7 +53,7 @@ export const required: Story = {
   },
 };
 
-export const disabled: Story = {
+export const Disabled: Story = {
   args: {
     id: "checkbox-4",
     label: "غیرفعال",
@@ -63,7 +63,7 @@ export const disabled: Story = {
   },
 };
 
-export const interactive: Story = {
+export const Interactive: Story = {
   render: () => {
     const [checked, setChecked] = useState(false);
     return (

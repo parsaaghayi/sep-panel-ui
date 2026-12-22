@@ -13,7 +13,7 @@ type Story = StoryObj<typeof meta>;
 
 const fieldStyle = { padding: "6px 8px", borderRadius: "3px", border: "1px solid #dfe1e6" };
 
-export const guidance: Story = {
+export const Guidance: Story = {
   render: () => (
     <FormField id="username" label="نام کاربری" required guidMessage="فقط حروف انگلیسی.">
       {(control) => <input style={fieldStyle} {...control} />}
@@ -21,7 +21,7 @@ export const guidance: Story = {
   ),
 };
 
-export const error: Story = {
+export const Error: Story = {
   render: () => (
     <FormField id="phone" label="شماره تماس" errorMessage="شماره وارد شده معتبر نیست.">
       {(control) => <input style={fieldStyle} {...control} />}
@@ -29,7 +29,7 @@ export const error: Story = {
   ),
 };
 
-export const success: Story = {
+export const Success: Story = {
   render: () => (
     <FormField id="code" label="کد تأیید" successMessage="کد تأیید شد.">
       {(control) => <input style={fieldStyle} {...control} />}

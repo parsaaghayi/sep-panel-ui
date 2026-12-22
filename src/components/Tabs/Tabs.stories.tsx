@@ -17,7 +17,7 @@ const meta: Meta<typeof Tabs> = {
 export default meta;
 type Story = StoryObj<typeof meta>;
 
-export const basic: Story = {
+export const Basic: Story = {
   args: {
     tabTitles: ["تب یک", "تب دو", "تب سه"],
     selectedTab: 0,
@@ -25,7 +25,7 @@ export const basic: Story = {
   },
 };
 
-export const withPanels: Story = {
+export const WithPanels: Story = {
   render: () => {
     const [selectedTab, setSelectedTab] = useState(0);
     return (
@@ -67,7 +67,7 @@ export const English: Story = {
   },
 };
 
-export const disabledTab: Story = {
+export const DisabledTab: Story = {
   render: () => {
     const [selectedTab, setSelectedTab] = useState(0);
     return (
@@ -83,7 +83,7 @@ export const disabledTab: Story = {
   },
 };
 
-export const lastTabSelected: Story = {
+export const LastTabSelected: Story = {
   render: () => {
     const [selectedTab, setSelectedTab] = useState(3);
     return (
@@ -98,7 +98,7 @@ export const lastTabSelected: Story = {
   },
 };
 
-export const loading: Story = {
+export const Loading: Story = {
   args: {
     tabTitles: [],
     selectedTab: 0,
@@ -108,7 +108,7 @@ export const loading: Story = {
   },
 };
 
-export const errorWithRetry: Story = {
+export const ErrorWithRetry: Story = {
   args: {
     tabTitles: [],
     selectedTab: 0,
@@ -118,7 +118,7 @@ export const errorWithRetry: Story = {
   },
 };
 
-export const empty: Story = {
+export const Empty: Story = {
   args: {
     tabTitles: [],
     selectedTab: 0,

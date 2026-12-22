@@ -28,7 +28,7 @@ const menuItems = [
   { label: "گزینه ۵", value: 5 },
 ];
 
-export const basic: Story = {
+export const Basic: Story = {
   render: () => {
     const [selectedOption, setSelectedOption] = useState(null);
     return (
@@ -46,7 +46,7 @@ export const basic: Story = {
   },
 };
 
-export const withLabel: Story = {
+export const WithLabel: Story = {
   render: () => {
     const [selectedOption, setSelectedOption] = useState(null);
     return (
@@ -65,7 +65,7 @@ export const withLabel: Story = {
   },
 };
 
-export const withoutLabel: Story = {
+export const WithoutLabel: Story = {
   render: () => {
     const [selectedOption, setSelectedOption] = useState(null);
     return (
@@ -82,7 +82,7 @@ export const withoutLabel: Story = {
   },
 };
 
-export const disabled: Story = {
+export const Disabled: Story = {
   render: () => {
     const [selectedOption, setSelectedOption] = useState(null);
     return (
@@ -101,7 +101,7 @@ export const disabled: Story = {
   },
 };
 
-export const selectedValue: Story = {
+export const SelectedValue: Story = {
   render: () => {
     const [selectedOption, setSelectedOption] = useState({ label: "گزینه ۲", value: 2 });
     return (
@@ -119,7 +119,7 @@ export const selectedValue: Story = {
   },
 };
 
-export const dropdownPositions: Story = {
+export const DropdownPositions: Story = {
   render: () => {
     const [selectedOption, setSelectedOption] = useState(null);
     return (
@@ -155,7 +155,7 @@ export const dropdownPositions: Story = {
   },
 };
 
-export const withIcon: Story = {
+export const WithIcon: Story = {
   render: () => {
     const [selectedOption, setSelectedOption] = useState(null);
     return (
@@ -174,7 +174,7 @@ export const withIcon: Story = {
   },
 };
 
-export const loading: Story = {
+export const Loading: Story = {
   render: () => {
     const [selectedOption, setSelectedOption] = useState({ label: "گزینه ۱", value: 1 });
     return (
@@ -194,7 +194,7 @@ export const loading: Story = {
   },
 };
 
-export const errorWithRetry: Story = {
+export const ErrorWithRetry: Story = {
   render: () => {
     const [selectedOption, setSelectedOption] = useState(null);
     return (
@@ -215,7 +215,7 @@ export const errorWithRetry: Story = {
   },
 };
 
-export const empty: Story = {
+export const Empty: Story = {
   render: () => {
     const [selectedOption, setSelectedOption] = useState(null);
     return (
@@ -234,7 +234,7 @@ export const empty: Story = {
   },
 };
 
-export const loadingThenErrorPriority: Story = {
+export const LoadingThenErrorPriority: Story = {
   render: () => (
     <div style={{ width: "300px" }}>
       <SelectInput
@@ -252,7 +252,7 @@ export const loadingThenErrorPriority: Story = {
   ),
 };
 
-export const multipleInstancesRtl: Story = {
+export const MultipleInstancesRtl: Story = {
   render: () => {
     const [a, setA] = useState(null);
     const [b, setB] = useState({ label: "گزینه ۲", value: 2 });

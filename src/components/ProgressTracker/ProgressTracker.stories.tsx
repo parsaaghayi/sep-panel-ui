@@ -25,7 +25,7 @@ type Story = StoryObj<typeof meta>;
 
 const stepTitles = ["ثبت اطلاعات", "پرداخت", "تأیید نهایی", "اتمام"];
 
-export const ltr: Story = {
+export const Ltr: Story = {
   args: {
     direction: "ltr",
     stepTitles,
@@ -33,7 +33,7 @@ export const ltr: Story = {
   },
 };
 
-export const rtl: Story = {
+export const Rtl: Story = {
   args: {
     direction: "rtl",
     stepTitles,
@@ -41,7 +41,7 @@ export const rtl: Story = {
   },
 };
 
-export const middleStep: Story = {
+export const MiddleStep: Story = {
   args: {
     direction: "rtl",
     stepTitles,
@@ -49,7 +49,7 @@ export const middleStep: Story = {
   },
 };
 
-export const lastStep: Story = {
+export const LastStep: Story = {
   args: {
     direction: "rtl",
     stepTitles,
@@ -57,7 +57,7 @@ export const lastStep: Story = {
   },
 };
 
-export const interactive: Story = {
+export const Interactive: Story = {
   render: () => {
     const [activeStep, setActiveStep] = useState(1);
     return (

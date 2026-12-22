@@ -27,7 +27,7 @@ function onClickFunction() {
   console.log("this is button onClick function");
 }
 
-export const base: Story = {
+export const Base: Story = {
   args: {
     label: "base button",
     fistIconSrc: "https://www.svgrepo.com/show/532036/cloud-rain-alt.svg",
@@ -36,7 +36,7 @@ export const base: Story = {
     loading: false,
   },
 };
-export const primary: Story = {
+export const Primary: Story = {
   args: {
     label: "primary button",
     type: "button",
@@ -45,7 +45,7 @@ export const primary: Story = {
     lastIconSrc: "https://www.safirstores.com/assets/images/footer/product-authenticity.svg",
   },
 };
-export const secondary: Story = {
+export const Secondary: Story = {
   args: {
     label: "secondary button",
     type: "button",
@@ -54,7 +54,7 @@ export const secondary: Story = {
     lastIconSrc: "https://www.safirstores.com/assets/images/footer/product-authenticity.svg",
   },
 };
-export const warning: Story = {
+export const Warning: Story = {
   args: {
     label: "warning button",
     loading: false,
@@ -62,7 +62,7 @@ export const warning: Story = {
     fistIconSrc: "https://www.svgrepo.com/show/532036/cloud-rain-alt.svg",
   },
 };
-export const danger: Story = {
+export const Danger: Story = {
   args: {
     label: "danger button",
     loading: false,
@@ -70,7 +70,7 @@ export const danger: Story = {
     fistIconSrc: "https://www.svgrepo.com/show/532036/cloud-rain-alt.svg",
   },
 };
-export const link: Story = {
+export const Link: Story = {
   args: {
     label: "link button",
     loading: false,
@@ -78,7 +78,7 @@ export const link: Story = {
     fistIconSrc: "https://www.svgrepo.com/show/532036/cloud-rain-alt.svg",
   },
 };
-export const subtle: Story = {
+export const Subtle: Story = {
   args: {
     label: "subtle button",
     loading: false,
@@ -86,7 +86,7 @@ export const subtle: Story = {
     fistIconSrc: "https://www.svgrepo.com/show/532036/cloud-rain-alt.svg",
   },
 };
-export const subtelLink: Story = {
+export const SubtelLink: Story = {
   args: {
     label: "subtleLink button",
     loading: false,
@@ -94,14 +94,14 @@ export const subtelLink: Story = {
     fistIconSrc: "https://www.svgrepo.com/show/532036/cloud-rain-alt.svg",
   },
 };
-export const disabled: Story = {
+export const Disabled: Story = {
   args: {
     label: "disabled button",
     fistIconSrc: "https://www.svgrepo.com/show/532036/cloud-rain-alt.svg",
     disabled: true,
   },
 };
-export const more: Story = {
+export const More: Story = {
   args: {
     label: "more button",
     colorType: "base",
@@ -109,7 +109,7 @@ export const more: Story = {
     hasMore: true,
   },
 };
-export const loading: Story = {
+export const Loading: Story = {
   args: {
     label: "loading button",
     colorType: "primary",

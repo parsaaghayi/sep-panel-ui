@@ -19,31 +19,31 @@ const meta: Meta<typeof Progressbar> = {
 export default meta;
 type Story = StoryObj<typeof meta>;
 
-export const empty: Story = {
+export const Empty: Story = {
   args: {
     filled: 0,
   },
 };
 
-export const quarter: Story = {
+export const Quarter: Story = {
   args: {
     filled: 25,
   },
 };
 
-export const half: Story = {
+export const Half: Story = {
   args: {
     filled: 50,
   },
 };
 
-export const threeQuarter: Story = {
+export const ThreeQuarter: Story = {
   args: {
     filled: 75,
   },
 };
 
-export const complete: Story = {
+export const Complete: Story = {
   args: {
     filled: 100,
   },

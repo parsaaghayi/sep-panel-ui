@@ -17,15 +17,15 @@ const meta: Meta<typeof FieldStatus> = {
 export default meta;
 type Story = StoryObj<typeof meta>;
 
-export const guidance: Story = {
+export const Guidance: Story = {
   args: { kind: "guidance", message: "رمز عبور باید حداقل ۸ کاراکتر باشد." },
 };
 
-export const success: Story = {
+export const Success: Story = {
   args: { kind: "success", message: "اطلاعات با موفقیت ذخیره شد." },
 };
 
-export const errorWithRetry: Story = {
+export const ErrorWithRetry: Story = {
   args: {
     kind: "error",
     message: "دریافت اطلاعات ناموفق بود.",
@@ -33,15 +33,15 @@ export const errorWithRetry: Story = {
   },
 };
 
-export const loading: Story = {
+export const Loading: Story = {
   args: { kind: "loading", message: "در حال بررسی..." },
 };
 
-export const empty: Story = {
+export const Empty: Story = {
   args: { kind: "empty", message: "موردی برای نمایش وجود ندارد." },
 };
 
-export const srOnly: Story = {
+export const SrOnly: Story = {
   render: () => (
     <div>
       <label htmlFor="sr-status">نام</label>

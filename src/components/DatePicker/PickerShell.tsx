@@ -74,7 +74,7 @@ const PickerShell: React.FC<PickerShellProps> = ({
     dropdownPosition && dropdownPosition !== "auto" ? dropdownPosition : "bottom",
   );
 
-  function resolvePosition() {
+  const resolvePosition = React.useCallback(() => {
     const requested = dropdownPosition ?? "bottom";
     if (requested !== "auto") {
       setResolvedPosition(requested);
@@ -86,11 +86,11 @@ const PickerShell: React.FC<PickerShellProps> = ({
       const spaceAbove = rect.top;
       setResolvedPosition(spaceBelow >= spaceAbove ? "bottom" : "top");
     }
-  }
+  }, [dropdownPosition]);
 
   useEffect(() => {
     if (open) resolvePosition();
-  }, [open]);
+  }, [open, resolvePosition]);
 
   useEffect(() => {
     if (!open || typeof document === "undefined") return;

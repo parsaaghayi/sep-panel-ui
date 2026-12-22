@@ -42,7 +42,7 @@ function Demo() {
   );
 }
 
-export const openToEnd: Story = {
+export const OpenToEnd: Story = {
   render: () => {
     const [isOpen, setIsOpen] = useState(true);
     return (
@@ -53,7 +53,7 @@ export const openToEnd: Story = {
   },
 };
 
-export const openToStart: Story = {
+export const OpenToStart: Story = {
   render: () => {
     const [isOpen, setIsOpen] = useState(true);
     return (
@@ -64,7 +64,7 @@ export const openToStart: Story = {
   },
 };
 
-export const disabled: Story = {
+export const Disabled: Story = {
   args: {
     label: "title",
     isOpen: false,
@@ -75,11 +75,11 @@ export const disabled: Story = {
   },
 };
 
-export const interactive: Story = {
+export const Interactive: Story = {
   render: () => <Demo />,
 };
 
-export const asyncStates: Story = {
+export const AsyncStates: Story = {
   render: () => {
     const [isOpen, setIsOpen] = useState(true);
     return (
@@ -97,7 +97,7 @@ export const asyncStates: Story = {
   },
 };
 
-export const errorWithRetry: Story = {
+export const ErrorWithRetry: Story = {
   render: () => {
     const [isOpen, setIsOpen] = useState(true);
     return (
@@ -115,7 +115,7 @@ export const errorWithRetry: Story = {
   },
 };
 
-export const empty: Story = {
+export const Empty: Story = {
   render: () => {
     const [isOpen, setIsOpen] = useState(true);
     return (

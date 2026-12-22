@@ -23,7 +23,7 @@ const meta: Meta<typeof RadioGroup> = {
 export default meta;
 type Story = StoryObj<typeof meta>;
 
-export const columnPersian: Story = {
+export const ColumnPersian: Story = {
   render: () => {
     const [value, setValue] = useState("option1");
     return (
@@ -43,7 +43,7 @@ export const columnPersian: Story = {
   },
 };
 
-export const rowEnglish: Story = {
+export const RowEnglish: Story = {
   render: () => {
     const [value, setValue] = useState("a");
     return (
@@ -62,7 +62,7 @@ export const rowEnglish: Story = {
   },
 };
 
-export const required: Story = {
+export const Required: Story = {
   render: () => {
     const [value, setValue] = useState("x");
     return (
@@ -82,7 +82,7 @@ export const required: Story = {
   },
 };
 
-export const withoutTitle: Story = {
+export const WithoutTitle: Story = {
   args: {
     flexDirection: "column",
     name: "plain",
@@ -95,7 +95,7 @@ export const withoutTitle: Story = {
   },
 };
 
-export const loading: Story = {
+export const Loading: Story = {
   render: () => (
     <RadioGroup
       title="روش پرداخت"
@@ -110,7 +110,7 @@ export const loading: Story = {
   ),
 };
 
-export const errorWithRetry: Story = {
+export const ErrorWithRetry: Story = {
   render: () => (
     <RadioGroup
       title="روش پرداخت"
@@ -125,7 +125,7 @@ export const errorWithRetry: Story = {
   ),
 };
 
-export const empty: Story = {
+export const Empty: Story = {
   render: () => (
     <RadioGroup
       title="روش پرداخت"
