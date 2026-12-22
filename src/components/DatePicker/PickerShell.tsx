@@ -212,6 +212,7 @@ const PickerShell: React.FC<PickerShellProps> = ({
         }`}
         data-value-direction={resolvedValueDirection}
         data-placeholder-direction={resolvedPlaceholderDirection}
+        dir={resolvedValueDirection}
       >
         {(firstIconSrc || (startIcon && iconPosition === "start")) && (
           <div
