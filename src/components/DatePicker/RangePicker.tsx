@@ -10,6 +10,7 @@ import {
 } from "./types";
 import {
   formatForDisplay,
+  formatPartialManualEntry,
   makeRangeOutput,
   parseManualEntryDetailed,
   resolveConfig,
@@ -92,6 +93,9 @@ function RangePicker<O extends "date" | "string" = "date">(
       locale={cfg.locale}
       direction={cfg.direction}
       labels={labels}
+      formatManualText={(text) =>
+        text.split(separator).map((part) => formatPartialManualEntry(part, cfg)).join(separator)
+      }
       onManualValueChange={(text, phase) => {
         const trimmed = text.trim();
         if (!trimmed) {

@@ -332,6 +332,9 @@ export interface PickerShellProps extends PickerInputProps {
   /** Internal: called with manually typed text; return false when invalid
    *  (shell then shows the invalid-date error and emits nothing further). */
   onManualValueChange?: (text: string, phase: "change" | "commit") => boolean;
+  /** Internal: display-only formatting of manually typed text (e.g. inserting
+   *  separators into compact digit entry). */
+  formatManualText?: (text: string) => string;
 }
 
 export interface LocaleConfig {

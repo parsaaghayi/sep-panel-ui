@@ -682,4 +682,78 @@ describe("DatePicker", () => {
     render(<DatePicker id="ac-off" label="Date" value={null} onChange={mockOnChange} />);
     expect(screen.getByRole("textbox")).toHaveAttribute("autocomplete", "off");
   });
+
+  test("display auto-inserts separators while typing compact digits (13721113 -> 1372/11/13)", () => {
+    render(
+      <DatePicker id="auto-sep" label="Date" value={null} onChange={mockOnChange} locale="fa" />,
+    );
+    const input = screen.getByRole("textbox") as HTMLInputElement;
+    fireEvent.change(input, { target: { value: "13721113" } });
+    expect(input.value).toBe("1372/11/13");
+    expect(mockOnChange).toHaveBeenCalledTimes(1);
+    expect(toCalendarDate(mockOnChange.mock.calls[0][0] as Date, "jalali")).toEqual({
+      year: 1372,
+      month: 11,
+      day: 13,
+    });
+  });
+
+  test("auto-inserted separator follows the format literal (dash format)", () => {
+    render(
+      <DatePicker
+        id="auto-sep-dash"
+        label="Date"
+        value={null}
+        onChange={mockOnChange}
+        locale="fa"
+        format="YYYY-MM-DD"
+      />,
+    );
+    const input = screen.getByRole("textbox") as HTMLInputElement;
+    fireEvent.change(input, { target: { value: "13721113" } });
+    expect(input.value).toBe("1372-11-13");
+  });
+
+  test("partial compact typing shows trailing separator at segment boundaries", () => {
+    render(
+      <DatePicker id="auto-sep-partial" label="Date" value={null} onChange={mockOnChange} locale="fa" />,
+    );
+    const input = screen.getByRole("textbox") as HTMLInputElement;
+    fireEvent.change(input, { target: { value: "1372" } });
+    expect(input.value).toBe("1372/");
+    fireEvent.change(input, { target: { value: "137202" } });
+    expect(input.value).toBe("1372/02/");
+  });
+
+  test("backspace over an auto-inserted separator deletes the digit before it", () => {
+    render(
+      <DatePicker id="auto-sep-bs" label="Date" value={null} onChange={mockOnChange} locale="fa" />,
+    );
+    const input = screen.getByRole("textbox") as HTMLInputElement;
+    fireEvent.change(input, { target: { value: "1372" } });
+    expect(input.value).toBe("1372/");
+    // simulate backspace with caret right after the separator: browser deletes "/"
+    fireEvent.change(input, { target: { value: "1372" } });
+    expect(input.value).toBe("137");
+  });
+
+  test("caret lands after the auto-inserted separator at a boundary", () => {
+    render(
+      <DatePicker id="auto-sep-caret" label="Date" value={null} onChange={mockOnChange} locale="fa" />,
+    );
+    const input = screen.getByRole("textbox") as HTMLInputElement;
+    input.focus();
+    fireEvent.change(input, { target: { value: "1372" } });
+    expect(input.value).toBe("1372/");
+    expect(input.selectionStart).toBe(5);
+  });
+
+  test("manually typed separators are left untouched", () => {
+    render(
+      <DatePicker id="manual-sep" label="Date" value={null} onChange={mockOnChange} locale="fa" />,
+    );
+    const input = screen.getByRole("textbox") as HTMLInputElement;
+    fireEvent.change(input, { target: { value: "1372/2/3" } });
+    expect(input.value).toBe("1372/2/3");
+  });
 });

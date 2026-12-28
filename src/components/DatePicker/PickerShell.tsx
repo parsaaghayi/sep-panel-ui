@@ -39,6 +39,7 @@ const PickerShell: React.FC<PickerShellProps> = ({
   clearable,
   autoComplete,
   onManualValueChange,
+  formatManualText,
   loading = false,
   loadingText,
   disabled = false,
@@ -139,6 +140,37 @@ const PickerShell: React.FC<PickerShellProps> = ({
     // Sync picker/external changes unless the user is mid-edit on diverged text
     if (localTextRef.current === prev) setLocalText(displayValue);
   }, [displayValue]);
+
+  // Caret restoration after display-only separator insertion during typing
+  const pendingCaretRef = useRef<number | null>(null);
+  useEffect(() => {
+    if (pendingCaretRef.current !== null && inputRef.current) {
+      try {
+        inputRef.current.setSelectionRange(pendingCaretRef.current, pendingCaretRef.current);
+      } catch {
+        /* selection not supported */
+      }
+      pendingCaretRef.current = null;
+    }
+  }, [localText]);
+
+  const isDigitChar = (ch: string): boolean => /[0-9\u06F0-\u06F9\u0660-\u0669]/.test(ch);
+  const caretAfterDigits = (formatted: string, digitCount: number): number => {
+    if (digitCount <= 0) return 0;
+    let seen = 0;
+    for (let i = 0; i < formatted.length; i += 1) {
+      if (isDigitChar(formatted[i])) {
+        seen += 1;
+        if (seen >= digitCount) {
+          // Land after an auto-inserted separator at a segment boundary
+          let pos = i + 1;
+          while (pos < formatted.length && !isDigitChar(formatted[pos])) pos += 1;
+          return pos;
+        }
+      }
+    }
+    return formatted.length;
+  };
 
   const [internalError, setInternalError] = useState<string | null>(null);
   const effectiveErrorMessage = errorMessage || internalError || undefined;
@@ -273,8 +305,29 @@ const PickerShell: React.FC<PickerShellProps> = ({
             }
           }}
           onChange={(event) => {
-            setLocalText(event.target.value);
-            if (manualEnabled) commitManualText(event.target.value, "change");
+            const raw = event.target.value;
+            let text = raw;
+            if (formatManualText) {
+              const formatted = formatManualText(raw);
+              const prev = localTextRef.current;
+              if (raw.length < prev.length && formatted.length >= prev.length && formatted !== raw) {
+                // Backspace swallowed an auto-inserted separator and formatting
+                // put it back: delete the digit before it instead.
+                const digitChars = [...raw].filter(isDigitChar);
+                digitChars.pop();
+                text = formatManualText(digitChars.join(""));
+              } else {
+                text = formatted;
+              }
+              const selection = event.target.selectionStart;
+              if (selection !== null) {
+                let digitsBefore = [...raw.slice(0, selection)].filter(isDigitChar).length;
+                if (text !== formatted) digitsBefore = Math.max(0, digitsBefore - 1);
+                pendingCaretRef.current = caretAfterDigits(text, digitsBefore);
+              }
+            }
+            setLocalText(text);
+            if (manualEnabled) commitManualText(text, "change");
           }}
           onKeyDown={(event) => {
             if (event.key === "Enter" && manualEnabled) {

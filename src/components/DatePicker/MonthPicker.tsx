@@ -6,6 +6,7 @@ import { MonthPickerProps, PickerOutputValue } from "./types";
 import {
   formatForDisplay,
   makeOutput,
+  formatPartialManualEntry,
   parseManualEntryDetailed,
   resolveConfig,
   resolveValue,
@@ -64,6 +65,7 @@ function MonthPicker<O extends "date" | "string" = "date">(
       locale={cfg.locale}
       direction={cfg.direction}
       labels={labels}
+      formatManualText={(text) => formatPartialManualEntry(text, cfg)}
       onManualValueChange={(text, phase) => {
         const result = parseManualEntryDetailed(text, cfg);
         if (result.kind === "invalid") return false;

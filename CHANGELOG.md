@@ -9,6 +9,18 @@ fixes or internal refactors as patch releases.
 
 ## [Unreleased]
 
+## [0.20.1] - 2026-12-28
+
+### Fixed
+
+- Manual date entry display: while typing compact digits, the format's
+  separators are now inserted automatically at segment boundaries so the
+  year/month/day segments are visible (e.g. typing `13721113` shows
+  `1372/11/13`, or `1372-11-13` for a `YYYY-MM-DD` format). Backspace over
+  an auto-inserted separator deletes the preceding digit, and the caret is
+  kept after the separator at boundaries. Manually typed separators are
+  left untouched.
+
 ## [0.20.0] - 2026-12-28
 
 ### Added
@@ -320,7 +332,8 @@ is additive: no existing prop, export, or DOM contract was changed.
 - Priority order for SelectInput states: loading > error > options > empty.
 - Keyboard navigation and an accessible retry action for the error state.
 
-[Unreleased]: https://github.com/parsaaghayi/sep-panel-ui/compare/v0.20.0...HEAD
+[Unreleased]: https://github.com/parsaaghayi/sep-panel-ui/compare/v0.20.1...HEAD
+[0.20.1]: https://github.com/parsaaghayi/sep-panel-ui/compare/v0.20.0...v0.20.1
 [0.20.0]: https://github.com/parsaaghayi/sep-panel-ui/compare/v0.19.0...v0.20.0
 [0.19.0]: https://github.com/parsaaghayi/sep-panel-ui/compare/v0.18.0...v0.19.0
 [0.18.0]: https://github.com/parsaaghayi/sep-panel-ui/compare/v0.17.0...v0.18.0

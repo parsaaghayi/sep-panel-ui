@@ -225,6 +225,41 @@ export function parseManualEntry(text: string, cfg: ResolvedConfig): Date | null
   return undefined;
 }
 
+const isDigitChar = (ch: string): boolean => /[0-9\u06F0-\u06F9\u0660-\u0669]/.test(ch);
+
+/**
+ * Display-only formatting for compact digit entry: while the user types
+ * digits consecutively (no separators typed), insert the format's literal
+ * separators at fixed token boundaries so the year/month/day segments are
+ * visible as they type, e.g. "13721113" -> "1372/11/13" (or "1372-11-13"
+ * when the format uses "-"). Text that already contains separators, and
+ * variable-width/month-name formats, are returned unchanged.
+ */
+export function formatPartialManualEntry(text: string, cfg: ResolvedConfig): string {
+  if (!text || cfg.format.includes("MMMM")) return text;
+  const tokens = cfg.format.match(/YYYY|YY|MM|M|DD|D/g) ?? [];
+  if (tokens.length === 0 || tokens.some((token) => !(token in TOKEN_WIDTH))) return text;
+  if (![...text].every(isDigitChar)) return text;
+
+  const literals = cfg.format.split(/YYYY|YY|MMMM|MM|M|DD|D/g);
+  const separators = tokens.slice(1).map((_, i) => literals[i + 1] ?? "");
+  if (separators.some((separator) => separator === "")) return text;
+
+  let out = "";
+  let pos = 0;
+  tokens.forEach((token, i) => {
+    const width = TOKEN_WIDTH[token];
+    const segment = text.slice(pos, pos + width);
+    out += segment;
+    pos += segment.length;
+    if (i < tokens.length - 1 && segment.length === width) {
+      out += separators[i];
+    }
+  });
+  if (pos < text.length) out += text.slice(pos);
+  return out;
+}
+
 export function resolveValue(value: PickerValue, cfg: ResolvedConfig): Date | null {
   if (value === null || value === undefined) return null;
   if (value instanceof Date) {
