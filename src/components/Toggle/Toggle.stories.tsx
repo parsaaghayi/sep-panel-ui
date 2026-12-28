@@ -62,3 +62,17 @@ export const Interactive: Story = {
     );
   },
 };
+
+export const WithStatusText: Story = {
+  render: () => {
+    const [status, setStatus] = useState(false);
+    return (
+      <Toggle
+        status={status}
+        activeText="فعال"
+        inactiveText="غیرفعال"
+        onChange={() => setStatus((prev) => !prev)}
+      />
+    );
+  },
+};

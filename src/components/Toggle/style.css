@@ -2,8 +2,9 @@
   display: inline-flex;
   max-width: none;
   height: auto;
-  justify-content: center;
+  justify-content: flex-start;
   align-items: center;
+  gap: 8px;
   border-radius: 16px;
   border: none;
   padding: 0;
@@ -48,5 +49,26 @@
 }
 .toggle-container .toggle-body.active.disable {
   background: var(--neutral-light-n-20, var(--sep-color-surface-raised, #f4f5f7));
+  cursor: default;
+}
+/* Status text: rendered after the switch (logical end), so the switch stays
+   pinned at the start while the text grows toward the end. */
+.toggle-container .toggle-text {
+  font-size: 14px;
+  font-style: normal;
+  font-weight: 400;
+  line-height: 20px;
+  cursor: pointer;
+  user-select: none;
+  white-space: nowrap;
+}
+.toggle-container .toggle-text.not-active {
+  color: var(--neutral-light-n-200, var(--sep-color-text-muted, #6b778c));
+}
+.toggle-container .toggle-text.active {
+  color: var(--Green-G400, var(--sep-color-success, #00875a));
+}
+.toggle-container .toggle-text.disable {
+  color: var(--neutral-light-n-70, var(--sep-color-neutral-300, #a5adba));
   cursor: default;
 }

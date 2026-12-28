@@ -33,10 +33,13 @@
   user-select: none;
   cursor: pointer;
 }
-/* Box: TextField size md */
+/* Box: TextField size md — single-line height is exactly 40px
+   (24px dropdown icon + 12px vertical padding + 4px border), aligned with
+   TextField md; grows beyond that when chips wrap to multiple rows. */
 .multiSelect-input {
+  box-sizing: border-box;
   display: flex;
-  padding: 8px;
+  padding: 6px 8px;
   min-height: 40px;
   align-items: center;
   justify-content: space-between;

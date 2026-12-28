@@ -9,6 +9,24 @@ fixes or internal refactors as patch releases.
 
 ## [Unreleased]
 
+## [0.19.0] - 2026-12-28
+
+### Added
+
+- `Toggle`: optional `activeText`/`inactiveText` status text rendered inside
+  the component after the switch (logical end), so the switch stays pinned
+  at the start and its position never shifts when the text length changes
+  (e.g. «فعال»/«غیرفعال»). The text is 14px, muted when inactive and success
+  coloured when active, and clicking it toggles like the switch itself.
+  Without these props nothing renders (unchanged behaviour).
+
+### Fixed
+
+- `MultiSelect`: the box is now exactly 40px high in its single-line state,
+  aligned with size-md `TextField` (`box-sizing: border-box`, `min-height:
+  40px`, `padding: 6px 8px` instead of `8px`, which made it 44px). It still
+  grows when chips wrap to multiple rows.
+
 ## [0.18.0] - 2026-12-28
 
 ### Added
@@ -281,7 +299,8 @@ is additive: no existing prop, export, or DOM contract was changed.
 - Priority order for SelectInput states: loading > error > options > empty.
 - Keyboard navigation and an accessible retry action for the error state.
 
-[Unreleased]: https://github.com/parsaaghayi/sep-panel-ui/compare/v0.18.0...HEAD
+[Unreleased]: https://github.com/parsaaghayi/sep-panel-ui/compare/v0.19.0...HEAD
+[0.19.0]: https://github.com/parsaaghayi/sep-panel-ui/compare/v0.18.0...v0.19.0
 [0.18.0]: https://github.com/parsaaghayi/sep-panel-ui/compare/v0.17.0...v0.18.0
 [0.17.0]: https://github.com/parsaaghayi/sep-panel-ui/compare/v0.16.0...v0.17.0
 [0.16.0]: https://github.com/parsaaghayi/sep-panel-ui/compare/v0.15.0...v0.16.0
