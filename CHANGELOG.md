@@ -9,6 +9,27 @@ fixes or internal refactors as patch releases.
 
 ## [Unreleased]
 
+## [0.18.0] - 2026-12-28
+
+### Added
+
+- New `MultiSelect` component with the same contract as `SelectInput`
+  (`menuItems` as flat options and/or headed groups, `selectedOptions`,
+  `setSelectedOptions`/`onChange`, `label`, `placeHolder`, `required`,
+  `disabled`, `loading`, decoupled directions, `dropdownPosition`), styled
+  like a size-md `TextField` box. Selected values render as removable chips;
+  the dropdown lists options with the package `Checkbox`, stays open while
+  selecting, and closes on outside click/Escape/Tab. The trigger exposes
+  `aria-haspopup="listbox"` and the listbox `aria-multiselectable="true"`.
+
+### Fixed
+
+- `Toggle`: the container no longer clips the knob (`inline-flex`, no
+  max-width/height/border/padding, and no border on `:active` so the size
+  does not jump on click). Knob padding now uses logical properties
+  (`padding-inline-start/end`) so it mirrors correctly in RTL instead of
+  being clipped on RTL pages.
+
 ## [0.17.0] - 2026-12-22
 
 Package-wide input enhancements. All changes are additive and backward
@@ -260,7 +281,8 @@ is additive: no existing prop, export, or DOM contract was changed.
 - Priority order for SelectInput states: loading > error > options > empty.
 - Keyboard navigation and an accessible retry action for the error state.
 
-[Unreleased]: https://github.com/parsaaghayi/sep-panel-ui/compare/v0.17.0...HEAD
+[Unreleased]: https://github.com/parsaaghayi/sep-panel-ui/compare/v0.18.0...HEAD
+[0.18.0]: https://github.com/parsaaghayi/sep-panel-ui/compare/v0.17.0...v0.18.0
 [0.17.0]: https://github.com/parsaaghayi/sep-panel-ui/compare/v0.16.0...v0.17.0
 [0.16.0]: https://github.com/parsaaghayi/sep-panel-ui/compare/v0.15.0...v0.16.0
 [0.15.0]: https://github.com/parsaaghayi/sep-panel-ui/compare/v0.14.0...v0.15.0

@@ -25,6 +25,9 @@ export type {
   SelectOptionGroupType,
   SelectOptionType,
 } from "./SelectInput/SelectInput";
+export { default as MultiSelect } from "./MultiSelect";
+export { defaultMultiSelectLabels } from "./MultiSelect/MultiSelect";
+export type { MultiSelectLabels, MultiSelectPropsType } from "./MultiSelect/MultiSelect";
 export { default as PinInput } from "./PinInput";
 export { default as OTPInput } from "./PinInput";
 export type { PinInputPropsType } from "./PinInput/PinInput";
