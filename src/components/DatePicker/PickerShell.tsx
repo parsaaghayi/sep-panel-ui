@@ -36,6 +36,8 @@ const PickerShell: React.FC<PickerShellProps> = ({
   hint,
   manualEntry,
   invalidDateMessage,
+  clearable,
+  autoComplete,
   onManualValueChange,
   loading = false,
   loadingText,
@@ -141,6 +143,13 @@ const PickerShell: React.FC<PickerShellProps> = ({
   const [internalError, setInternalError] = useState<string | null>(null);
   const effectiveErrorMessage = errorMessage || internalError || undefined;
   const effectiveDisplayText = manualEnabled ? localText : displayValue;
+  const showClearButton =
+    clearable !== false &&
+    !disabled &&
+    !readOnly &&
+    !loading &&
+    onManualValueChange !== undefined &&
+    effectiveDisplayText.length > 0;
 
   const commitManualText = (text: string, phase: "change" | "commit"): boolean => {
     if (!onManualValueChange) return true;
@@ -244,6 +253,7 @@ const PickerShell: React.FC<PickerShellProps> = ({
             ...(resolvedValueDirection ? { textAlign: "start" as const } : {}),
           }}
           maxLength={maxLength}
+          autoComplete={autoComplete ?? "off"}
           value={effectiveDisplayText}
           readOnly={!manualEnabled}
           disabled={disabled}
@@ -286,6 +296,23 @@ const PickerShell: React.FC<PickerShellProps> = ({
             className="datePicker-characterCounter datePicker-charCounter"
           />
         ) : null}
+
+        {showClearButton && (
+          <button
+            type="button"
+            className="datePicker-clearButton"
+            aria-label={resolvedLabels.clear}
+            onClick={(event) => {
+              event.stopPropagation();
+              setLocalText("");
+              setInternalError(null);
+              onManualValueChange?.("", "commit");
+              inputRef.current?.focus();
+            }}
+          >
+            <span aria-hidden="true">×</span>
+          </button>
+        )}
 
         {(lastIconSrc || (endIcon && iconPosition === "end")) && (
           <div

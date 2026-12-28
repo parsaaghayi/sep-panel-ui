@@ -1,6 +1,8 @@
 import React from "react";
 import { render, screen, fireEvent } from "@testing-library/react";
 import DatePicker from "./DatePicker";
+import MonthPicker from "./MonthPicker";
+import { toCalendarDate } from "./calendarUtils";
 
 // Mock the images
 jest.mock("../../images/info.svg", () => "info-icon");
@@ -536,5 +538,148 @@ describe("DatePicker", () => {
       <DatePicker id="manual-off" label="Date" value={null} onChange={mockOnChange} readOnly />,
     );
     expect(screen.getByRole("textbox")).toHaveAttribute("readonly");
+  });
+
+  test("compact digits without separators: 13720203 is detected as 1372/02/03", () => {
+    render(
+      <DatePicker id="compact-ok" label="Date" value={null} onChange={mockOnChange} locale="fa" />,
+    );
+    fireEvent.change(screen.getByRole("textbox"), { target: { value: "13720203" } });
+    expect(mockOnChange).toHaveBeenCalledTimes(1);
+    expect(toCalendarDate(mockOnChange.mock.calls[0][0] as Date, "jalali")).toEqual({
+      year: 1372,
+      month: 2,
+      day: 3,
+    });
+  });
+
+  test("compact 137223 is invalid (month segment 23), not 1372/2/3", () => {
+    render(
+      <DatePicker id="compact-bad" label="Date" value={null} onChange={mockOnChange} locale="fa" />,
+    );
+    fireEvent.change(screen.getByRole("textbox"), { target: { value: "137223" } });
+    expect(mockOnChange).not.toHaveBeenCalled();
+    expect(screen.getByRole("alert")).toHaveTextContent("تاریخ واردشده معتبر نیست");
+  });
+
+  test("typing navigates the calendar live: year at 4 digits, month at 6", () => {
+    const spy = jest.fn();
+    function Harness() {
+      const [v, setV] = React.useState<Date | null>(null);
+      return (
+        <DatePicker
+          id="live-nav"
+          label="Date"
+          value={v}
+          onChange={(next) => {
+            spy(next);
+            setV(next);
+          }}
+          locale="fa"
+        />
+      );
+    }
+    render(<Harness />);
+    const input = screen.getByRole("textbox") as HTMLInputElement;
+    fireEvent.click(input);
+    expect(document.querySelector(".datePicker-calendar-monthYear")?.textContent).not.toContain(
+      "۱۳۷۲",
+    );
+
+    fireEvent.change(input, { target: { value: "1372" } });
+    expect(spy).not.toHaveBeenCalled();
+    expect(document.querySelector(".datePicker-calendar-monthYear")?.textContent).toContain(
+      "۱۳۷۲",
+    );
+
+    fireEvent.change(input, { target: { value: "137202" } });
+    expect(spy).not.toHaveBeenCalled();
+    const header = document.querySelector(".datePicker-calendar-monthYear")?.textContent ?? "";
+    expect(header).toContain("اردیبهشت");
+    expect(header).toContain("۱۳۷۲");
+
+    fireEvent.change(input, { target: { value: "13720203" } });
+    expect(spy).toHaveBeenCalledTimes(1);
+    expect(toCalendarDate(spy.mock.calls[0][0] as Date, "jalali")).toEqual({
+      year: 1372,
+      month: 2,
+      day: 3,
+    });
+  });
+
+  test("partial compact date errors on blur/commit without emitting", () => {
+    render(
+      <DatePicker id="compact-partial" label="Date" value={null} onChange={mockOnChange} locale="fa" />,
+    );
+    const input = screen.getByRole("textbox");
+    fireEvent.change(input, { target: { value: "137202" } });
+    expect(mockOnChange).not.toHaveBeenCalled();
+    fireEvent.blur(input);
+    expect(mockOnChange).not.toHaveBeenCalled();
+    expect(screen.getByRole("alert")).toBeInTheDocument();
+  });
+
+  test("separator form still works leniently (1372/2/3)", () => {
+    render(
+      <DatePicker id="sep-ok" label="Date" value={null} onChange={mockOnChange} locale="fa" />,
+    );
+    fireEvent.change(screen.getByRole("textbox"), { target: { value: "1372/2/3" } });
+    expect(mockOnChange).toHaveBeenCalledTimes(1);
+    expect(toCalendarDate(mockOnChange.mock.calls[0][0] as Date, "jalali")).toEqual({
+      year: 1372,
+      month: 2,
+      day: 3,
+    });
+  });
+
+  test("MonthPicker accepts compact year+month digits", () => {
+    render(
+      <MonthPicker id="month-compact" label="Month" value={null} onChange={mockOnChange} locale="fa" />,
+    );
+    fireEvent.change(screen.getByRole("textbox"), { target: { value: "137202" } });
+    expect(mockOnChange).toHaveBeenCalledTimes(1);
+    expect(toCalendarDate(mockOnChange.mock.calls[0][0] as Date, "jalali")).toEqual({
+      year: 1372,
+      month: 2,
+      day: 1,
+    });
+  });
+
+  test("clear × button empties the field in one click and emits null", () => {
+    render(
+      <DatePicker
+        id="clear-btn"
+        label="Date"
+        value={new Date(2024, 0, 15)}
+        onChange={mockOnChange}
+        locale="fa"
+      />,
+    );
+    const input = screen.getByRole("textbox") as HTMLInputElement;
+    expect(input.value).not.toBe("");
+    const clearButton = screen.getByRole("button", { name: "پاک کردن" });
+    fireEvent.click(clearButton);
+    expect(mockOnChange).toHaveBeenCalledWith(null);
+    expect(input.value).toBe("");
+    expect(document.querySelector(".datePicker-calendar")).toBeNull();
+  });
+
+  test("clearable={false} hides the × button", () => {
+    render(
+      <DatePicker
+        id="clear-off"
+        label="Date"
+        value={new Date(2024, 0, 15)}
+        onChange={mockOnChange}
+        locale="fa"
+        clearable={false}
+      />,
+    );
+    expect(screen.queryByRole("button", { name: "پاک کردن" })).not.toBeInTheDocument();
+  });
+
+  test("date input defaults autocomplete off (no browser autofill suggestions)", () => {
+    render(<DatePicker id="ac-off" label="Date" value={null} onChange={mockOnChange} />);
+    expect(screen.getByRole("textbox")).toHaveAttribute("autocomplete", "off");
   });
 });

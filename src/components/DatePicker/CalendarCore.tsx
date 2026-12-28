@@ -69,6 +69,7 @@ const CalendarCore: React.FC<CalendarCoreProps> = ({
   range,
   initialView = "days",
   initialDate,
+  viewDate,
   minDate,
   maxDate,
   onSelectDate,
@@ -101,6 +102,19 @@ const CalendarCore: React.FC<CalendarCoreProps> = ({
   );
   const [hoverDate, setHoverDate] = useState<Date | null>(null);
   const yearGridRef = useRef<HTMLDivElement>(null);
+
+  // Follow an externally driven navigation target (live manual typing).
+  // Skipped on mount (initial state already derives from value/initialDate)
+  // and only reacts to changes, so user nav between changes is not fought.
+  const prevViewDateRef = useRef<Date | null | undefined>(viewDate);
+  useEffect(() => {
+    if (prevViewDateRef.current === viewDate) return;
+    prevViewDateRef.current = viewDate;
+    if (!viewDate) return;
+    const target = toCalendarDate(viewDate, calendar);
+    setViewYear(target.year);
+    setViewMonth(target.month);
+  }, [viewDate, calendar]);
 
   useEffect(() => {
     const grid = yearGridRef.current;

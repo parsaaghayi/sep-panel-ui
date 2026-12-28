@@ -171,6 +171,12 @@ export interface PickerInputProps {
   manualEntry?: boolean;
   /** Error text for unparseable manually typed dates (defaults to locale label). */
   invalidDateMessage?: string;
+  /** Show a × clear button inside the box when a value is present; clicking it
+   *  clears text and selection in one go (default: true, unless readOnly/disabled). */
+  clearable?: boolean;
+  /** `autocomplete` attribute of the date input (default: "off", so browser
+   *  autofill suggestions of previously typed dates do not pop up). */
+  autoComplete?: string;
   disabled?: boolean;
   readOnly?: boolean;
   required?: boolean;
@@ -297,6 +303,9 @@ export interface CalendarCoreProps {
   initialView?: CalendarView;
   /** Where the calendar starts when no value exists (defaults to today) */
   initialDate?: Date | null;
+  /** Live navigation target (e.g. from manual typing): when it changes, the
+   *  viewed month/year follows it. Manual nav between changes is untouched. */
+  viewDate?: Date | null;
   minDate?: Date | null;
   maxDate?: Date | null;
   onSelectDate?: CalendarSelectEvent;

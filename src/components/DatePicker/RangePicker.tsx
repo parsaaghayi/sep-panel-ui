@@ -11,7 +11,7 @@ import {
 import {
   formatForDisplay,
   makeRangeOutput,
-  parseManualEntry,
+  parseManualEntryDetailed,
   resolveConfig,
   resolveRange,
 } from "./valueUtils";
@@ -59,6 +59,7 @@ function RangePicker<O extends "date" | "string" = "date">(
     outputLocale,
   });
   const [open, setOpen] = useState(false);
+  const [manualViewDate, setManualViewDate] = useState<Date | null>(null);
 
   const range = resolveRange(value, cfg);
   const startText = formatForDisplay(range.start, cfg);
@@ -67,11 +68,19 @@ function RangePicker<O extends "date" | "string" = "date">(
     startText && endText ? `${startText}${separator}${endText}` : startText || endText || "";
 
   const emitRange = (selected: DateRange) => {
+    setManualViewDate(null);
     onChange?.(makeRangeOutput(selected, cfg) as {
       start: PickerOutputValue<O>;
       end: PickerOutputValue<O>;
     });
     setOpen(false);
+  };
+
+  const emitManualRange = (start: Date | null, end: Date | null) => {
+    onChange?.(makeRangeOutput({ start, end }, cfg) as {
+      start: PickerOutputValue<O>;
+      end: PickerOutputValue<O>;
+    });
   };
 
   return (
@@ -86,37 +95,30 @@ function RangePicker<O extends "date" | "string" = "date">(
       onManualValueChange={(text, phase) => {
         const trimmed = text.trim();
         if (!trimmed) {
-          if (phase === "commit") {
-            onChange?.(makeRangeOutput({ start: null, end: null }, cfg) as {
-              start: PickerOutputValue<O>;
-              end: PickerOutputValue<O>;
-            });
-          }
+          setManualViewDate(null);
+          if (phase === "commit") emitManualRange(null, null);
           return true;
         }
         const parts = trimmed.split(separator).map((part) => part.trim());
         if (parts.length > 2) return phase === "commit" ? false : true;
-        const parsed = parts.map((part) => parseManualEntry(part, cfg));
-        const bothValid = parsed.every((value) => value !== undefined);
+        const results = parts.map((part) => parseManualEntryDetailed(part, cfg));
+        const dates = results.map((result) => (result.kind === "date" ? result.date : null));
+        const navTarget =
+          results.reduce<Date | undefined>(
+            (acc, result) =>
+              result.kind === "partial" && result.navigateTo ? result.navigateTo : acc,
+            undefined,
+          ) ?? (results[0]?.kind === "date" ? results[0].date : undefined);
+        if (navTarget) setManualViewDate(navTarget);
         if (phase === "change") {
           // Only emit a complete typed range mid-edit; partial text is pending.
-          if (parts.length === 2 && parts[1] && bothValid) {
-            onChange?.(
-              makeRangeOutput(
-                { start: parsed[0] ?? null, end: parsed[1] ?? null },
-                cfg,
-              ) as { start: PickerOutputValue<O>; end: PickerOutputValue<O> },
-            );
+          if (parts.length === 2 && results.every((result) => result.kind === "date")) {
+            emitManualRange(dates[0], dates[1]);
           }
           return true;
         }
-        if (!bothValid || parts.some((part) => !part)) return false;
-        onChange?.(
-          makeRangeOutput(
-            { start: parsed[0] ?? null, end: parsed[1] ?? null },
-            cfg,
-          ) as { start: PickerOutputValue<O>; end: PickerOutputValue<O> },
-        );
+        if (results.some((result) => result.kind !== "date")) return false;
+        emitManualRange(dates[0], dates[1] ?? null);
         return true;
       }}
     >
@@ -135,6 +137,8 @@ function RangePicker<O extends "date" | "string" = "date">(
             monthLabel={cfg.monthLabel}
             mode="range"
             initialView="days"
+            initialDate={manualViewDate ?? undefined}
+            viewDate={manualViewDate}
             range={range}
             minDate={minDate}
             maxDate={maxDate}

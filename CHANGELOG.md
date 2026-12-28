@@ -19,6 +19,11 @@ fixes or internal refactors as patch releases.
   (e.g. «فعال»/«غیرفعال»). The text is 14px, muted when inactive and success
   coloured when active, and clicking it toggles like the switch itself.
   Without these props nothing renders (unchanged behaviour).
+- Calendar pickers: a × clear button inside the box (shown whenever a value
+  is present; `clearable={false}` hides it) that empties the field and emits
+  `null` in one click. The date input now defaults to `autocomplete="off"`
+  (overridable via the new `autoComplete` prop) so browser autofill
+  suggestions of previously typed dates do not pop up.
 
 ### Fixed
 
@@ -26,6 +31,14 @@ fixes or internal refactors as patch releases.
   aligned with size-md `TextField` (`box-sizing: border-box`, `min-height:
   40px`, `padding: 6px 8px` instead of `8px`, which made it 44px). It still
   grows when chips wrap to multiple rows.
+- Manual date entry: digits typed consecutively without separators are now
+  segmented by fixed token widths (e.g. `13720203` = 1372/02/03 for
+  `YYYY/MM/DD`), and the calendar navigates live while typing — the year at
+  4 digits, the month at 6 — instead of staying put until the full date is
+  typed. Shorter compact forms are not reinterpreted: `137223` (month
+  segment 23) is invalid and errors, and an incomplete compact date errors
+  on blur/Enter without emitting. The separator form (`1372/2/3`) keeps
+  working as before.
 
 ## [0.18.0] - 2026-12-28
 

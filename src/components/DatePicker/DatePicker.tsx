@@ -6,7 +6,7 @@ import { DatePickerProps, PickerOutputValue } from "./types";
 import {
   formatForDisplay,
   makeOutput,
-  parseManualEntry,
+  parseManualEntryDetailed,
   resolveConfig,
   resolveValue,
 } from "./valueUtils";
@@ -50,6 +50,7 @@ function DatePicker<O extends "date" | "string" = "date">(
     outputLocale,
   });
   const [open, setOpen] = useState(false);
+  const [manualViewDate, setManualViewDate] = useState<Date | null>(null);
 
   const internalDate = resolveValue(value ?? null, cfg);
   const displayValue = formatForDisplay(internalDate, cfg);
@@ -63,11 +64,22 @@ function DatePicker<O extends "date" | "string" = "date">(
       locale={cfg.locale}
       direction={cfg.direction}
       labels={labels}
-      onManualValueChange={(text) => {
-        const parsed = parseManualEntry(text, cfg);
-        if (parsed === undefined) return false;
-        onChange?.(makeOutput(parsed, cfg) as PickerOutputValue<O>);
-        return true;
+      onManualValueChange={(text, phase) => {
+        const result = parseManualEntryDetailed(text, cfg);
+        if (result.kind === "invalid") return false;
+        if (result.kind === "empty") {
+          setManualViewDate(null);
+          onChange?.(makeOutput(null, cfg) as PickerOutputValue<O>);
+          return true;
+        }
+        if (result.kind === "date") {
+          setManualViewDate(result.date);
+          onChange?.(makeOutput(result.date, cfg) as PickerOutputValue<O>);
+          return true;
+        }
+        // Partial (still typing): navigate the calendar live, emit nothing.
+        if (result.navigateTo) setManualViewDate(result.navigateTo);
+        return phase === "change";
       }}
     >
       {open && (
@@ -78,11 +90,14 @@ function DatePicker<O extends "date" | "string" = "date">(
           monthLabel={cfg.monthLabel}
           mode="single"
           initialView="days"
+          initialDate={manualViewDate ?? undefined}
+          viewDate={manualViewDate}
           value={internalDate}
           minDate={minDate}
           maxDate={maxDate}
           labels={labels}
           onSelectDate={(date) => {
+            setManualViewDate(null);
             onChange?.(makeOutput(date, cfg) as PickerOutputValue<O>);
             setOpen(false);
           }}
