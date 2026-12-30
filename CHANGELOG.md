@@ -9,6 +9,15 @@ fixes or internal refactors as patch releases.
 
 ## [Unreleased]
 
+## [0.28.2] - 2026-12-30
+
+### Added
+
+- 9 more harvested Figma icons: bookmark-2, chart, cup, danger,
+  drink-2, give-document, icons8-pdf-3, icons8-xls-1, weight.
+  Registry now holds 57 icons; harvesting of the remaining Figma icon
+  sets continues.
+
 ## [0.28.1] - 2026-12-30
 
 ### Added
