@@ -9,6 +9,17 @@ fixes or internal refactors as patch releases.
 
 ## [Unreleased]
 
+## [0.23.0] - 2026-12-30
+
+### Added
+
+- `Badge`: Figma light variants `successLight` / `dangerLight` (with new
+  `--sep-color-*-subtle(-text)` tokens).
+- `Toggle`: `size="large"` variant (Figma 38×20 track, Ø16 knob, 8px start
+  padding) alongside the default 32×16.
+- `Tooltip`: Figma `truncate` (single-line ellipsis) and `wrap=false`
+  (hug full text on one line) props; stories for all modes.
+
 ### Changed
 
 - Storybook demos no longer hotlink external images/icons: Avatar `Pic`
@@ -21,30 +32,12 @@ fixes or internal refactors as patch releases.
   perimeter (white ring, person glyph, per-size disc diameters 12/14/16/20/20)
   instead of a bottom dot. `away` is `#FF5630` and `offline` is `#DFE1E6`
   with a dark glyph, as on the Figma canvas.
-
-### Changed
-
 - `Banner`: rebuilt to the Figma canvas — solid bar (info slate `#42526E`,
   warning `#FFAB00` with `#253858` text, error `#DE350B`, success green),
   square corners, single-line height 52, centred icon+text group with a
   Ø16 person-disc icon (knockout glyph). Was: light subtle backgrounds.
-
-### Added
-
-- `Badge`: Figma light variants `successLight` / `dangerLight` (with new
-  `--sep-color-*-subtle(-text)` tokens).
-
-### Changed
-
 - `Badge`: pill height 20→16, min-width 16, inline padding 4 (measured on
   the Figma canvas); neutral is now `#DFE1E6` on `#172B4D`.
-- `Toggle`: `size="large"` variant (Figma 38×20 track, Ø16 knob, 8px start
-  padding) alongside the default 32×16.
-- `Tooltip`: Figma `truncate` (single-line ellipsis) and `wrap=false`
-  (hug full text on one line) props; stories for all modes.
-
-### Changed
-
 - `Toggle` now matches Figma pixel-for-pixel in RTL and LTR: track internals
   are direction-locked (icon left, knob right in both states), explicit
   32×16 / 38×20 track sizes, and the disabled icon takes Neutral Light N70
