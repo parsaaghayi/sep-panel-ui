@@ -244,3 +244,79 @@
   cursor: progress;
 }
 
+/* Sizes (md = the historical 32px). Icons stay 24px at every size. */
+.button-sm {
+  height: 24px;
+  padding: 2px 8px;
+  font-size: 12px;
+  line-height: 16px;
+}
+.button-md {
+  height: 32px;
+  padding: 4px 12px;
+  font-size: 14px;
+  line-height: 24px;
+}
+.button-lg {
+  height: 40px;
+  padding: 8px 16px;
+  font-size: 14px;
+  line-height: 24px;
+}
+
+/* Keyboard focus ring (matches the design-system focus token). */
+.button:focus-visible {
+  outline: 2px solid var(--sep-focus-ring-color, #4c9aff);
+  outline-offset: 2px;
+  box-shadow: 0 0 0 4px rgba(76, 154, 255, 0.2);
+}
+
+/* Icon-only: square, no visible label (label is the accessible name). */
+.button-iconOnly {
+  padding: 4px;
+  width: 32px;
+}
+.button-iconOnly.button-sm {
+  width: 24px;
+  padding: 0;
+}
+.button-iconOnly.button-lg {
+  width: 40px;
+  padding: 8px;
+}
+
+.button .button-startIcon,
+.button .button-endIcon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 24px;
+  height: 24px;
+  flex: 0 0 auto;
+}
+.button .button-startIcon img,
+.button .button-endIcon img {
+  width: 24px;
+  height: 24px;
+}
+
+/* Loading spinner (Figma: spinner replaces content, label stays for AT). */
+.button-spinner {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 24px;
+  height: 24px;
+  animation: sep-button-spin 0.9s linear infinite;
+}
+@keyframes sep-button-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .button-spinner {
+    animation: none;
+  }
+}
+
