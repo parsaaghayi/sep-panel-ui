@@ -1,4 +1,6 @@
 export { default as Avatar } from "./Avatar";
+export { AvatarGroup } from "./Avatar";
+export type { AvatarPropsType, AvatarSizeType, AvatarGroupPropsType } from "./Avatar";
 export { default as Breadcrumb } from "./Breadcrumb";
 export { default as Button } from "./Button";
 export { default as Checkbox } from "./Checkbox";
