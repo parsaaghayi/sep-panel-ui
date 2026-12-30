@@ -1,0 +1,75 @@
+.tag {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 2px 8px;
+  border-radius: 4px;
+  font-size: 12px;
+  font-weight: 500;
+  line-height: 16px;
+  white-space: nowrap;
+  box-sizing: border-box;
+}
+.tag .tag-icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 14px;
+  height: 14px;
+  flex: 0 0 auto;
+}
+.tag .tag-icon img {
+  width: 14px;
+  height: 14px;
+}
+.tag-default {
+  background: var(--neutral-light-n-30, var(--sep-color-surface-sunken, #ebecf0));
+  color: var(--neutral-light-n-500, var(--sep-color-text-secondary, #42526e));
+}
+.tag-neutral {
+  background: rgba(9, 30, 66, 0.08);
+  color: var(--sep-color-text-secondary, #42526e);
+}
+.tag-primary {
+  background: var(--Blue-B50, var(--sep-color-primary-subtle, #deebff));
+  color: var(--sep-color-primary, #0052cc);
+}
+.tag-success {
+  background: var(--Green-G50, var(--sep-color-success-subtle, #e3fcef));
+  color: var(--sep-color-success, #00875a);
+}
+.tag-warning {
+  background: rgba(255, 171, 0, 0.16);
+  color: var(--sep-color-warning-active, #ff991f);
+}
+.tag-danger {
+  background: rgba(222, 53, 11, 0.1);
+  color: var(--sep-color-danger, #de350b);
+}
+.tag-purple {
+  background: rgba(139, 92, 246, 0.12);
+  color: var(--sep-color-accent-purple, #8b5cf6);
+}
+.tag-remove {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 16px;
+  height: 16px;
+  padding: 0;
+  border: none;
+  border-radius: 50%;
+  background: transparent;
+  color: inherit;
+  font-size: 12px;
+  line-height: 1;
+  cursor: pointer;
+  flex: 0 0 auto;
+}
+.tag-remove:hover {
+  background: rgba(9, 30, 66, 0.12);
+}
+.tag-remove:focus-visible {
+  outline: 2px solid var(--sep-color-primary-light, #4c9aff);
+  outline-offset: 1px;
+}

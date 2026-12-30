@@ -52,6 +52,33 @@
   border-bottom: 2px solid var(--sep-color-primary, #0052cc);
 }
 
+/* Vertical tabs (Figma): column list, indicator on the inline-end edge. */
+.tabs-container.tabs-vertical {
+  flex-direction: column;
+  align-items: stretch;
+}
+.tabs-vertical .tabs-body {
+  flex-direction: column;
+  align-items: stretch;
+  gap: 4px;
+}
+.tabs-vertical .tab {
+  padding: 8px 12px;
+  border-bottom: none;
+  border-inline-start: 2px solid var(--sep-color-surface-sunken, #ebecf0);
+  text-align: start;
+}
+.tabs-vertical .tab.active {
+  border-inline-start-color: var(--Blue-B400, var(--sep-color-primary, #0052cc));
+}
+.tabs-vertical .tab:hover,
+.tabs-vertical .tab:active {
+  border-bottom: none;
+}
+.tabs-vertical .tabs-border {
+  display: none;
+}
+
 .tabs-container .tabs-border {
   width: 100%;
   position: absolute;

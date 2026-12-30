@@ -9,6 +9,40 @@ fixes or internal refactors as patch releases.
 
 ## [Unreleased]
 
+## [0.22.0] - 2026-12-30
+
+Figma-parity release. Every existing component was audited against the
+«ADS Components - RTL» design file and completed (appearances, sizes,
+states, messages, icons); missing components were added. All changes are
+additive — existing props, defaults and usages keep working (one intentional
+refinement: `Toggle`'s surface is now a real `<button role="switch">`, and
+`Progressbar`/`ProgressTracker` gained proper ARIA progress semantics).
+RTL and LTR are both supported throughout (logical properties/classes).
+
+### Added
+
+- New components: `Badge`, `Tag`, `Tooltip`, `Banner`, `EmptyState`,
+  `Range`, `Table`, `Lozenge`, `InlineEdit`, `Navigation`, `Flag`,
+  `Mention`, `Blanket`, `SectionMessage`, `Onboarding`, `PageTemplate`.
+- `AvatarGroup` (overlapping stack with `+N` overflow) and Avatar
+  `size`/`initials`/`alt`/`status` presence dot.
+- `Button`: `size` (sm/md/lg), `iconOnly`, `startIcon`/`endIcon` nodes,
+  keyboard focus ring, animated loading spinner; `data-color`/`data-size`.
+- `Checkbox`: `indeterminate` (mixed) state and ReactNode label.
+- `Spinner`: `inverse`/`currentColor` colors.
+- `Progressbar`: `color`, `label`, `showValue`, `size` + ARIA progressbar.
+- `Breadcrumb`: structured `items` (href/current) alongside legacy `titles`,
+  semantic `<nav><ol>` with `aria-current`.
+
+### Changed
+
+- `Toggle` surface is now a native `<button role="switch" aria-checked>`
+  (keyboard-operable, focus ring); ref forwards to the button.
+- `ProgressTracker` is a semantic ordered list with `aria-current="step"`,
+  completed-step checks and logical track positioning.
+- `Tabs`: optional vertical `orientation` (ArrowUp/Down) and ReactNode titles.
+- `RadioGroup`: ReactNode option labels and title.
+
 ## [0.21.1] - 2026-12-30
 
 ### Fixed
@@ -363,7 +397,8 @@ is additive: no existing prop, export, or DOM contract was changed.
 - Priority order for SelectInput states: loading > error > options > empty.
 - Keyboard navigation and an accessible retry action for the error state.
 
-[Unreleased]: https://github.com/parsaaghayi/sep-panel-ui/compare/v0.21.1...HEAD
+[Unreleased]: https://github.com/parsaaghayi/sep-panel-ui/compare/v0.22.0...HEAD
+[0.22.0]: https://github.com/parsaaghayi/sep-panel-ui/compare/v0.21.1...v0.22.0
 [0.21.1]: https://github.com/parsaaghayi/sep-panel-ui/compare/v0.21.0...v0.21.1
 [0.21.0]: https://github.com/parsaaghayi/sep-panel-ui/compare/v0.20.1...v0.21.0
 [0.20.1]: https://github.com/parsaaghayi/sep-panel-ui/compare/v0.20.0...v0.20.1

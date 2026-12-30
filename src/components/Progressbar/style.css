@@ -1,13 +1,71 @@
 .progressbar-container {
   display: flex;
-  align-items: center;
+  flex-direction: column;
+  gap: 6px;
   width: 100%;
-  /* direction: rtl; */
-  height: 6px;
-  border-radius: 3px;
-  background-color: var(--sep-color-surface-sunken, #ebecf0);
+  box-sizing: border-box;
 }
-.porgressbar-track {
-  height: 6px;
-  border-radius: 3px;
+
+.progressbar-track {
+  display: block;
+  width: 100%;
+  border-radius: 999px;
+  background: var(--neutral-light-n-30, var(--sep-color-surface-sunken, #ebecf0));
+  overflow: hidden;
+}
+.progressbar-sm .progressbar-track {
+  height: 4px;
+}
+.progressbar-md .progressbar-track {
+  height: 8px;
+}
+.progressbar-lg .progressbar-track {
+  height: 12px;
+}
+
+.progressbar-fill {
+  display: block;
+  height: 100%;
+  border-radius: inherit;
+  transition: width 0.3s ease;
+}
+.progressbar-fill-primary {
+  background: var(--sep-color-primary, #0052cc);
+}
+.progressbar-fill-success {
+  background: var(--sep-color-success, #00875a);
+}
+.progressbar-fill-warning {
+  background: var(--sep-color-warning, #ffab00);
+}
+.progressbar-fill-danger {
+  background: var(--sep-color-danger, #de350b);
+}
+.progressbar-fill-neutral {
+  background: var(--sep-color-text-secondary, #42526e);
+}
+
+.progressbar-meta {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+.progressbar-label {
+  font-size: 12px;
+  line-height: 16px;
+  color: var(--sep-color-text-muted, #6b778c);
+}
+.progressbar-value {
+  font-size: 12px;
+  font-weight: 600;
+  line-height: 16px;
+  font-variant-numeric: tabular-nums;
+  color: var(--sep-color-text, #172b4d);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .progressbar-fill {
+    transition: none;
+  }
 }

@@ -3,7 +3,7 @@ import "./style.css";
 import loadingIcon from "./../../images/loading.svg";
 
 export type SpinnerSize = "sm" | "md" | "lg";
-export type SpinnerColor = "primary" | "neutral" | "inherit";
+export type SpinnerColor = "primary" | "neutral" | "inherit" | "inverse" | "currentColor";
 
 export type SpinnerPropsType = {
   size?: SpinnerSize;

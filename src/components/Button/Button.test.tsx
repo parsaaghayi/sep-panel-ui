@@ -1,5 +1,6 @@
 import React from "react";
 import { render, screen, fireEvent } from "@testing-library/react";
+import "@testing-library/jest-dom";
 import Button from "./Button";
 
 describe("Button", () => {
@@ -82,5 +83,64 @@ describe("Button", () => {
 
     rerender(<Button label="Preferred" fistIconSrc="/legacy.svg" firstIconSrc="/first.svg" />);
     expect(container.querySelector(".first-icon")).toHaveAttribute("src", "/first.svg");
+  });
+
+  test("sizes map to data-size and classes, default md", () => {
+    const { rerender } = render(<Button label="Size" />);
+    let button = screen.getByRole("button");
+    expect(button).toHaveAttribute("data-size", "md");
+    expect(button).toHaveClass("button-md");
+
+    rerender(<Button label="Size" size="sm" />);
+    button = screen.getByRole("button");
+    expect(button).toHaveAttribute("data-size", "sm");
+    expect(button).toHaveClass("button-sm");
+
+    rerender(<Button label="Size" size="lg" />);
+    button = screen.getByRole("button");
+    expect(button).toHaveAttribute("data-size", "lg");
+    expect(button).toHaveClass("button-lg");
+  });
+
+  test("iconOnly hides the label visually but keeps it as the accessible name", () => {
+    render(<Button label="Add item" iconOnly firstIconSrc="/add.svg" />);
+    const button = screen.getByRole("button", { name: "Add item" });
+    expect(button).toHaveClass("button-iconOnly");
+    expect(button).toHaveAttribute("aria-label", "Add item");
+    expect(button.querySelector(".button-srOnly")).toHaveTextContent("Add item");
+  });
+
+  test("startIcon/endIcon nodes render around the label and win over srcs", () => {
+    const { container } = render(
+      <Button
+        label="With icons"
+        startIcon={<span data-testid="start-node" />}
+        endIcon={<span data-testid="end-node" />}
+        firstIconSrc="/ignored.svg"
+        lastIconSrc="/ignored2.svg"
+      />,
+    );
+    expect(screen.getByTestId("start-node")).toBeInTheDocument();
+    expect(screen.getByTestId("end-node")).toBeInTheDocument();
+    expect(container.querySelector(".first-icon")).toBeNull();
+    const button = screen.getByRole("button");
+    expect(button.textContent).toContain("With icons");
+    // start icon precedes the label in DOM order (logical start, mirrors in RTL):
+    // the label text node must come after .button-startIcon in the button.
+    const startWrap = button.querySelector(".button-startIcon")!;
+    expect(startWrap).not.toBeNull();
+    expect(button.childNodes[0]).toBe(startWrap);
+  });
+
+  test("loading renders a spinner and keeps the name from aria-label", () => {
+    render(<Button label="Saving" loading />);
+    const button = screen.getByRole("button", { name: "Saving" });
+    expect(button.querySelector(".button-spinner")).not.toBeNull();
+    expect(button).toHaveAttribute("aria-label", "Saving");
+  });
+
+  test("hasMore keeps the accessible name", () => {
+    render(<Button label="More actions" hasMore />);
+    expect(screen.getByRole("button", { name: "More actions" })).toBeInTheDocument();
   });
 });

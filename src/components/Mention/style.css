@@ -1,0 +1,18 @@
+.mention {
+  display: inline-flex;
+  align-items: center;
+  gap: 3px;
+  padding: 1px 6px;
+  border-radius: 4px;
+  background: var(--Blue-B50, var(--sep-color-primary-subtle, #deebff));
+  color: var(--sep-color-primary, #0052cc);
+  font-size: 14px;
+  font-weight: 500;
+  line-height: 20px;
+  white-space: nowrap;
+  vertical-align: baseline;
+}
+.mention .avatar-container {
+  width: 16px;
+  height: 16px;
+}

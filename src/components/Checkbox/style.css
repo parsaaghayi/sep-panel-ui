@@ -52,6 +52,30 @@
 .checkbox-input:checked {
   background-color: var(--sep-color-primary, #0052cc);
 }
+/* Indeterminate (mixed): dash instead of tick, primary filled like checked. */
+.checkbox-input.indeterminate ~ .checkbox-square {
+  background-color: var(--sep-color-primary, #0052cc);
+  border: 3px solid var(--sep-color-primary, #0052cc);
+}
+.checkbox-input.indeterminate ~ .checkbox-square:after {
+  display: block;
+  inset-inline-end: 2px;
+  bottom: 8px;
+  width: 10px;
+  height: 0;
+  border: none;
+  border-top: 3px solid var(--sep-color-text-inverse, #fff);
+  border-radius: 0;
+  transform: none;
+}
+.checkbox-input.indeterminate:checked ~ .checkbox-square:after {
+  display: block;
+}
+/* Keyboard focus ring on the visible square. */
+.checkbox-input:focus-visible ~ .checkbox-square {
+  outline: 2px solid var(--sep-color-primary-light, #4c9aff);
+  outline-offset: 2px;
+}
 .checkbox-square:hover,
 .checkbox-input:hover ~ .checkbox-square {
   background-color: var(--sep-color-primary-hover, #0065ff);

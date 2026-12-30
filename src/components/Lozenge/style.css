@@ -1,0 +1,50 @@
+.lozenge {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 2px 8px;
+  border-radius: 4px;
+  font-size: 11px;
+  font-weight: 700;
+  line-height: 16px;
+  letter-spacing: 0.02em;
+  text-transform: uppercase;
+  white-space: nowrap;
+  box-sizing: border-box;
+}
+.lozenge .lozenge-icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 14px;
+  height: 14px;
+  flex: 0 0 auto;
+}
+.lozenge-default {
+  background: var(--neutral-light-n-30, var(--sep-color-surface-sunken, #ebecf0));
+  color: var(--neutral-light-n-500, var(--sep-color-text-secondary, #42526e));
+}
+.lozenge-neutral {
+  background: rgba(9, 30, 66, 0.08);
+  color: var(--sep-color-text-secondary, #42526e);
+}
+.lozenge-primary {
+  background: var(--Blue-B50, var(--sep-color-primary-subtle, #deebff));
+  color: var(--sep-color-primary, #0052cc);
+}
+.lozenge-success {
+  background: var(--Green-G50, var(--sep-color-success-subtle, #e3fcef));
+  color: var(--sep-color-success, #00875a);
+}
+.lozenge-warning {
+  background: rgba(255, 171, 0, 0.18);
+  color: var(--sep-color-warning-active, #ff991f);
+}
+.lozenge-danger {
+  background: rgba(222, 53, 11, 0.12);
+  color: var(--sep-color-danger, #de350b);
+}
+.lozenge-purple {
+  background: rgba(139, 92, 246, 0.14);
+  color: var(--sep-color-accent-purple, #8b5cf6);
+}

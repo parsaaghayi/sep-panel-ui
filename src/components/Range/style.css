@@ -1,0 +1,84 @@
+.range-container {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  width: 100%;
+  box-sizing: border-box;
+}
+.range-label {
+  color: var(--neutral-light-n-200, var(--sep-color-text-muted, #6b778c));
+  font-size: 12px;
+  font-weight: 600;
+  line-height: 16px;
+}
+.range-row {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+.range-input {
+  flex: 1;
+  min-width: 0;
+  height: 24px;
+  margin: 0;
+  appearance: none;
+  -webkit-appearance: none;
+  background: transparent;
+  cursor: pointer;
+}
+.range-input::-webkit-slider-runnable-track {
+  height: 4px;
+  border-radius: 2px;
+  background: var(--neutral-light-n-40, var(--sep-color-border, #dfe1e6));
+}
+.range-input::-moz-range-track {
+  height: 4px;
+  border-radius: 2px;
+  background: var(--neutral-light-n-40, var(--sep-color-border, #dfe1e6));
+}
+.range-input::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  width: 20px;
+  height: 20px;
+  margin-top: -8px;
+  border-radius: 50%;
+  background: var(--sep-color-surface, #fff);
+  border: 2px solid var(--sep-color-primary, #0052cc);
+  box-shadow: 0 1px 3px rgba(9, 30, 66, 0.25);
+}
+.range-input::-moz-range-thumb {
+  width: 20px;
+  height: 20px;
+  border-radius: 50%;
+  background: var(--sep-color-surface, #fff);
+  border: 2px solid var(--sep-color-primary, #0052cc);
+  box-shadow: 0 1px 3px rgba(9, 30, 66, 0.25);
+}
+.range-input:focus-visible {
+  outline: 2px solid var(--sep-color-primary-light, #4c9aff);
+  outline-offset: 2px;
+}
+.range-input:disabled {
+  cursor: not-allowed;
+  opacity: 0.5;
+}
+.range-value {
+  flex: 0 0 auto;
+  min-width: 40px;
+  text-align: center;
+  font-size: 14px;
+  font-weight: 500;
+  line-height: 20px;
+  font-variant-numeric: tabular-nums;
+  color: var(--sep-color-text, #172b4d);
+}
+.range-hint {
+  margin: 0;
+  font-size: 12px;
+  line-height: 20px;
+  color: var(--sep-color-neutral-400, #7a869a);
+}
+.range-container.disabled .range-label,
+.range-container.disabled .range-value {
+  color: var(--sep-color-neutral-300, #a5adba);
+}

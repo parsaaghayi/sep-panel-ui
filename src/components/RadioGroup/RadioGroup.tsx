@@ -5,14 +5,15 @@ import useAsyncState from "../../hooks/useAsyncState";
 import type { AsyncStateProps } from "../../types/async";
 
 export type RadioOptionType = {
-  label: string;
+  label: React.ReactNode;
   value: string | number;
   id: string;
   disabled?: boolean;
 };
 
 export type RadioGroupPropsType = AsyncStateProps & {
-  title?: string;
+  /** Group title; any ReactNode. */
+  title?: React.ReactNode;
   options: RadioOptionType[];
   selectedOptionValue: string | number;
   flexDirection: "column" | "row";

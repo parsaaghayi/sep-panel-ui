@@ -1,0 +1,60 @@
+.onboarding {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  gap: 12px;
+  padding: 24px;
+  box-sizing: border-box;
+  max-width: 440px;
+}
+.onboarding-illustration {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--sep-color-neutral-400, #7a869a);
+}
+.onboarding-illustration img,
+.onboarding-illustration svg {
+  max-width: 200px;
+  height: auto;
+}
+.onboarding-title {
+  margin: 0;
+  font-size: 20px;
+  font-weight: 600;
+  line-height: 24px;
+  color: var(--sep-color-text-strong, #091e42);
+}
+.onboarding-description {
+  margin: 0;
+  font-size: 14px;
+  font-weight: 400;
+  line-height: 20px;
+  color: var(--sep-color-text-muted, #6b778c);
+}
+.onboarding-dots {
+  display: flex;
+  gap: 6px;
+  margin-top: 8px;
+}
+.onboarding-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--sep-color-neutral-300, #a5adba);
+}
+.onboarding-dot.active {
+  background: var(--sep-color-primary, #0052cc);
+}
+.onboarding-actions {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  width: 100%;
+  margin-top: 12px;
+}
+.onboarding-nav {
+  display: inline-flex;
+  gap: 8px;
+}

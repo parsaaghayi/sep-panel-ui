@@ -14,6 +14,10 @@ const meta = {
       control: { type: "select" },
       options: ["base", "primary", "secondary", "warning", "danger", "link", "subtle", "subtleLink"],
     },
+    size: {
+      control: { type: "select" },
+      options: ["sm", "md", "lg"],
+    },
     type: {
       control: { type: "select" },
       options: ["submit", "reset", "button"],
@@ -26,6 +30,8 @@ type Story = StoryObj<typeof meta>;
 function onClickFunction() {
   console.log("this is button onClick function");
 }
+
+const colors = ["base", "primary", "secondary", "warning", "danger", "link", "subtle", "subtleLink"] as const;
 
 export const Base: Story = {
   args: {
@@ -115,4 +121,38 @@ export const Loading: Story = {
     colorType: "primary",
     loading: true,
   },
+};
+
+/** Every appearance × size (Figma: Base/Thirdy/Secondary/Primary/Warning/Danger/Link/Subtle/Subtle link). */
+export const AllAppearances: Story = {
+  render: () => (
+    <div style={{ display: "flex", flexDirection: "column", gap: 16 }}>
+      {(["sm", "md", "lg"] as const).map((size) => (
+        <div key={size} style={{ display: "flex", gap: 8, flexWrap: "wrap", alignItems: "center" }}>
+          {colors.map((colorType) => (
+            <Button key={colorType} label={colorType} colorType={colorType} size={size} />
+          ))}
+          <Button label="disabled" colorType="primary" size={size} disabled />
+          <Button label="loading" colorType="primary" size={size} loading />
+          <Button label="icon only" colorType="primary" size={size} iconOnly fistIconSrc="/add.svg" />
+        </div>
+      ))}
+    </div>
+  ),
+};
+
+/** Figma: RTL (default) and LTR must mirror identically. */
+export const RtlLtr: Story = {
+  render: () => (
+    <div style={{ display: "flex", gap: 32 }}>
+      <div dir="rtl" style={{ display: "flex", gap: 8 }}>
+        <Button label="حذف" colorType="danger" fistIconSrc="/trash.svg" />
+        <Button label="بیشتر" hasMore />
+      </div>
+      <div dir="ltr" style={{ display: "flex", gap: 8 }}>
+        <Button label="Delete" colorType="danger" fistIconSrc="/trash.svg" />
+        <Button label="More" hasMore />
+      </div>
+    </div>
+  ),
 };

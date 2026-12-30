@@ -1,0 +1,54 @@
+.badge {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 20px;
+  height: 20px;
+  padding: 0 6px;
+  border-radius: 999px;
+  font-size: 12px;
+  font-weight: 600;
+  line-height: 16px;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+  box-sizing: border-box;
+}
+.badge-default,
+.badge-neutral {
+  background: var(--neutral-light-n-30, var(--sep-color-surface-sunken, #ebecf0));
+  color: var(--neutral-light-n-500, var(--sep-color-text-secondary, #42526e));
+}
+.badge-primary {
+  background: var(--Blue-B400, var(--sep-color-primary, #0052cc));
+  color: var(--sep-color-text-inverse, #fff);
+}
+.badge-success {
+  background: var(--Green-G400, var(--sep-color-success, #00875a));
+  color: var(--sep-color-text-inverse, #fff);
+}
+.badge-warning {
+  background: var(--Yellow-Y300, var(--sep-color-warning, #ffab00));
+  color: var(--sep-color-text, #172b4d);
+}
+.badge-danger {
+  background: var(--Red-R400, var(--sep-color-danger, #de350b));
+  color: var(--sep-color-text-inverse, #fff);
+}
+.badge-dot {
+  min-width: 8px;
+  width: 8px;
+  height: 8px;
+  padding: 0;
+}
+
+/* Overlay helper: wrap any trigger in a relatively positioned span. */
+.badge-anchor {
+  position: relative;
+  display: inline-flex;
+}
+.badge-anchor .badge {
+  position: absolute;
+  top: -6px;
+  inset-inline-end: -6px;
+  z-index: 1;
+}
