@@ -12,6 +12,8 @@ export type CheckboxPropsType = {
   required?: boolean;
   /** Mixed state: shows a dash. Wins over `checked` visually and via aria. */
   indeterminate?: boolean;
+  /** Figma error state: red (#FF5630) border around the box. */
+  invalid?: boolean;
   /** Called with the next boolean, not a DOM event or updater function. Accepts a React state setter. */
   onChange: React.Dispatch<React.SetStateAction<boolean>>;
 };
@@ -25,6 +27,7 @@ const Checkbox = React.forwardRef<HTMLInputElement, CheckboxPropsType>(({
   id,
   required,
   indeterminate = false,
+  invalid = false,
   onChange,
 }, ref) => {
   const inputRef = React.useRef<HTMLInputElement>(null);
@@ -45,23 +48,42 @@ const Checkbox = React.forwardRef<HTMLInputElement, CheckboxPropsType>(({
 
   return (
     <div
-      className={`checkbox-container ${indeterminate ? "indeterminate" : ""} ${className ? className : ""}`}
+      className={`checkbox-container ${indeterminate ? "indeterminate" : ""} ${invalid ? "invalid" : ""} ${className ? className : ""}`}
     >
       <input
         ref={setRefs}
         type="checkbox"
-        className={`checkbox-input ${disabled ? "disabled" : ""} ${indeterminate ? "indeterminate" : ""}`}
+        className={`checkbox-input ${disabled ? "disabled" : ""} ${indeterminate ? "indeterminate" : ""} ${invalid ? "invalid" : ""}`}
         name={name ? name : ""}
         id={id}
         disabled={disabled}
         checked={checked}
         aria-checked={indeterminate ? "mixed" : undefined}
+        aria-invalid={invalid || undefined}
         onChange={toggle}
       />
       <span
-        className={`checkbox-square ${disabled ? "disabled" : ""} ${indeterminate ? "indeterminate" : ""}`}
+        className={`checkbox-square ${disabled ? "disabled" : ""} ${indeterminate ? "indeterminate" : ""} ${invalid ? "invalid" : ""}`}
         aria-hidden="true"
-      ></span>
+      >
+        {/* Figma glyphs: check tick / indeterminate dash, ink ~8×6 and 8×2. */}
+        <svg
+          className="checkbox-check"
+          viewBox="0 0 10 8"
+          fill="none"
+          aria-hidden="true"
+          focusable="false"
+        >
+          <path
+            d="M1.5 4.2 4 6.8 8.5 1.2"
+            stroke="currentColor"
+            strokeWidth="1.6"
+            strokeLinecap="round"
+            strokeLinejoin="round"
+          />
+        </svg>
+        <span className="checkbox-dash" aria-hidden="true" />
+      </span>
       {label !== undefined && label !== null && label !== "" ? (
         <label htmlFor={id} className={`checkbox-label ${disabled ? "disabled" : ""}`}>
           {label}

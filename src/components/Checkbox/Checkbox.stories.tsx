@@ -19,6 +19,14 @@ const meta: Meta<typeof Checkbox> = {
     required: {
       control: { type: "boolean" },
     },
+    invalid: {
+      control: { type: "boolean" },
+      description: "حالت خطا (بوردر قرمز Figma)",
+    },
+    indeterminate: {
+      control: { type: "boolean" },
+      description: "حالت نامعین (dash)",
+    },
   },
 };
 
@@ -59,6 +67,27 @@ export const Disabled: Story = {
     label: "غیرفعال",
     checked: true,
     disabled: true,
+    onChange: () => console.log("change"),
+  },
+};
+
+/** Figma: error state — red border; checked keeps the blue fill. */
+export const Invalid: Story = {
+  render: () => (
+    <div style={{ display: "flex", flexDirection: "column", gap: 12 }}>
+      <Checkbox id="checkbox-invalid-1" label="خطا: مورد الزامی" checked={false} invalid onChange={() => {}} />
+      <Checkbox id="checkbox-invalid-2" label="خطا با انتخاب" checked invalid onChange={() => {}} />
+    </div>
+  ),
+};
+
+/** Figma: indeterminate (mixed) state — dash glyph. */
+export const Indeterminate: Story = {
+  args: {
+    id: "checkbox-indeterminate",
+    label: "انتخاب جزئی",
+    checked: false,
+    indeterminate: true,
     onChange: () => console.log("change"),
   },
 };

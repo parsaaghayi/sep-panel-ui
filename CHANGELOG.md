@@ -9,6 +9,22 @@ fixes or internal refactors as patch releases.
 
 ## [Unreleased]
 
+## [0.25.0] - 2026-12-30
+
+### Added
+
+- `Checkbox`: `invalid` prop (Figma error state: red `#FF5630` border;
+  checked keeps the blue fill inside the red border).
+
+### Changed
+
+- `Checkbox`: box rebuilt to the Figma canvas — 14px total with 2px
+  border and 2px radius (was 26px outer / 8px radius), real SVG
+  check/dash glyphs in off-white (were CSS-border tricks), and exact
+  state colors: hover sinks the fill, active is pale blue with a blue
+  glyph, focus recolors the border, disabled glyph turns gray. Label
+  stays dark even when disabled, as in Figma.
+
 ## [0.24.0] - 2026-12-30
 
 ### Changed

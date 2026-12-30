@@ -1,102 +1,106 @@
+/* Figma (Checkbox), measured on canvas: 14px box (border-box), 2px
+   border, radius 2, glyph ink ~8x6 (check) / 8x2 (dash), 8px gap to the
+   label. State colors: unchecked fill off-white, hover sunk fill,
+   active pale-blue fill; checked primary blue; focus = border recolor;
+   disabled pale gray with gray glyph; invalid = red border.
+   Glyph color is off-white, blue while active, gray while disabled. */
 .checkbox-container {
   display: flex;
   align-items: center;
-  gap: 4px;
-  /* direction: rtl; */
+  gap: 8px;
   position: relative;
 }
 .checkbox-input {
   position: absolute;
+  inset-inline-start: 0;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 14px;
+  height: 14px;
+  margin: 0;
   opacity: 0;
   cursor: pointer;
-  height: 25px;
-  width: 25px;
   z-index: 10;
 }
-.checkbox-input:checked ~ .checkbox-square {
-  background-color: var(--sep-color-primary, #0052cc);
-  border: 3px solid var(--sep-color-primary, #0052cc);
-}
 .checkbox-square {
-  width: 20px;
-  height: 20px;
-  cursor: pointer;
-  margin: 0;
-  margin: 0px 3px;
-  border: 3px solid var(--sep-color-border, #dfe1e6);
-  border-radius: 8px;
+  box-sizing: border-box;
+  width: 14px;
+  height: 14px;
+  flex: 0 0 auto;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border: 2px solid var(--sep-color-border, #dfe1e6);
+  border-radius: 2px;
   background-color: var(--sep-color-surface-muted, #fafbfc);
+  color: var(--sep-color-surface-muted, #fafbfc);
   position: relative;
   z-index: 1;
 }
-.checkbox-square:after {
-  content: "";
-  position: absolute;
+.checkbox-check {
+  display: none;
+  width: 10px;
+  height: 8px;
+  flex: none;
+}
+.checkbox-dash {
+  display: none;
+  width: 8px;
+  height: 2px;
+  border-radius: 1px;
+  background: currentColor;
+  flex: none;
+}
+.checkbox-input:checked ~ .checkbox-square .checkbox-check {
+  display: block;
+}
+.checkbox-input.indeterminate ~ .checkbox-square .checkbox-dash {
+  display: block;
+}
+.checkbox-input.indeterminate ~ .checkbox-square .checkbox-check {
   display: none;
 }
-.checkbox-input:checked ~ .checkbox-square:after {
-  display: block;
+/* Invalid: red border; checked/indeterminate keep the blue fill inside. */
+.checkbox-input.invalid ~ .checkbox-square {
+  border-color: var(--sep-color-danger-hover, #ff5630);
 }
-.checkbox-square:after {
-  inset-inline-end: 3px;
-  bottom: 1px;
-  width: 8px;
-  height: 14px;
-  border: solid white;
-  border-width: 0 4px 4px 0;
-  border-radius: 0 0 3px 0;
-  -webkit-transform: rotate(45deg);
-  -ms-transform: rotate(45deg);
-  transform: rotate(45deg);
+/* Hover: unchecked sinks the fill; checked/indeterminate go primary-hover. */
+.checkbox-input:hover ~ .checkbox-square {
+  background-color: var(--sep-color-surface-sunken, #ebecf0);
 }
-.checkbox-input:checked {
-  background-color: var(--sep-color-primary, #0052cc);
-}
-/* Indeterminate (mixed): dash instead of tick, primary filled like checked. */
+.checkbox-input:checked ~ .checkbox-square,
 .checkbox-input.indeterminate ~ .checkbox-square {
   background-color: var(--sep-color-primary, #0052cc);
-  border: 3px solid var(--sep-color-primary, #0052cc);
+  border-color: var(--sep-color-primary, #0052cc);
 }
-.checkbox-input.indeterminate ~ .checkbox-square:after {
-  display: block;
-  inset-inline-end: 2px;
-  bottom: 8px;
-  width: 10px;
-  height: 0;
-  border: none;
-  border-top: 3px solid var(--sep-color-text-inverse, #fff);
-  border-radius: 0;
-  transform: none;
+.checkbox-input.invalid:checked ~ .checkbox-square,
+.checkbox-input.invalid.indeterminate ~ .checkbox-square {
+  border-color: var(--sep-color-danger-hover, #ff5630);
 }
-.checkbox-input.indeterminate:checked ~ .checkbox-square:after {
-  display: block;
-}
-/* Keyboard focus ring on the visible square. */
-.checkbox-input:focus-visible ~ .checkbox-square {
-  outline: 2px solid var(--sep-color-primary-light, #4c9aff);
-  outline-offset: 2px;
-}
-.checkbox-square:hover,
-.checkbox-input:hover ~ .checkbox-square {
+.checkbox-input:checked:hover ~ .checkbox-square,
+.checkbox-input.indeterminate:hover ~ .checkbox-square {
   background-color: var(--sep-color-primary-hover, #0065ff);
-  border: 3px solid var(--sep-color-primary-hover, #0065ff);
+  border-color: var(--sep-color-primary-hover, #0065ff);
 }
-.checkbox-square:active,
+.checkbox-input.invalid:checked:hover ~ .checkbox-square,
+.checkbox-input.invalid.indeterminate:hover ~ .checkbox-square {
+  border-color: var(--sep-color-danger-hover, #ff5630);
+}
+/* Active (pressed): pale blue fill everywhere; glyph turns primary. */
 .checkbox-input:active ~ .checkbox-square {
-  border: 3px solid var(--sep-color-primary-subtle, #deebff);
   background-color: var(--sep-color-primary-subtle, #deebff);
+  border-color: var(--sep-color-primary-subtle, #deebff);
+  color: var(--sep-color-primary, #0052cc);
 }
-
-span.checkbox-square.disabled,
-span.checkbox-square.disabled:hover,
-span.checkbox-square.disabled:active,
-span.checkbox-square.disabled:focus,
-.checkbox-input.disabled ~ span.checkbox-square.disabled,
-.checkbox-input.disabled ~ span.checkbox-square.disabled:hover,
-.checkbox-input.disabled ~ span.checkbox-square.disabled:active,
-.checkbox-input.disabled ~ span.checkbox-square.disabled:focus {
-  border: 3px solid var(--sep-color-surface-raised, #f4f5f7);
+/* Keyboard focus: border recolors (no extra outline ring in Figma). */
+.checkbox-input:focus-visible ~ .checkbox-square {
+  border-color: var(--sep-color-primary-light, #4c9aff);
+}
+/* Disabled: flat pale gray box, gray glyph; label keeps its dark color. */
+.checkbox-input.disabled ~ .checkbox-square {
   background-color: var(--sep-color-surface-raised, #f4f5f7);
+  border-color: var(--sep-color-surface-raised, #f4f5f7);
+  color: var(--sep-color-neutral-300, #a5adba);
   cursor: default;
 }
 .checkbox-label {
@@ -106,15 +110,10 @@ span.checkbox-square.disabled:focus,
   font-weight: 400;
   line-height: 20px;
   cursor: pointer;
-  -webkit-user-select: none;
-  -moz-user-select: none;
-  -ms-user-select: none;
   user-select: none;
 }
-.checkbox-label.disabled,
-.checkbox-label.disabled:hover {
+.checkbox-label.disabled {
   color: var(--neutral-light-n-900, var(--sep-color-text-strong, #091e42));
-  background-color: rgba(0, 0, 0, 0);
   cursor: default;
 }
 .checkbox-required {
