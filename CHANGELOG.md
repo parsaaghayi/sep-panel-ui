@@ -9,6 +9,17 @@ fixes or internal refactors as patch releases.
 
 ## [Unreleased]
 
+## [0.27.0] - 2026-12-30
+
+### Added
+
+- New `Icon` component rendering Figma icon assets by name (`name`,
+  `size`, decorative by default). Includes the first harvested set from
+  the Figma Icon page (Global Icons, 29 icons in
+  `src/images/figma-icons/global/`, exported via Copy-as-SVG and cleaned:
+  guide rects removed, demo-frame glyphs cropped). More Figma icon sets
+  follow in later releases.
+
 ## [0.26.2] - 2026-12-30
 
 ### Fixed
