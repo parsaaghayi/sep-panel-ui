@@ -7,7 +7,11 @@ export type BadgeColorType =
   | "success"
   | "warning"
   | "danger"
-  | "neutral";
+  | "neutral"
+  /** Figma light variant: #E3FCEF bg, #006644 text. */
+  | "successLight"
+  /** Figma light variant: #FFEBE6 bg, #BF3800 text. */
+  | "dangerLight";
 
 export type BadgePropsType = {
   /** Badge content (usually a count). */

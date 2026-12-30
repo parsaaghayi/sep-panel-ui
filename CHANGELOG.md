@@ -24,6 +24,13 @@ fixes or internal refactors as patch releases.
 
 ### Added
 
+- `Badge`: Figma light variants `successLight` / `dangerLight` (with new
+  `--sep-color-*-subtle(-text)` tokens).
+
+### Changed
+
+- `Badge`: pill height 20→16, min-width 16, inline padding 4 (measured on
+  the Figma canvas); neutral is now `#DFE1E6` on `#172B4D`.
 - `Toggle`: `size="large"` variant (Figma 38×20 track, Ø16 knob, 8px start
   padding) alongside the default 32×16.
 - `Tooltip`: Figma `truncate` (single-line ellipsis) and `wrap=false`

@@ -51,6 +51,9 @@
   --sep-color-success-light: #36b37e;
   --sep-color-success-subtle: #e3fcef;
   --sep-color-success-subtle-alt: #d4edda;
+  --sep-color-success-subtle-text: #006644;
+  --sep-color-danger-subtle: #ffebe6;
+  --sep-color-danger-subtle-text: #bf3800;
 
   /* Spacing */
   --sep-space-0: 0;
@@ -143,6 +146,9 @@
   --sep-color-success-light: #7ee2b8;
   --sep-color-success-subtle: #143c2e;
   --sep-color-success-subtle-alt: #143c2e;
+  --sep-color-success-subtle-text: #4bce97;
+  --sep-color-danger-subtle: #3d1508;
+  --sep-color-danger-subtle-text: #ff9d7a;
 
   --sep-shadow-raised: 0 4px 12px rgba(0, 0, 0, 0.45);
   --sep-shadow-overlay: 0 8px 24px rgba(0, 0, 0, 0.55);

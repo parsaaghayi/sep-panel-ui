@@ -1,10 +1,13 @@
+/* Figma (Badge), measured on canvas: pill height 16, full-round radius,
+   inline padding 4, min-width = height. Solid primary/danger/neutral
+   plus light success/danger variants (see color rules below). */
 .badge {
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  min-width: 20px;
-  height: 20px;
-  padding: 0 6px;
+  min-width: 16px;
+  height: 16px;
+  padding: 0 4px;
   border-radius: 999px;
   font-size: 12px;
   font-weight: 600;
@@ -15,8 +18,8 @@
 }
 .badge-default,
 .badge-neutral {
-  background: var(--neutral-light-n-30, var(--sep-color-surface-sunken, #ebecf0));
-  color: var(--neutral-light-n-500, var(--sep-color-text-secondary, #42526e));
+  background: var(--sep-color-border, #dfe1e6);
+  color: var(--sep-color-text, #172b4d);
 }
 .badge-primary {
   background: var(--Blue-B400, var(--sep-color-primary, #0052cc));
@@ -33,6 +36,14 @@
 .badge-danger {
   background: var(--Red-R400, var(--sep-color-danger, #de350b));
   color: var(--sep-color-text-inverse, #fff);
+}
+.badge-successLight {
+  background: var(--sep-color-success-subtle, #e3fcef);
+  color: var(--sep-color-success-subtle-text, #006644);
+}
+.badge-dangerLight {
+  background: var(--sep-color-danger-subtle, #ffebe6);
+  color: var(--sep-color-danger-subtle-text, #bf3800);
 }
 .badge-dot {
   min-width: 8px;
