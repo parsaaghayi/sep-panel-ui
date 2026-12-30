@@ -27,14 +27,18 @@
   filter: brightness(0) saturate(100%) invert(100%) sepia(0%) saturate(0%) hue-rotate(66deg)
     brightness(103%) contrast(102%);
 }
+/* Figma (Dropdown Menu), measured on canvas: trigger is a 48px field
+   (like Button md) with the label at inline-start and the chevron at
+   inline-end, default fill solid sunken gray; the opened state is the
+   dark navy fill already below. Panel width follows the trigger. */
 .DropDownMenu-button {
   display: flex;
   align-items: center;
-  justify-content: center;
-  gap: 4px;
-  width: 125px;
-  height: 32px;
-  padding: 4px 12px;
+  justify-content: space-between;
+  gap: 8px;
+  min-width: 125px;
+  height: 48px;
+  padding: 14px 16px;
   border: none;
   font-family: inherit;
   color: var(--neutral-light-n-500, var(--sep-color-text-secondary, #42526e));
@@ -42,8 +46,9 @@
   font-style: normal;
   font-weight: 400;
   line-height: 20px;
-  border-radius: 3px;
-  background: var(--neutral-light-alpha-n-20-a, rgba(9, 30, 66, 0.04));
+  border-radius: 4px;
+  background: var(--sep-color-surface-sunken, #ebecf0);
+  box-sizing: border-box;
   -webkit-user-select: none;
   -moz-user-select: none;
   -ms-user-select: none;
@@ -55,9 +60,14 @@
   outline-offset: 2px;
 }
 .DropDownMenu-button:hover {
-  background: var(--neutral-light-n-30, var(--sep-color-surface-sunken, #ebecf0));
+  background: var(--sep-color-border, #dfe1e6);
   color: var(--neutral-light-n-500, var(--sep-color-text-secondary, #42526e));
   cursor: pointer;
+}
+.DropDownMenu-arrow {
+  width: 16px;
+  height: 16px;
+  flex: 0 0 auto;
 }
 .DropDownMenu-button:hover img {
   filter: brightness(0) saturate(100%) invert(29%) sepia(17%) saturate(844%) hue-rotate(179deg)
@@ -79,12 +89,10 @@
   top: calc(100% + 8px);
   z-index: 10000;
   width: 100%;
-  max-width: 360px;
-  width: 360px;
   padding: 4px 0px;
   flex-direction: column;
-  height: 264px;
-  background-color: gray;
+  max-height: 264px;
+  border: 1px solid var(--sep-color-border, #dfe1e6);
   border-radius: 4px;
   background: var(--general-option-forground, var(--sep-color-surface, #fff));
   box-shadow:
@@ -93,6 +101,7 @@
   transition: all ease 0.2s;
   opacity: 0;
   overflow-y: auto;
+  box-sizing: border-box;
 }
 .DropDownMenu-body.end {
   inset-inline-start: 0;
@@ -102,11 +111,10 @@
 }
 .DropDownMenu-body.opened {
   opacity: 1;
-  height: 264px;
 }
 .DropDownMenu-body.closed {
   opacity: 0;
-  height: 0;
+  visibility: hidden;
 }
 .DropDownMenu-status {
   display: flex;

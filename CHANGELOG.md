@@ -9,6 +9,15 @@ fixes or internal refactors as patch releases.
 
 ## [Unreleased]
 
+## [0.26.1] - 2026-12-30
+
+### Fixed
+
+- `DropDownMenu`: trigger matches Figma — 48px height (was 32px fixed
+  125px width), solid sunken default fill, label at start / chevron at
+  end (16px), radius 4. Panel now follows the trigger width with a
+  border and auto height (max 264px) instead of fixed 360×264.
+
 ## [0.26.0] - 2026-12-30
 
 ### Added
