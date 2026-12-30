@@ -9,6 +9,17 @@ fixes or internal refactors as patch releases.
 
 ## [Unreleased]
 
+## [0.26.0] - 2026-12-30
+
+### Added
+
+- New `DatePicker2` component: the Figma-design date picker (Calendar /
+  Datetime Picker pages) with the same value, manual-entry, clear and
+  portal contract as `DatePicker`, but a Figma calendar popup — dark day
+  numbers, blue-text selected day, today dot, muted weekday labels,
+  chevron header, month/year views. The legacy `DatePicker` is unchanged.
+  Also exports the standalone `FigmaCalendar`.
+
 ## [0.25.0] - 2026-12-30
 
 ### Added

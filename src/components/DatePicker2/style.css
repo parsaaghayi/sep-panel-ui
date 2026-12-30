@@ -1,0 +1,206 @@
+/* Figma (Calendar / Datetime Picker popup), measured on canvas:
+   white popup, 1px neutral border, dark day numbers at 14px,
+   weekday labels muted, selected day is blue semibold text (no fill),
+   today is semibold with a small blue dot, other-month/disabled days
+   gray. Cells are 40px; popup padding 16px. Same absolute/portal
+   positioning contract as the legacy calendar (PickerShell). */
+.dp2-calendar {
+  position: absolute;
+  top: 100%;
+  inset-inline-start: 0;
+  z-index: 1000;
+  margin-top: 4px;
+  padding: 12px 16px 16px;
+  min-width: 312px;
+  background: var(--sep-color-surface, #fff);
+  border: 1px solid var(--sep-color-border, #dfe1e6);
+  border-radius: 8px;
+  box-shadow: var(--sep-shadow-overlay, 0 8px 24px rgba(9, 30, 66, 0.18));
+  box-sizing: border-box;
+}
+.datePicker-dropdown-top .dp2-calendar,
+.datePicker-dropdown-top-start .dp2-calendar,
+.datePicker-dropdown-top-end .dp2-calendar {
+  top: auto;
+  bottom: calc(100% + 4px);
+  margin-top: 0;
+  margin-bottom: 4px;
+}
+.datePicker-dropdown-bottom-end .dp2-calendar {
+  inset-inline-start: auto;
+  inset-inline-end: 0;
+}
+.datePicker-dropdown-top-end .dp2-calendar {
+  inset-inline-start: auto;
+  inset-inline-end: 0;
+}
+.datePicker-portalWrap .dp2-calendar {
+  position: static;
+  margin-top: 0;
+}
+.dp2-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 4px 0 12px;
+}
+.dp2-navButton {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 32px;
+  height: 32px;
+  padding: 8px;
+  border: none;
+  border-radius: 8px;
+  background: none;
+  color: var(--sep-color-neutral-300, #a5adba);
+  cursor: pointer;
+  flex: 0 0 auto;
+}
+.dp2-navButton:hover {
+  background: var(--sep-color-surface-raised, #f4f5f7);
+  color: var(--sep-color-text-muted, #6b778c);
+}
+.dp2-navButton:focus-visible {
+  outline: 2px solid var(--sep-color-primary-light, #4c9aff);
+  outline-offset: 1px;
+}
+.dp2-calendar-rtl .dp2-navButton svg {
+  transform: rotate(180deg);
+}
+.dp2-headerLabel {
+  border: none;
+  background: none;
+  padding: 4px 8px;
+  border-radius: 6px;
+  font: inherit;
+  font-size: 16px;
+  font-weight: 600;
+  line-height: 24px;
+  color: var(--sep-color-text, #172b4d);
+  cursor: pointer;
+  text-align: center;
+}
+.dp2-headerLabel:hover {
+  color: var(--sep-color-primary, #0052cc);
+}
+.dp2-weekdays {
+  display: grid;
+  grid-template-columns: repeat(7, 1fr);
+  padding-bottom: 4px;
+}
+.dp2-weekday {
+  text-align: center;
+  font-size: 12px;
+  font-weight: 500;
+  line-height: 20px;
+  color: var(--sep-color-text-muted, #6b778c);
+}
+.dp2-days {
+  display: grid;
+  grid-template-columns: repeat(7, 1fr);
+}
+.dp2-day {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: 40px;
+  border: none;
+  background: none;
+  border-radius: 8px;
+  font: inherit;
+  font-size: 14px;
+  line-height: 20px;
+  color: var(--sep-color-text, #172b4d);
+  cursor: pointer;
+  padding: 0;
+}
+.dp2-day:hover {
+  background: var(--sep-color-surface-raised, #f4f5f7);
+}
+.dp2-day:focus-visible {
+  outline: 2px solid var(--sep-color-primary-light, #4c9aff);
+  outline-offset: -2px;
+}
+.dp2-day-selected {
+  color: var(--sep-color-primary, #0052cc);
+  font-weight: 600;
+}
+.dp2-day-selected:hover {
+  background: var(--sep-color-primary-subtle, #deebff);
+}
+.dp2-day-today {
+  font-weight: 600;
+}
+.dp2-day-today::after {
+  content: "";
+  position: absolute;
+  bottom: 5px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 4px;
+  height: 4px;
+  border-radius: 50%;
+  background: var(--sep-color-primary, #0052cc);
+}
+.dp2-day-otherMonth {
+  color: var(--sep-color-neutral-300, #a5adba);
+}
+.dp2-day-disabled {
+  color: var(--sep-color-neutral-300, #a5adba);
+  cursor: not-allowed;
+}
+.dp2-day-disabled:hover {
+  background: transparent;
+}
+.dp2-monthGrid,
+.dp2-yearGrid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 4px;
+  padding-top: 4px;
+}
+.dp2-yearGrid {
+  max-height: 264px;
+  overflow-y: auto;
+  padding-inline-end: 4px;
+}
+.dp2-month,
+.dp2-year {
+  height: 40px;
+  border: none;
+  background: none;
+  border-radius: 8px;
+  font: inherit;
+  font-size: 14px;
+  line-height: 20px;
+  color: var(--sep-color-text, #172b4d);
+  cursor: pointer;
+  padding: 0 4px;
+}
+.dp2-month:hover,
+.dp2-year:hover {
+  background: var(--sep-color-surface-raised, #f4f5f7);
+}
+.dp2-month:focus-visible,
+.dp2-year:focus-visible {
+  outline: 2px solid var(--sep-color-primary-light, #4c9aff);
+  outline-offset: -2px;
+}
+.dp2-month-viewing,
+.dp2-year-viewing {
+  font-weight: 600;
+}
+.dp2-cell-selected {
+  color: var(--sep-color-primary, #0052cc);
+  font-weight: 600;
+}
+.dp2-cell-disabled {
+  color: var(--sep-color-neutral-300, #a5adba);
+  cursor: not-allowed;
+}
+.dp2-cell-disabled:hover {
+  background: transparent;
+}
