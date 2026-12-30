@@ -12,6 +12,8 @@ export type BreadcrumbItemType = {
   icon?: ReactNode;
   /** Tile background override (defaults to the Figma blue tile). */
   iconBackground?: string;
+  /** Optional decorative icon after the item label and before the separator. */
+  trailingIcon?: ReactNode;
 };
 
 export type BreadcrumbPropsType = {
@@ -70,6 +72,11 @@ const Breadcrumb: React.FC<BreadcrumbPropsType> = ({
               ) : (
                 <span className="breadcrumb-text">{content}</span>
               )}
+              {item.trailingIcon ? (
+                <span className="breadcrumb-icon" style={{ background: "transparent" }} aria-hidden="true">
+                  {item.trailingIcon}
+                </span>
+              ) : null}
               {!isLast ? (
                 <span className="breadcrumb-slash" aria-hidden="true">
                   /

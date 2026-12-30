@@ -1,4 +1,10 @@
 import React from "react";
+import check from "../../images/figma-icons/checkbox/checkbox-check.svg";
+import checkActive from "../../images/figma-icons/checkbox/checkbox-check-active.svg";
+import checkDisabled from "../../images/figma-icons/checkbox/checkbox-check-disabled.svg";
+import dash from "../../images/figma-icons/checkbox/checkbox-dash.svg";
+import dashActive from "../../images/figma-icons/checkbox/checkbox-dash-active.svg";
+import dashDisabled from "../../images/figma-icons/checkbox/checkbox-dash-disabled.svg";
 import "./style.css";
 
 export type CheckboxPropsType = {
@@ -14,6 +20,10 @@ export type CheckboxPropsType = {
   indeterminate?: boolean;
   /** Figma error state: red (#FF5630) border around the box. */
   invalid?: boolean;
+  /** Checked mark: omit for the default artwork, or pass null to hide it. */
+  checkedIcon?: React.ReactNode;
+  /** Mixed-state mark: omit for the default artwork, or pass null to hide it. */
+  indeterminateIcon?: React.ReactNode;
   /** Called with the next boolean, not a DOM event or updater function. Accepts a React state setter. */
   onChange: React.Dispatch<React.SetStateAction<boolean>>;
 };
@@ -28,6 +38,8 @@ const Checkbox = React.forwardRef<HTMLInputElement, CheckboxPropsType>(({
   required,
   indeterminate = false,
   invalid = false,
+  checkedIcon,
+  indeterminateIcon,
   onChange,
 }, ref) => {
   const inputRef = React.useRef<HTMLInputElement>(null);
@@ -45,6 +57,13 @@ const Checkbox = React.forwardRef<HTMLInputElement, CheckboxPropsType>(({
     if (typeof ref === "function") ref(node);
     else if (ref) ref.current = node;
   };
+
+  const mark = indeterminate ? indeterminateIcon : checkedIcon;
+  const markWidth = indeterminate ? 8 : 9;
+  const markHeight = indeterminate ? 2 : 7;
+  const defaultMark = indeterminate ? dash : check;
+  const disabledMark = indeterminate ? dashDisabled : checkDisabled;
+  const activeMark = indeterminate ? dashActive : checkActive;
 
   return (
     <div
@@ -66,23 +85,16 @@ const Checkbox = React.forwardRef<HTMLInputElement, CheckboxPropsType>(({
         className={`checkbox-square ${disabled ? "disabled" : ""} ${indeterminate ? "indeterminate" : ""} ${invalid ? "invalid" : ""}`}
         aria-hidden="true"
       >
-        {/* Figma glyphs: check tick / indeterminate dash, ink ~8×6 and 8×2. */}
-        <svg
-          className="checkbox-check"
-          viewBox="0 0 10 8"
-          fill="none"
-          aria-hidden="true"
-          focusable="false"
-        >
-          <path
-            d="M1.5 4.2 4 6.8 8.5 1.2"
-            stroke="currentColor"
-            strokeWidth="1.6"
-            strokeLinecap="round"
-            strokeLinejoin="round"
-          />
-        </svg>
-        <span className="checkbox-dash" aria-hidden="true" />
+        {checked || indeterminate ? (
+          mark === undefined ? (
+            <>
+              <img className="checkbox-mark" src={disabled ? disabledMark : defaultMark} width={markWidth} height={markHeight} alt="" />
+              {!disabled ? (
+                <img className="checkbox-mark-active" src={activeMark} width={markWidth} height={markHeight} alt="" />
+              ) : null}
+            </>
+          ) : mark
+        ) : null}
       </span>
       {label !== undefined && label !== null && label !== "" ? (
         <label htmlFor={id} className={`checkbox-label ${disabled ? "disabled" : ""}`}>

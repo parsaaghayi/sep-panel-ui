@@ -11,8 +11,7 @@
   box-sizing: border-box;
 }
 .flag-icon {
-  width: 20px;
-  height: 20px;
+  display: inline-flex;
   flex: 0 0 auto;
   margin-top: 1px;
 }
@@ -54,6 +53,9 @@
   line-height: 1;
   cursor: pointer;
   flex: 0 0 auto;
+}
+.flag-close > span {
+  display: inline-flex;
 }
 .flag-close:hover {
   background: rgba(9, 30, 66, 0.08);

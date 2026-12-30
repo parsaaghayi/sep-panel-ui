@@ -1,13 +1,11 @@
-/* Figma (Empty state), measured on canvas: spot illustration ~226px
-   wide, title 16px dark semibold, description 14px in the subtle text
-   color, primary action (48px button) below with generous gaps. */
+/* Figma Empty state uses 32px after artwork, 16px between text blocks,
+   and 24px before actions. */
 .emptyState {
   display: flex;
   flex-direction: column;
   align-items: center;
   justify-content: center;
   text-align: center;
-  gap: 12px;
   padding: 32px 16px;
   box-sizing: border-box;
 }
@@ -17,11 +15,10 @@
   align-items: center;
   justify-content: center;
   color: var(--sep-color-neutral-400, #7a869a);
-  margin-bottom: 12px;
 }
 .emptyState-illustration img,
 .emptyState-illustration svg {
-  max-width: 240px;
+  max-width: 100%;
   height: auto;
 }
 .emptyState-title {
@@ -37,12 +34,23 @@
   font-weight: 400;
   line-height: 20px;
   color: var(--sep-color-text-subtle, #344663);
-  max-width: 420px;
+  max-inline-size: 320px;
+}
+.emptyState-title + .emptyState-description {
+  margin-block-start: 16px;
+}
+.emptyState-title + .emptyState-action,
+.emptyState-description + .emptyState-action {
+  margin-block-start: 24px;
+}
+.emptyState-illustration + .emptyState-title,
+.emptyState-illustration + .emptyState-description,
+.emptyState-illustration + .emptyState-action {
+  margin-block-start: 32px;
 }
 .emptyState-action {
-  margin-top: 24px;
   display: flex;
-  gap: 8px;
+  gap: 4px;
   flex-wrap: wrap;
   justify-content: center;
 }

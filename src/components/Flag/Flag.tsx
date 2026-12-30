@@ -1,14 +1,20 @@
 import React from "react";
 import "./style.css";
-import Info from "./../../images/info.svg";
-import Success from "./../../images/success.svg";
-import Error from "./../../images/error.svg";
-import Warning from "./../../images/warning.svg";
+import Info from "../../images/figma-icons/flag/flag-info.svg";
+import Success from "../../images/figma-icons/flag/flag-success.svg";
+import Error from "../../images/figma-icons/flag/flag-error.svg";
+import Warning from "../../images/figma-icons/flag/flag-warning.svg";
+import Close from "../../images/figma-icons/flag/flag-close.svg";
+import CloseWarning from "../../images/figma-icons/flag/flag-close-warning.svg";
 
 export type FlagKind = "info" | "success" | "warning" | "error";
 
 export type FlagPropsType = {
   kind?: FlagKind;
+  /** Omit for the variant icon, pass null to hide it, or pass custom artwork. */
+  icon?: React.ReactNode;
+  /** Replaces or hides the dismiss artwork without removing the button. */
+  closeIcon?: React.ReactNode;
   title?: React.ReactNode;
   description?: React.ReactNode;
   /** Action node rendered at the logical end. */
@@ -35,6 +41,8 @@ const ICONS: Record<FlagKind, string> = {
  */
 const Flag: React.FC<FlagPropsType> = ({
   kind = "info",
+  icon,
+  closeIcon,
   title,
   description,
   action,
@@ -66,7 +74,11 @@ const Flag: React.FC<FlagPropsType> = ({
       aria-live={isError ? "assertive" : "polite"}
       aria-atomic="true"
     >
-      <img className="flag-icon" src={ICONS[kind]} alt="" aria-hidden="true" />
+      {icon !== null && icon !== false ? (
+        <span className="flag-icon" aria-hidden="true">
+          {icon === undefined ? <img src={ICONS[kind]} width={24} height={24} alt="" /> : icon}
+        </span>
+      ) : null}
       <div className="flag-body">
         {title ? <p className="flag-title">{title}</p> : null}
         {description ? <p className="flag-description">{description}</p> : null}
@@ -82,7 +94,13 @@ const Flag: React.FC<FlagPropsType> = ({
             onClose?.();
           }}
         >
-          <span aria-hidden="true">×</span>
+          {closeIcon !== null && closeIcon !== false ? (
+            <span aria-hidden="true">
+              {closeIcon === undefined ? (
+                <img src={kind === "warning" ? CloseWarning : Close} width={16} height={16} alt="" />
+              ) : closeIcon}
+            </span>
+          ) : null}
         </button>
       ) : null}
     </div>

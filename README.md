@@ -63,6 +63,22 @@ representative components render to HTML with no DOM available.
 
 ---
 
+## Figma icons and component overrides
+
+```tsx
+import { Banner, Checkbox, Icon } from "@parsaaghayi/sep-panel-ui";
+
+<Banner kind="warning" icon={null}>Check your settings.</Banner>;
+<Banner icon={<Icon name="notification-new" />}>New message.</Banner>;
+<Checkbox id="terms" label="Accept" checked onChange={setChecked} checkedIcon={null} />;
+```
+
+- `Icon` defaults to 24px. Use `iconNames` or the Storybook **Icon / Gallery** to browse the catalog. The gallery hides the 11 legacy variant sheets by default; their names and assets still work. The individual variants have their own names.
+- `Banner` and `Flag` accept `icon` and `closeIcon`. Omit them to keep the default; pass `null` to hide the artwork or a React node to replace it. `closeIcon` never removes the button; `closable` still controls that. `Banner kind="success"` retains its existing default because the Figma Banner set has no matching success variant.
+- `Checkbox` accepts `checkedIcon` and `indeterminateIcon` with the same override behavior. Hiding a mark does not change the checkbox state.
+- `Avatar` accepts `fallbackIcon` and `statusIcon`. `picUrl` and `initials` still take precedence over the fallback. `status="away"` uses the design’s Focus artwork; `statusColor` still controls a custom badge background.
+- `Breadcrumb` keeps its optional per-item `icon` and `iconBackground` and adds `trailingIcon`. `EmptyState` still accepts the illustration and actions as React nodes; see its **Figma Variants** story for the five reference layouts.
+
 ## Calendar Pickers
 
 ### DatePicker

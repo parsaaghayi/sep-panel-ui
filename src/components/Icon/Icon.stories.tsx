@@ -26,11 +26,14 @@ type Story = StoryObj<typeof meta>;
 
 function IconGallery() {
   const [query, setQuery] = useState("");
+  const [showComposite, setShowComposite] = useState(false);
   const term = query.trim().toLowerCase();
   const sections = catalog.sections.map(({ name, icons }) => ({
     name,
-    icons: icons.filter((icon) =>
-      `${name} ${icon.name} ${icon.label} ${icon.nodeId}`.toLowerCase().includes(term),
+    icons: icons.filter(
+      (icon) =>
+        (showComposite || !("composite" in icon && icon.composite)) &&
+        `${name} ${icon.name} ${icon.label} ${icon.nodeId}`.toLowerCase().includes(term),
     ),
   }));
   const count = sections.reduce((total, section) => total + section.icons.length, 0);
@@ -41,6 +44,14 @@ function IconGallery() {
       <label style={{ display: "grid", maxWidth: "24rem", gap: 4 }}>
         Search by name, group, or Figma node ID
         <input type="search" value={query} onChange={(event) => setQuery(event.target.value)} />
+      </label>
+      <label>
+        <input
+          type="checkbox"
+          checked={showComposite}
+          onChange={(event) => setShowComposite(event.target.checked)}
+        />{" "}
+        Include legacy icon sheets
       </label>
       <p role="status">
         {count} {count === 1 ? "asset" : "assets"}

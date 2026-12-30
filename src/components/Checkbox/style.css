@@ -37,28 +37,17 @@
   position: relative;
   z-index: 1;
 }
-.checkbox-check {
-  display: none;
-  width: 10px;
-  height: 8px;
+.checkbox-mark,
+.checkbox-mark-active {
   flex: none;
-}
-.checkbox-dash {
-  display: none;
-  width: 8px;
-  height: 2px;
-  border-radius: 1px;
-  background: currentColor;
-  flex: none;
-}
-.checkbox-input:checked ~ .checkbox-square .checkbox-check {
   display: block;
 }
-.checkbox-input.indeterminate ~ .checkbox-square .checkbox-dash {
-  display: block;
-}
-.checkbox-input.indeterminate ~ .checkbox-square .checkbox-check {
+.checkbox-mark-active,
+.checkbox-input:not(:disabled):active ~ .checkbox-square .checkbox-mark {
   display: none;
+}
+.checkbox-input:not(:disabled):active ~ .checkbox-square .checkbox-mark-active {
+  display: block;
 }
 /* Invalid: red border; checked/indeterminate keep the blue fill inside. */
 .checkbox-input.invalid ~ .checkbox-square {

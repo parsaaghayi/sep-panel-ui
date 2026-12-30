@@ -9,6 +9,23 @@ fixes or internal refactors as patch releases.
 
 ## [Unreleased]
 
+## [0.31.0] - 2026-12-30
+
+### Added
+
+- 28 separate Figma variants from 11 Global Icons sheets, plus 36 source assets
+  for Banner, Breadcrumb, Checkbox, Flag, and Avatar. Legacy sheets remain
+  available under their existing names and can be shown in Storybook.
+- Optional icon overrides for Banner and Flag (including dismiss artwork),
+  Checkbox marks, Avatar fallback and presence, and the trailing Breadcrumb slot.
+
+### Fixed
+
+- Replaced stand-in artwork with verified Figma exports in the audited slots.
+  Banner success keeps its legacy default because the Figma set does not include it.
+- Matched EmptyState spacing and added Storybook examples for the five reference
+  layouts, including the two-button, link, and no-action variants.
+
 ## [0.30.0] - 2026-12-30
 
 ### Added

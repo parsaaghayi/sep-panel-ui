@@ -1,8 +1,4 @@
-/* Figma (Banner), measured on canvas: solid full-width bar, square
-   corners, single-line height 52 (14 padding + 24 line + 14), content
-   group (Ø16 icon disc + text, 8 gap) centred both axes. The icon disc
-   uses the text color; its person glyph is knocked out in the bar color.
-   Kinds: info slate, success green, warning amber (dark text), error red. */
+/* Figma Banner uses a 24px icon frame with an 8px gap to the message. */
 .banner {
   --banner-bg: var(--sep-color-text-secondary, #42526e);
   --banner-fg: var(--sep-color-text-inverse, #fff);
@@ -37,14 +33,16 @@
   display: flex;
   align-items: center;
   justify-content: center;
+  flex: 0 0 auto;
+}
+.banner-icon-legacy {
   width: 16px;
   height: 16px;
   border-radius: 50%;
   background: var(--banner-fg);
   color: var(--banner-bg);
-  flex: 0 0 auto;
 }
-.banner-icon svg {
+.banner-icon-legacy svg {
   width: 62%;
   height: 62%;
   display: block;

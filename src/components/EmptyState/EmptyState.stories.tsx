@@ -58,6 +58,29 @@ export const FigmaArtwork: Story = {
   ),
 };
 
+export const FigmaVariants: Story = {
+  render: () => (
+    <div style={{ display: "grid", gap: "24px" }}>
+      {([
+        ["Primary", artwork[0], <Button label="عنوان" colorType="primary" />],
+        ["Primary & Default", artwork[1], <><Button label="عنوان" colorType="primary" /><Button label="عنوان" colorType="base" /></>],
+        ["Link", artwork[2], <Button label="عنوان" colorType="link" />],
+        ["Type4", artwork[3], <Button label="عنوان" colorType="primary" />],
+        ["Type5", artwork[4], null],
+      ] as const).map(([name, image, action]) => (
+        <section key={name} aria-label={name} style={{ inlineSize: "min(100%, 800px)", minBlockSize: "600px", display: "grid", placeItems: "center", border: "1px solid var(--sep-color-border, #dfe1e6)" }}>
+          <EmptyState
+            illustration={renderArtwork(image)}
+            title="عنوان وضعیت خالی"
+            description="اینجا هنوز آیتمی وجود ندارد. برای شروع یک آیتم جدید ایجاد کنید."
+            action={action}
+          />
+        </section>
+      ))}
+    </div>
+  ),
+};
+
 export const TextOnly: Story = {
   args: {
     title: "نتیجه‌ای یافت نشد",

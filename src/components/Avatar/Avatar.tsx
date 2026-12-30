@@ -2,6 +2,7 @@ import React from "react";
 import "./style.css";
 
 import avatar from "./../../images/avatar.svg";
+import { figmaIcons } from "../Icon/icons";
 
 export type AvatarSizeType = "xs" | "sm" | "md" | "lg" | "xl";
 
@@ -20,6 +21,10 @@ export type AvatarPropsType = {
   /** Presence/status dot appearance (custom color via `statusColor`). */
   status?: "online" | "busy" | "away" | "offline";
   statusColor?: string;
+  /** Replaces or hides the default image when neither picUrl nor initials is supplied. */
+  fallbackIcon?: React.ReactNode;
+  /** Replaces or hides the status badge without changing the avatar content. */
+  statusIcon?: React.ReactNode;
 };
 
 const STATUS_CLASS: Record<NonNullable<AvatarPropsType["status"]>, string> = {
@@ -29,16 +34,16 @@ const STATUS_CLASS: Record<NonNullable<AvatarPropsType["status"]>, string> = {
   offline: "avatar-status-offline",
 };
 
-/**
- * Figma presence disc glyph: a person silhouette inside the colored disc
- * at the avatar's top-right (white on saturated discs, dark on offline).
- */
-const StatusGlyph = () => (
-  <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" focusable="false">
-    <circle cx="12" cy="8" r="4" />
-    <path d="M12 13c-4 0-7 2.4-7 6v1.5h14V19c0-3.6-3-6-7-6Z" />
-  </svg>
-);
+const PRESENCE_SIZE = {
+  xs: ["-24", 12],
+  sm: ["-32", 14],
+  md: ["", 15],
+  lg: ["-96", 18],
+  xl: ["-96", 20],
+} as const;
+
+const PRESENCE_STATE = { online: "online", busy: "busy", away: "focus", offline: "offline" } as const;
+const PRESENCE_MARK = { online: 0, busy: 7, away: 11, offline: 6 } as const;
 
 const Avatar: React.FC<AvatarPropsType> = ({
   picUrl,
@@ -48,10 +53,16 @@ const Avatar: React.FC<AvatarPropsType> = ({
   alt,
   status,
   statusColor,
+  fallbackIcon,
+  statusIcon,
 }) => {
   const showImage = Boolean(picUrl);
   const fallbackInitials = initials?.trim().slice(0, 2).toUpperCase();
   const hasAccessibleName = Boolean(alt);
+  const [presenceSuffix, presenceSize] = PRESENCE_SIZE[size];
+  const showExactPresence = statusIcon === undefined && !statusColor;
+  const presenceName = status ? `avatar-presence-${PRESENCE_STATE[status]}${presenceSuffix}` as const : undefined;
+  const markName = status && status !== "online" ? `avatar-presence-${PRESENCE_STATE[status]}-mark` as const : undefined;
 
   return (
     <span
@@ -76,16 +87,20 @@ const Avatar: React.FC<AvatarPropsType> = ({
           <span className="avatar-initials" aria-hidden="true">
             {fallbackInitials}
           </span>
-        ) : (
+        ) : fallbackIcon === undefined ? (
           <img className="avatar-defaultImage" src={avatar} alt="" aria-hidden="true" />
-        ))}
-      {status ? (
+        ) : fallbackIcon)}
+      {status && statusIcon !== null && statusIcon !== false ? (
         <span
-          className={`avatar-status ${STATUS_CLASS[status]}`}
+          className={`avatar-status ${STATUS_CLASS[status]}${showExactPresence ? " avatar-status-exact" : ""}`}
           style={statusColor ? { backgroundColor: statusColor } : undefined}
           aria-hidden="true"
         >
-          <StatusGlyph />
+          {showExactPresence && presenceName ? (
+            <img src={figmaIcons[presenceName]} width={presenceSize} height={presenceSize} alt="" />
+          ) : statusIcon === undefined && markName ? (
+            <img src={figmaIcons[markName]} width={PRESENCE_MARK[status]} height={PRESENCE_MARK[status]} alt="" />
+          ) : statusIcon}
         </span>
       ) : null}
     </span>

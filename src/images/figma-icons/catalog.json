@@ -2334,7 +2334,8 @@
           "width": 40,
           "height": 72,
           "file": "global/eye.svg",
-          "sha256": "7ab82f2d6b08ef2de5c92fc026fcff29b7c3c7c4ba19d3a07376130e2e446e94"
+          "sha256": "7ab82f2d6b08ef2de5c92fc026fcff29b7c3c7c4ba19d3a07376130e2e446e94",
+          "composite": true
         },
         {
           "name": "checkbox-443-735",
@@ -2345,7 +2346,8 @@
           "width": 40,
           "height": 104,
           "file": "global/checkbox-443-735.svg",
-          "sha256": "91e218df50e62f3eba76764692833f7907aa4d1ad5ba91e78119471f9005ec67"
+          "sha256": "91e218df50e62f3eba76764692833f7907aa4d1ad5ba91e78119471f9005ec67",
+          "composite": true
         },
         {
           "name": "radio-button",
@@ -2356,7 +2358,8 @@
           "width": 40,
           "height": 72,
           "file": "global/radio-button.svg",
-          "sha256": "018f791a7cdc65b87d6fe1d87f22be3078078221312b90cbfc089968bfdc8da6"
+          "sha256": "018f791a7cdc65b87d6fe1d87f22be3078078221312b90cbfc089968bfdc8da6",
+          "composite": true
         },
         {
           "name": "notification",
@@ -2367,7 +2370,8 @@
           "width": 40,
           "height": 72,
           "file": "global/notification.svg",
-          "sha256": "f78231ae1c357effa98fb02774c096dde24b12518937a95659ea0cfdf48692b6"
+          "sha256": "f78231ae1c357effa98fb02774c096dde24b12518937a95659ea0cfdf48692b6",
+          "composite": true
         },
         {
           "name": "arrow",
@@ -2378,7 +2382,8 @@
           "width": 40,
           "height": 136,
           "file": "global/arrow.svg",
-          "sha256": "50899af836a6220341f638a2ea13d8d1e6a7f9a5e782b86a2b785f7d57f8e469"
+          "sha256": "50899af836a6220341f638a2ea13d8d1e6a7f9a5e782b86a2b785f7d57f8e469",
+          "composite": true
         },
         {
           "name": "star",
@@ -2389,7 +2394,8 @@
           "width": 40,
           "height": 72,
           "file": "global/star.svg",
-          "sha256": "46e9356955113bb3b3fb3fa365f6e96b7ec4eacb634194411f16f710c8f3e3b1"
+          "sha256": "46e9356955113bb3b3fb3fa365f6e96b7ec4eacb634194411f16f710c8f3e3b1",
+          "composite": true
         },
         {
           "name": "cross-443-769",
@@ -2400,7 +2406,8 @@
           "width": 40,
           "height": 136,
           "file": "global/cross-443-769.svg",
-          "sha256": "fe90677ecbaaff3b48ecde5aa73a6e5190f7b5156815c40d88817781392d6c9d"
+          "sha256": "fe90677ecbaaff3b48ecde5aa73a6e5190f7b5156815c40d88817781392d6c9d",
+          "composite": true
         },
         {
           "name": "social-icons",
@@ -2411,7 +2418,8 @@
           "width": 40,
           "height": 104,
           "file": "global/social-icons.svg",
-          "sha256": "ccca8e99e75cc6d6d5a3a86ddc545056dac49ce0ea34e9895cf187a72f058ea3"
+          "sha256": "ccca8e99e75cc6d6d5a3a86ddc545056dac49ce0ea34e9895cf187a72f058ea3",
+          "composite": true
         },
         {
           "name": "heart",
@@ -2422,7 +2430,8 @@
           "width": 40,
           "height": 72,
           "file": "global/heart.svg",
-          "sha256": "11ffb868bfffc0c15f112189cafec8cf3c6175cb877945ed433a294f5dcc86a6"
+          "sha256": "11ffb868bfffc0c15f112189cafec8cf3c6175cb877945ed433a294f5dcc86a6",
+          "composite": true
         },
         {
           "name": "bookmark",
@@ -2433,7 +2442,8 @@
           "width": 40,
           "height": 72,
           "file": "global/bookmark.svg",
-          "sha256": "d455b81bf92b8b083ec6774f781f3c48383dc26116c0cdd14912e92e2f68c9ee"
+          "sha256": "d455b81bf92b8b083ec6774f781f3c48383dc26116c0cdd14912e92e2f68c9ee",
+          "composite": true
         },
         {
           "name": "plus-minus",
@@ -2444,7 +2454,8 @@
           "width": 40,
           "height": 72,
           "file": "global/plus-minus.svg",
-          "sha256": "1ff3fba4fe50d634de51ef941dc96c030871f9052bf3ebc5160bbe654a21bd67"
+          "sha256": "1ff3fba4fe50d634de51ef941dc96c030871f9052bf3ebc5160bbe654a21bd67",
+          "composite": true
         },
         {
           "name": "wallet",
@@ -8150,6 +8161,740 @@
           "height": 211,
           "file": "empty-state/empty-state-code-inspect.svg",
           "sha256": "d08641a5843a1d9ff6cf213098cc16e0c50446eb3ab2d30577c3cfcfc4909f23"
+        }
+      ]
+    },
+    {
+      "name": "Global Icons / individual variants",
+      "icons": [
+        {
+          "name": "eye-show",
+          "label": "Eye / State=Show",
+          "pageId": "2-33",
+          "nodeId": "443:727",
+          "exportName": "State=Show.svg",
+          "width": 24,
+          "height": 24,
+          "file": "variants/eye-show.svg",
+          "sha256": "e771bc213aeb00354e543459ff96d0219135251625ca5f9b01a856cdc7fc6697"
+        },
+        {
+          "name": "eye-hide",
+          "label": "Eye / State=Hide",
+          "pageId": "2-33",
+          "nodeId": "443:733",
+          "exportName": "State=Hide.svg",
+          "width": 24,
+          "height": 24,
+          "file": "variants/eye-hide.svg",
+          "sha256": "22a386a0ac76184aac2a4e11f2c9a46ba968520a537e717e548fa5f8a743b896"
+        },
+        {
+          "name": "checkbox-checked",
+          "label": "Checkbox / State=Checked",
+          "pageId": "2-33",
+          "nodeId": "443:736",
+          "exportName": "State=Checked.svg",
+          "width": 24,
+          "height": 24,
+          "file": "variants/checkbox-checked.svg",
+          "sha256": "cc0749475f0bf6c1d40d76d4b401c18e31b48c1314cb124e2eeca7ee7b349196"
+        },
+        {
+          "name": "checkbox-unchecked",
+          "label": "Checkbox / State=Unckecked",
+          "pageId": "2-33",
+          "nodeId": "443:738",
+          "exportName": "State=Unckecked.svg",
+          "width": 24,
+          "height": 24,
+          "file": "variants/checkbox-unchecked.svg",
+          "sha256": "0f67eddd8f8137c3251b530a181807ee3299d04af51dd2ba18ea0a64fed029bd"
+        },
+        {
+          "name": "checkbox-error",
+          "label": "Checkbox / State=Error",
+          "pageId": "2-33",
+          "nodeId": "443:741",
+          "exportName": "State=Error.svg",
+          "width": 24,
+          "height": 24,
+          "file": "variants/checkbox-error.svg",
+          "sha256": "9fc064295741f196d88a6193ef34ab5854d8a6e2888e236a8c0e4eefafaa35c0"
+        },
+        {
+          "name": "radio-button-unselected",
+          "label": "Radio button / State=Unselected",
+          "pageId": "2-33",
+          "nodeId": "443:745",
+          "exportName": "State=Unselected.svg",
+          "width": 24,
+          "height": 24,
+          "file": "variants/radio-button-unselected.svg",
+          "sha256": "7992999aac032105ba5d57f4843a192b4ed3d0440cf6a37b7163840612bdeaea"
+        },
+        {
+          "name": "radio-button-selected",
+          "label": "Radio button / State=Selected",
+          "pageId": "2-33",
+          "nodeId": "443:748",
+          "exportName": "State=Selected.svg",
+          "width": 24,
+          "height": 24,
+          "file": "variants/radio-button-selected.svg",
+          "sha256": "0ec2d052c4e9525f55696b916cfd1117bd8a056bd877a5c4cc375812d9e147ff"
+        },
+        {
+          "name": "notification-read",
+          "label": "Notification / State=Readen",
+          "pageId": "2-33",
+          "nodeId": "443:751",
+          "exportName": "State=Readen.svg",
+          "width": 24,
+          "height": 24,
+          "file": "variants/notification-read.svg",
+          "sha256": "10a49021e1898f9a925b349e6c5d67049341e1476dd54e28befc26151302f4d1"
+        },
+        {
+          "name": "notification-new",
+          "label": "Notification / State=New",
+          "pageId": "2-33",
+          "nodeId": "443:753",
+          "exportName": "State=New.svg",
+          "width": 24,
+          "height": 24,
+          "file": "variants/notification-new.svg",
+          "sha256": "6bc63dad85d9cf173f01ec214d23e5954c7472a36ea781d6fcacda327ab3c369"
+        },
+        {
+          "name": "arrow-up-variant",
+          "label": "Arrow / Toward=Up",
+          "pageId": "2-33",
+          "nodeId": "443:756",
+          "exportName": "Toward=Up.svg",
+          "width": 24,
+          "height": 24,
+          "file": "variants/arrow-up-variant.svg",
+          "sha256": "83beff2dfe9c2d21680da614787689604b38f9d39a851ad25c648d5d19047d3b"
+        },
+        {
+          "name": "arrow-down-variant",
+          "label": "Arrow / Toward=Down",
+          "pageId": "2-33",
+          "nodeId": "443:758",
+          "exportName": "Toward=Down.svg",
+          "width": 24,
+          "height": 24,
+          "file": "variants/arrow-down-variant.svg",
+          "sha256": "a67188399b4a619949d70c6ae6768fc545b17606f184ff705969e98accac6286"
+        },
+        {
+          "name": "arrow-right-variant",
+          "label": "Arrow / Toward=Right",
+          "pageId": "2-33",
+          "nodeId": "443:760",
+          "exportName": "Toward=Right.svg",
+          "width": 24,
+          "height": 24,
+          "file": "variants/arrow-right-variant.svg",
+          "sha256": "83b58b36f19cf7909499d55a8863728ceabe091f3ce9b29da363470af2ddd0b6"
+        },
+        {
+          "name": "arrow-left-variant",
+          "label": "Arrow / Toward=Left",
+          "pageId": "2-33",
+          "nodeId": "443:762",
+          "exportName": "Toward=Left.svg",
+          "width": 24,
+          "height": 24,
+          "file": "variants/arrow-left-variant.svg",
+          "sha256": "7a8ca8181565b7cabc8163306393dd7b6c7127dbb6786b9f7115756edee1df24"
+        },
+        {
+          "name": "star-default",
+          "label": "Star / Property 1=Default",
+          "pageId": "2-33",
+          "nodeId": "443:765",
+          "exportName": "Property 1=Default.svg",
+          "width": 24,
+          "height": 24,
+          "file": "variants/star-default.svg",
+          "sha256": "04c45b28c7b2de0f64a61cbc56f87c0a1f18782a60856a97340e1a86414bbc01"
+        },
+        {
+          "name": "star-alternate",
+          "label": "Star / Property 1=Variant2",
+          "pageId": "2-33",
+          "nodeId": "443:767",
+          "exportName": "Property 1=Variant2.svg",
+          "width": 24,
+          "height": 24,
+          "file": "variants/star-alternate.svg",
+          "sha256": "b0ebd4ff013d7e53184762b3340200b4549248a7ce8b94564ac6f3fb86603b00"
+        },
+        {
+          "name": "cross-red",
+          "label": "Cross / Color family=Red",
+          "pageId": "2-33",
+          "nodeId": "443:770",
+          "exportName": "Color family=Red.svg",
+          "width": 24,
+          "height": 24,
+          "file": "variants/cross-red.svg",
+          "sha256": "026d70bb597e5e0c434c91b4a4329ecc9984eed6161ea0fde11f6e85cb714503"
+        },
+        {
+          "name": "cross-black-and-white",
+          "label": "Cross / Color family=Black and white",
+          "pageId": "2-33",
+          "nodeId": "443:773",
+          "exportName": "Color family=Black and white.svg",
+          "width": 24,
+          "height": 24,
+          "file": "variants/cross-black-and-white.svg",
+          "sha256": "4d62d4282a93af672141adf299906dfcb3e55f2804ceb868d5fb858d7e07c632"
+        },
+        {
+          "name": "cross-blue",
+          "label": "Cross / Color family=Blue",
+          "pageId": "2-33",
+          "nodeId": "443:776",
+          "exportName": "Color family=Blue.svg",
+          "width": 24,
+          "height": 24,
+          "file": "variants/cross-blue.svg",
+          "sha256": "5c734babf38114b32346b1a3623796df818d86e84c138fa391ccffb09a2b6b30"
+        },
+        {
+          "name": "cross-big-black",
+          "label": "Cross / Color family=Big - Black",
+          "pageId": "2-33",
+          "nodeId": "443:779",
+          "exportName": "Color family=Big - Black.svg",
+          "width": 24,
+          "height": 24,
+          "file": "variants/cross-big-black.svg",
+          "sha256": "8ff496214a88d778d7c9443c81a8f5387e70242ef49b71fe5a7e209f1c6ddad4"
+        },
+        {
+          "name": "social-icons-instagram",
+          "label": "Social icons / Name=Instagram",
+          "pageId": "2-33",
+          "nodeId": "443:782",
+          "exportName": "Name=Instagram.svg",
+          "width": 24,
+          "height": 24,
+          "file": "variants/social-icons-instagram.svg",
+          "sha256": "c61dcfcb4e2e5e730eca8d7ca0722e8f5f397f71278d80f73c5dd6e6159431ef"
+        },
+        {
+          "name": "social-icons-telegram",
+          "label": "Social icons / Name=Telegram",
+          "pageId": "2-33",
+          "nodeId": "443:787",
+          "exportName": "Name=Telegram.svg",
+          "width": 24,
+          "height": 24,
+          "file": "variants/social-icons-telegram.svg",
+          "sha256": "ab7aecfae06bcd4285e16cedb979b02c34fb979e640e5b37d08d6c442e2d2c1c"
+        },
+        {
+          "name": "social-icons-whatsapp",
+          "label": "Social icons / Name=WhatsApp",
+          "pageId": "2-33",
+          "nodeId": "443:792",
+          "exportName": "Name=WhatsApp.svg",
+          "width": 24,
+          "height": 24,
+          "file": "variants/social-icons-whatsapp.svg",
+          "sha256": "6d69d45f30c9e29ee089f9d7ac4d6c451832b056b134632170a51ea34f9e92b1"
+        },
+        {
+          "name": "heart-default",
+          "label": "Heart / Property 1=Default",
+          "pageId": "2-33",
+          "nodeId": "443:797",
+          "exportName": "Property 1=Default-1.svg",
+          "width": 24,
+          "height": 24,
+          "file": "variants/heart-default.svg",
+          "sha256": "dab7c496aed4db770ffe454087e4508f19ed352e0225bfeaaf60a0f0efe7cce7"
+        },
+        {
+          "name": "heart-alternate",
+          "label": "Heart / Property 1=Variant2",
+          "pageId": "2-33",
+          "nodeId": "443:799",
+          "exportName": "Property 1=Variant2-1.svg",
+          "width": 24,
+          "height": 24,
+          "file": "variants/heart-alternate.svg",
+          "sha256": "77389e5ec7aea694020016d27f727772f4c001ec74e87c7512acb8f75bc56eff"
+        },
+        {
+          "name": "bookmark-default",
+          "label": "Bookmark / Property 1=Default",
+          "pageId": "2-33",
+          "nodeId": "443:804",
+          "exportName": "Property 1=Default-2.svg",
+          "width": 24,
+          "height": 24,
+          "file": "variants/bookmark-default.svg",
+          "sha256": "335dea1eb23f578dd8a6ce8aefa1bb0fa97738e590a220ea9459d9879da91392"
+        },
+        {
+          "name": "bookmark-alternate",
+          "label": "Bookmark / Property 1=Variant2",
+          "pageId": "2-33",
+          "nodeId": "443:808",
+          "exportName": "Property 1=Variant2-2.svg",
+          "width": 24,
+          "height": 24,
+          "file": "variants/bookmark-alternate.svg",
+          "sha256": "ba1bf2c01cb80ce40b209dfdb0d27fd2f24a4bab3996a51567d5553267f2fff3"
+        },
+        {
+          "name": "plus-minus-plus",
+          "label": "Plus minus / type=plus",
+          "pageId": "2-33",
+          "nodeId": "443:813",
+          "exportName": "type=plus.svg",
+          "width": 24,
+          "height": 24,
+          "file": "variants/plus-minus-plus.svg",
+          "sha256": "8aeac9ba99911aa7bd6ce9f90be812904eb8bb88e806a1b2aa54cc81764b9a6c"
+        },
+        {
+          "name": "plus-minus-minus",
+          "label": "Plus minus / type=minus",
+          "pageId": "2-33",
+          "nodeId": "443:815",
+          "exportName": "type=minus.svg",
+          "width": 24,
+          "height": 24,
+          "file": "variants/plus-minus-minus.svg",
+          "sha256": "8df0ddc69f88df45ee6c04b1fc7dca755af18a0ac0a42c3cd4b5aece544d3a95"
+        }
+      ]
+    },
+    {
+      "name": "Banner / instance icons",
+      "icons": [
+        {
+          "name": "banner-info",
+          "label": "info",
+          "pageId": "19-1477",
+          "nodeId": "19:1529",
+          "exportName": "info.svg",
+          "width": 24,
+          "height": 24,
+          "file": "banner/banner-info.svg",
+          "sha256": "c955ed6ffba2fa6dd6e126fc1be0ae3dbb8ace32f971400c63ef79f05b5a44eb"
+        },
+        {
+          "name": "banner-warning",
+          "label": "warning",
+          "pageId": "19-1477",
+          "nodeId": "19:1523",
+          "exportName": "warning.svg",
+          "width": 24,
+          "height": 24,
+          "file": "banner/banner-warning.svg",
+          "sha256": "8cefb0a347a0255c56a0ca2adee091f1035e347de9a17a17a89827ba85b356fe"
+        },
+        {
+          "name": "banner-error",
+          "label": "error",
+          "pageId": "19-1477",
+          "nodeId": "19:1534",
+          "exportName": "error.svg",
+          "width": 24,
+          "height": 24,
+          "file": "banner/banner-error.svg",
+          "sha256": "1859c70ef0d029f77b9c216d9f0b194e55ffaa61e3a57f5473f101e410833c65"
+        }
+      ]
+    },
+    {
+      "name": "Breadcrumb / instance icons",
+      "icons": [
+        {
+          "name": "breadcrumb-task",
+          "label": "task",
+          "pageId": "21-2529",
+          "nodeId": "2727:16",
+          "exportName": "task.svg",
+          "width": 16,
+          "height": 16,
+          "file": "breadcrumb/breadcrumb-task.svg",
+          "sha256": "a3172f47cf7e5aaaf8692d7673b43ed48a97322658779bc78e36afe87a7a4cb5"
+        },
+        {
+          "name": "breadcrumb-bug",
+          "label": "bug",
+          "pageId": "21-2529",
+          "nodeId": "2727:19",
+          "exportName": "bug.svg",
+          "width": 16,
+          "height": 16,
+          "file": "breadcrumb/breadcrumb-bug.svg",
+          "sha256": "ba02a8c4242cfb510ff9fc228d5bb65d5cb51a8213a66fa19315b2a19aee190e"
+        }
+      ]
+    },
+    {
+      "name": "Checkbox / state marks",
+      "icons": [
+        {
+          "name": "checkbox-check",
+          "label": "Mark / check",
+          "pageId": "132-7515",
+          "nodeId": "293:22040",
+          "exportName": "Mark.svg",
+          "width": 9,
+          "height": 7,
+          "file": "checkbox/checkbox-check.svg",
+          "sha256": "c2f9832d6dd6a413046d2044e7fdfb02fe99df7de639f1cce183714f13b9b9c8"
+        },
+        {
+          "name": "checkbox-dash",
+          "label": "Mark / dash",
+          "pageId": "132-7515",
+          "nodeId": "293:22086",
+          "exportName": "Mark-1.svg",
+          "width": 8,
+          "height": 2,
+          "file": "checkbox/checkbox-dash.svg",
+          "sha256": "842fac5476da1a63b1d62f2a572642c1bf05a53ed26d854357c75c167419f692"
+        },
+        {
+          "name": "checkbox-check-disabled",
+          "label": "Mark / check-disabled",
+          "pageId": "132-7515",
+          "nodeId": "293:22100",
+          "exportName": "Mark-2.svg",
+          "width": 9,
+          "height": 7,
+          "file": "checkbox/checkbox-check-disabled.svg",
+          "sha256": "08916046a5b6c31d4efbe7f119fd94746f8d4b3b9c0fc8aceef8ab0b4d4ad00a"
+        },
+        {
+          "name": "checkbox-check-active",
+          "label": "Mark / check-active",
+          "pageId": "132-7515",
+          "nodeId": "293:22068",
+          "exportName": "Mark.svg",
+          "width": 9,
+          "height": 7,
+          "file": "checkbox/checkbox-check-active.svg",
+          "sha256": "5cacfa12b500404aa048026532b6c60af32bc0618afddc331d64905e2d0382f0"
+        },
+        {
+          "name": "checkbox-dash-active",
+          "label": "Mark / dash-active",
+          "pageId": "132-7515",
+          "nodeId": "293:22073",
+          "exportName": "Mark-1.svg",
+          "width": 8,
+          "height": 2,
+          "file": "checkbox/checkbox-dash-active.svg",
+          "sha256": "31979ef919def516b1d916038dde98307248d442a2a253cc011c7cb716772c07"
+        },
+        {
+          "name": "checkbox-dash-disabled",
+          "label": "Mark / dash-disabled",
+          "pageId": "132-7515",
+          "nodeId": "293:22105",
+          "exportName": "Mark-2.svg",
+          "width": 8,
+          "height": 2,
+          "file": "checkbox/checkbox-dash-disabled.svg",
+          "sha256": "2ce8909c105a8840af6218b00d7ff2659fa2611db87546dd980192c13e533e0d"
+        }
+      ]
+    },
+    {
+      "name": "Flag / instance icons",
+      "icons": [
+        {
+          "name": "flag-info",
+          "label": "Info / Icon",
+          "pageId": "183-8308",
+          "nodeId": "183:8678",
+          "exportName": "Icon-3.svg",
+          "width": 24,
+          "height": 24,
+          "file": "flag/flag-info.svg",
+          "sha256": "326d1d9cceb470e8c04380317aeac0cac085d46232e85d0edcf4f7bf8584cc0d"
+        },
+        {
+          "name": "flag-error",
+          "label": "Error / Icon",
+          "pageId": "183-8308",
+          "nodeId": "183:8658",
+          "exportName": "Icon-2.svg",
+          "width": 24,
+          "height": 24,
+          "file": "flag/flag-error.svg",
+          "sha256": "cb21b042e4b55d6c64933bb714fbe5bbcf815f606dcb599fb483f39deb0478ae"
+        },
+        {
+          "name": "flag-warning",
+          "label": "Warning / Icon",
+          "pageId": "183-8308",
+          "nodeId": "183:8638",
+          "exportName": "Icon-1.svg",
+          "width": 24,
+          "height": 24,
+          "file": "flag/flag-warning.svg",
+          "sha256": "13be303f8e1b25313b868f08ae9917adf928d7317b35c64a4f18e5af93892f49"
+        },
+        {
+          "name": "flag-success",
+          "label": "Success / Icon",
+          "pageId": "183-8308",
+          "nodeId": "183:8600",
+          "exportName": "Icon.svg",
+          "width": 24,
+          "height": 24,
+          "file": "flag/flag-success.svg",
+          "sha256": "8444d3efcf939336c5812fc54269ccdac20d6c1d57ad6d23b93318205d7b2d83"
+        },
+        {
+          "name": "flag-close",
+          "label": "Info / Cross",
+          "pageId": "183-8308",
+          "nodeId": "183:8688",
+          "exportName": "Cross.svg",
+          "width": 16,
+          "height": 16,
+          "file": "flag/flag-close.svg",
+          "sha256": "1fd383a7d631d3e1b7b9dbfcefc886a18fa36a1dd4b98a32eb8ebbbf96e16a2a"
+        },
+        {
+          "name": "flag-close-warning",
+          "label": "Warning / Cross",
+          "pageId": "183-8308",
+          "nodeId": "183:8648",
+          "exportName": "Cross.svg",
+          "width": 16,
+          "height": 16,
+          "file": "flag/flag-close-warning.svg",
+          "sha256": "1ac380f0dad42d6e0329d3d58d79de3fac57974d66b00ba7ee3fdf71eaafdc8a"
+        }
+      ]
+    },
+    {
+      "name": "Avatar / presence",
+      "icons": [
+        {
+          "name": "avatar-presence-online",
+          "label": "Online / Presence",
+          "pageId": "16-536",
+          "nodeId": "16:575",
+          "exportName": "Presence.svg",
+          "width": 15,
+          "height": 15,
+          "file": "avatar/avatar-presence-online.svg",
+          "sha256": "a0014713d2b00bc7e1dc6df258f24f4e9fef60ccfafb8cb7f24938c9b9e5cd52"
+        },
+        {
+          "name": "avatar-presence-busy",
+          "label": "Busy / Presence",
+          "pageId": "16-536",
+          "nodeId": "16:577",
+          "exportName": "Presence-1.svg",
+          "width": 15,
+          "height": 15,
+          "file": "avatar/avatar-presence-busy.svg",
+          "sha256": "dcefcf1515e92dfdc81e255976b896a428a61e92fce48fe8e89bda445facf376"
+        },
+        {
+          "name": "avatar-presence-focus",
+          "label": "Focus / Presence",
+          "pageId": "16-536",
+          "nodeId": "16:580",
+          "exportName": "Presence-2.svg",
+          "width": 15,
+          "height": 15,
+          "file": "avatar/avatar-presence-focus.svg",
+          "sha256": "adcda65cebeafb3b8d5f11ad8ef5e086bf093e15ee5a4acd9a0a64be25a12410"
+        },
+        {
+          "name": "avatar-presence-offline",
+          "label": "Offline / Presence",
+          "pageId": "16-536",
+          "nodeId": "16:583",
+          "exportName": "Presence-3.svg",
+          "width": 15,
+          "height": 15,
+          "file": "avatar/avatar-presence-offline.svg",
+          "sha256": "b0b426cb50129362f113b4cf2a359c66d124cd6db4606fe3b928647fb4871cf1"
+        },
+        {
+          "name": "avatar-presence-busy-mark",
+          "label": "Busy / Vector",
+          "pageId": "16-536",
+          "nodeId": "16:578",
+          "exportName": "Vector.svg",
+          "width": 7,
+          "height": 7,
+          "file": "avatar/avatar-presence-busy-mark.svg",
+          "sha256": "4729b02ac293269aa98887a7a09a64389e9f5e32738235631225624572a634d0"
+        },
+        {
+          "name": "avatar-presence-focus-mark",
+          "label": "Focus / Vector",
+          "pageId": "16-536",
+          "nodeId": "16:581",
+          "exportName": "Vector-1.svg",
+          "width": 11,
+          "height": 11,
+          "file": "avatar/avatar-presence-focus-mark.svg",
+          "sha256": "42c563555d205a85697b7f19532c081dacdab84e3182541728d5c5f1939ea2d6"
+        },
+        {
+          "name": "avatar-presence-offline-mark",
+          "label": "Offline / Vector",
+          "pageId": "16-536",
+          "nodeId": "16:584",
+          "exportName": "Vector-2.svg",
+          "width": 6,
+          "height": 6,
+          "file": "avatar/avatar-presence-offline-mark.svg",
+          "sha256": "4ad342e7601530ac7000296e31936c446988e7accd99888d660425323bfefea0"
+        },
+        {
+          "name": "avatar-presence-online-24",
+          "label": "24px / Online / Presence",
+          "pageId": "16-536",
+          "nodeId": "16:597",
+          "exportName": "Presence-4.svg",
+          "width": 12,
+          "height": 12,
+          "file": "avatar/avatar-presence-online-24.svg",
+          "sha256": "f10e09fb573db3d793d4bf47b915a718af7d47955a627fd227d7b94ef81c81aa"
+        },
+        {
+          "name": "avatar-presence-busy-24",
+          "label": "24px / Busy / Presence",
+          "pageId": "16-536",
+          "nodeId": "16:599",
+          "exportName": "Presence-5.svg",
+          "width": 12,
+          "height": 12,
+          "file": "avatar/avatar-presence-busy-24.svg",
+          "sha256": "5951f473176bc5a4fd72c91cb2b1c9c1f77d927bfe3403a1ac871776652e5873"
+        },
+        {
+          "name": "avatar-presence-focus-24",
+          "label": "24px / Focus / Presence",
+          "pageId": "16-536",
+          "nodeId": "16:602",
+          "exportName": "Presence-6.svg",
+          "width": 12,
+          "height": 12,
+          "file": "avatar/avatar-presence-focus-24.svg",
+          "sha256": "f473fbad525167e269fbdda8e21f6281623620016c17f109287915558d43f6d6"
+        },
+        {
+          "name": "avatar-presence-offline-24",
+          "label": "24px / Offline / Presence",
+          "pageId": "16-536",
+          "nodeId": "16:605",
+          "exportName": "Presence-7.svg",
+          "width": 12,
+          "height": 12,
+          "file": "avatar/avatar-presence-offline-24.svg",
+          "sha256": "12ec406df040ed35fedc0d7ba05a37de13cf7d1b6f1f64f000f62215436e85db"
+        },
+        {
+          "name": "avatar-presence-online-32",
+          "label": "32px / Online / Presence",
+          "pageId": "16-536",
+          "nodeId": "16:586",
+          "exportName": "Presence.svg",
+          "width": 14,
+          "height": 14,
+          "file": "avatar/avatar-presence-online-32.svg",
+          "sha256": "d457d40971aba0771d2a11a6caed6f6bed12638eefbf72c03c44a7e59ff5d49d"
+        },
+        {
+          "name": "avatar-presence-busy-32",
+          "label": "32px / Busy / Presence",
+          "pageId": "16-536",
+          "nodeId": "16:588",
+          "exportName": "Presence-1.svg",
+          "width": 14,
+          "height": 14,
+          "file": "avatar/avatar-presence-busy-32.svg",
+          "sha256": "31b6954367f9351168bf505025f9b2bd92d178b1a13f15e612fc1f5443df8d95"
+        },
+        {
+          "name": "avatar-presence-focus-32",
+          "label": "32px / Focus / Presence",
+          "pageId": "16-536",
+          "nodeId": "16:591",
+          "exportName": "Presence-2.svg",
+          "width": 14,
+          "height": 14,
+          "file": "avatar/avatar-presence-focus-32.svg",
+          "sha256": "8edda37ed9688f1c20f32bb0705523f039563fbb9f6395ac93f9f5ef0af19bf8"
+        },
+        {
+          "name": "avatar-presence-offline-32",
+          "label": "32px / Offline / Presence",
+          "pageId": "16-536",
+          "nodeId": "16:594",
+          "exportName": "Presence-3.svg",
+          "width": 14,
+          "height": 14,
+          "file": "avatar/avatar-presence-offline-32.svg",
+          "sha256": "48279e7e1aa7dd0cfdf9f6ded7fe9b31a1099f169bfea40a7be5cbca00d760fd"
+        },
+        {
+          "name": "avatar-presence-online-96",
+          "label": "96px / Online / Presence",
+          "pageId": "16-536",
+          "nodeId": "16:613",
+          "exportName": "Presence.svg",
+          "width": 18,
+          "height": 18,
+          "file": "avatar/avatar-presence-online-96.svg",
+          "sha256": "6a6bbffe2c060da05ab854683d8934ff6f0a918d3434c1c324d1ab7701e29fe4"
+        },
+        {
+          "name": "avatar-presence-busy-96",
+          "label": "96px / Busy / Presence",
+          "pageId": "16-536",
+          "nodeId": "16:615",
+          "exportName": "Presence-1.svg",
+          "width": 18,
+          "height": 18,
+          "file": "avatar/avatar-presence-busy-96.svg",
+          "sha256": "5ec5cfbbc09acefec5b9d2387113759564faa49234d4374864c84ed20b58f03f"
+        },
+        {
+          "name": "avatar-presence-focus-96",
+          "label": "96px / Focus / Presence",
+          "pageId": "16-536",
+          "nodeId": "16:618",
+          "exportName": "Presence-2.svg",
+          "width": 18,
+          "height": 18,
+          "file": "avatar/avatar-presence-focus-96.svg",
+          "sha256": "c1027c3d9452004604a32ebba78d28ea0c8bb625cfb2067969938e1cba758f37"
+        },
+        {
+          "name": "avatar-presence-offline-96",
+          "label": "96px / Offline / Presence",
+          "pageId": "16-536",
+          "nodeId": "16:621",
+          "exportName": "Presence-3.svg",
+          "width": 18,
+          "height": 18,
+          "file": "avatar/avatar-presence-offline-96.svg",
+          "sha256": "29cbad3f8d474c4e35dd93c35700ff67482dc0d904b99bc23fdbdaa8c4a0c534"
         }
       ]
     }

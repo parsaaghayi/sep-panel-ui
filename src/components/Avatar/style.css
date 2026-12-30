@@ -53,10 +53,7 @@
   border-radius: 50%;
 }
 
-/* Presence disc (Figma): colored disc with a person glyph, white 2px ring,
-   centred on the circle perimeter at 45° top-right — physical position in
-   both page directions, like the canvas. Disc diameters (incl. ring)
-   measured per size: 12 / 14 / 16 / 20 / 20. */
+/* Presence stays at the upper-right in either direction. */
 .avatar-status {
   position: absolute;
   top: 14.64%;
@@ -70,11 +67,12 @@
   box-sizing: border-box;
   color: var(--sep-color-text-inverse, #fff);
 }
+.avatar-status img,
 .avatar-status svg {
-  width: 62%;
-  height: 62%;
   display: block;
   flex: none;
+  max-width: 100%;
+  height: auto;
 }
 .avatar-xs .avatar-status {
   width: 12px;
@@ -95,6 +93,12 @@
 .avatar-xl .avatar-status {
   width: 20px;
   height: 20px;
+}
+.avatar-status.avatar-status-exact {
+  width: auto;
+  height: auto;
+  border: 0;
+  background: transparent;
 }
 .avatar-status-online {
   background: var(--sep-color-success, #00875a);

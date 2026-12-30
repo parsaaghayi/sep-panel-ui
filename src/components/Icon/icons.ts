@@ -12,16 +12,39 @@ import iconArchive from "../../images/figma-icons/global/archive.svg";
 import iconArrow from "../../images/figma-icons/global/arrow.svg";
 import iconArrowDown from "../../images/figma-icons/global/arrow-down.svg";
 import iconArrowDownCircle from "../../images/figma-icons/global/arrow-down-circle.svg";
+import iconArrowDownVariant from "../../images/figma-icons/variants/arrow-down-variant.svg";
 import iconArrowLeft from "../../images/figma-icons/global/arrow-left.svg";
 import iconArrowLeftCircle from "../../images/figma-icons/global/arrow-left-circle.svg";
+import iconArrowLeftVariant from "../../images/figma-icons/variants/arrow-left-variant.svg";
 import iconArrowRight from "../../images/figma-icons/global/arrow-right.svg";
 import iconArrowRightCircle from "../../images/figma-icons/global/arrow-right-circle.svg";
+import iconArrowRightVariant from "../../images/figma-icons/variants/arrow-right-variant.svg";
 import iconArrowUp from "../../images/figma-icons/global/arrow-up.svg";
 import iconArrowUpCircle from "../../images/figma-icons/global/arrow-up-circle.svg";
+import iconArrowUpVariant from "../../images/figma-icons/variants/arrow-up-variant.svg";
 import iconAttach from "../../images/figma-icons/global/attach.svg";
 import iconAttachment from "../../images/figma-icons/global/attachment.svg";
 import iconAudio from "../../images/figma-icons/global/audio.svg";
 import iconAudioCircle from "../../images/figma-icons/global/audio-circle.svg";
+import iconAvatarPresenceBusy from "../../images/figma-icons/avatar/avatar-presence-busy.svg";
+import iconAvatarPresenceBusy24 from "../../images/figma-icons/avatar/avatar-presence-busy-24.svg";
+import iconAvatarPresenceBusy32 from "../../images/figma-icons/avatar/avatar-presence-busy-32.svg";
+import iconAvatarPresenceBusy96 from "../../images/figma-icons/avatar/avatar-presence-busy-96.svg";
+import iconAvatarPresenceBusyMark from "../../images/figma-icons/avatar/avatar-presence-busy-mark.svg";
+import iconAvatarPresenceFocus from "../../images/figma-icons/avatar/avatar-presence-focus.svg";
+import iconAvatarPresenceFocus24 from "../../images/figma-icons/avatar/avatar-presence-focus-24.svg";
+import iconAvatarPresenceFocus32 from "../../images/figma-icons/avatar/avatar-presence-focus-32.svg";
+import iconAvatarPresenceFocus96 from "../../images/figma-icons/avatar/avatar-presence-focus-96.svg";
+import iconAvatarPresenceFocusMark from "../../images/figma-icons/avatar/avatar-presence-focus-mark.svg";
+import iconAvatarPresenceOffline from "../../images/figma-icons/avatar/avatar-presence-offline.svg";
+import iconAvatarPresenceOffline24 from "../../images/figma-icons/avatar/avatar-presence-offline-24.svg";
+import iconAvatarPresenceOffline32 from "../../images/figma-icons/avatar/avatar-presence-offline-32.svg";
+import iconAvatarPresenceOffline96 from "../../images/figma-icons/avatar/avatar-presence-offline-96.svg";
+import iconAvatarPresenceOfflineMark from "../../images/figma-icons/avatar/avatar-presence-offline-mark.svg";
+import iconAvatarPresenceOnline from "../../images/figma-icons/avatar/avatar-presence-online.svg";
+import iconAvatarPresenceOnline24 from "../../images/figma-icons/avatar/avatar-presence-online-24.svg";
+import iconAvatarPresenceOnline32 from "../../images/figma-icons/avatar/avatar-presence-online-32.svg";
+import iconAvatarPresenceOnline96 from "../../images/figma-icons/avatar/avatar-presence-online-96.svg";
 import iconBacklog from "../../images/figma-icons/global/backlog.svg";
 import iconBalini from "../../images/figma-icons/global/balini.svg";
 import iconBankLogoAnsarBankLogo from "../../images/figma-icons/bank-logo/bank-logo-ansar-bank-logo.svg";
@@ -55,6 +78,9 @@ import iconBankLogoSinaBankLogo1 from "../../images/figma-icons/bank-logo/bank-l
 import iconBankLogoTejaratBankLogoSvg1 from "../../images/figma-icons/bank-logo/bank-logo-tejarat-bank-logo-svg-1.svg";
 import iconBankLogoToseeTaavonBankLogo1 from "../../images/figma-icons/bank-logo/bank-logo-tosee-taavon-bank-logo-1.svg";
 import iconBankLogoTourismBankLogo1 from "../../images/figma-icons/bank-logo/bank-logo-tourism-bank-logo-1.svg";
+import iconBannerError from "../../images/figma-icons/banner/banner-error.svg";
+import iconBannerInfo from "../../images/figma-icons/banner/banner-info.svg";
+import iconBannerWarning from "../../images/figma-icons/banner/banner-warning.svg";
 import iconBilling from "../../images/figma-icons/global/billing.svg";
 import iconBillingFilled from "../../images/figma-icons/global/billing-filled.svg";
 import iconBitbucketBranches from "../../images/figma-icons/bitbucket/bitbucket-branches.svg";
@@ -78,7 +104,11 @@ import iconBook4432034 from "../../images/figma-icons/global/book-443-2034.svg";
 import iconBookmark from "../../images/figma-icons/global/bookmark.svg";
 import iconBookmark1 from "../../images/figma-icons/global/bookmark-1.svg";
 import iconBookmark2 from "../../images/figma-icons/global/bookmark-2.svg";
+import iconBookmarkAlternate from "../../images/figma-icons/variants/bookmark-alternate.svg";
+import iconBookmarkDefault from "../../images/figma-icons/variants/bookmark-default.svg";
 import iconBot from "../../images/figma-icons/global/bot.svg";
+import iconBreadcrumbBug from "../../images/figma-icons/breadcrumb/breadcrumb-bug.svg";
+import iconBreadcrumbTask from "../../images/figma-icons/breadcrumb/breadcrumb-task.svg";
 import iconBroomOutline from "../../images/figma-icons/global/broom-outline.svg";
 import iconBuildingOffice from "../../images/figma-icons/global/building-office.svg";
 import iconBuilding1 from "../../images/figma-icons/global/building1.svg";
@@ -104,7 +134,16 @@ import iconCheckCircleOutline from "../../images/figma-icons/global/check-circle
 import iconCheckVerify from "../../images/figma-icons/global/check-verify.svg";
 import iconCheckbox from "../../images/figma-icons/global/checkbox.svg";
 import iconCheckbox443735 from "../../images/figma-icons/global/checkbox-443-735.svg";
+import iconCheckboxCheck from "../../images/figma-icons/checkbox/checkbox-check.svg";
+import iconCheckboxCheckActive from "../../images/figma-icons/checkbox/checkbox-check-active.svg";
+import iconCheckboxCheckDisabled from "../../images/figma-icons/checkbox/checkbox-check-disabled.svg";
+import iconCheckboxChecked from "../../images/figma-icons/variants/checkbox-checked.svg";
+import iconCheckboxDash from "../../images/figma-icons/checkbox/checkbox-dash.svg";
+import iconCheckboxDashActive from "../../images/figma-icons/checkbox/checkbox-dash-active.svg";
+import iconCheckboxDashDisabled from "../../images/figma-icons/checkbox/checkbox-dash-disabled.svg";
+import iconCheckboxError from "../../images/figma-icons/variants/checkbox-error.svg";
 import iconCheckboxIndeterminate from "../../images/figma-icons/global/checkbox-indeterminate.svg";
+import iconCheckboxUnchecked from "../../images/figma-icons/variants/checkbox-unchecked.svg";
 import iconCheckmark from "../../images/figma-icons/global/checkmark.svg";
 import iconChevronDown from "../../images/figma-icons/global/chevron-down.svg";
 import iconChevronDownCircle from "../../images/figma-icons/global/chevron-down-circle.svg";
@@ -132,7 +171,11 @@ import iconCreditcard from "../../images/figma-icons/global/creditcard.svg";
 import iconCreditcardFilled from "../../images/figma-icons/global/creditcard-filled.svg";
 import iconCross from "../../images/figma-icons/global/cross.svg";
 import iconCross443769 from "../../images/figma-icons/global/cross-443-769.svg";
+import iconCrossBigBlack from "../../images/figma-icons/variants/cross-big-black.svg";
+import iconCrossBlackAndWhite from "../../images/figma-icons/variants/cross-black-and-white.svg";
+import iconCrossBlue from "../../images/figma-icons/variants/cross-blue.svg";
 import iconCrossCircle from "../../images/figma-icons/global/cross-circle.svg";
+import iconCrossRed from "../../images/figma-icons/variants/cross-red.svg";
 import iconCup from "../../images/figma-icons/global/cup.svg";
 import iconCup4431967 from "../../images/figma-icons/global/cup-443-1967.svg";
 import iconDanger from "../../images/figma-icons/global/danger.svg";
@@ -260,6 +303,8 @@ import iconEmptyStateSaveCode from "../../images/figma-icons/empty-state/empty-s
 import iconError from "../../images/figma-icons/global/error.svg";
 import iconExport from "../../images/figma-icons/global/export.svg";
 import iconEye from "../../images/figma-icons/global/eye.svg";
+import iconEyeHide from "../../images/figma-icons/variants/eye-hide.svg";
+import iconEyeShow from "../../images/figma-icons/variants/eye-show.svg";
 import iconFamili from "../../images/figma-icons/global/famili.svg";
 import iconFardi from "../../images/figma-icons/global/fardi.svg";
 import iconFeedback from "../../images/figma-icons/global/feedback.svg";
@@ -333,7 +378,13 @@ import iconFileTypeWordDocument48Px from "../../images/figma-icons/file-type/48p
 import iconFilter from "../../images/figma-icons/global/filter.svg";
 import iconFilter4431972 from "../../images/figma-icons/global/filter-443-1972.svg";
 import iconFlag from "../../images/figma-icons/global/flag.svg";
+import iconFlagClose from "../../images/figma-icons/flag/flag-close.svg";
+import iconFlagCloseWarning from "../../images/figma-icons/flag/flag-close-warning.svg";
+import iconFlagError from "../../images/figma-icons/flag/flag-error.svg";
 import iconFlagFilled from "../../images/figma-icons/global/flag-filled.svg";
+import iconFlagInfo from "../../images/figma-icons/flag/flag-info.svg";
+import iconFlagSuccess from "../../images/figma-icons/flag/flag-success.svg";
+import iconFlagWarning from "../../images/figma-icons/flag/flag-warning.svg";
 import iconFolder from "../../images/figma-icons/global/folder.svg";
 import iconFolder4431942 from "../../images/figma-icons/global/folder-443-1942.svg";
 import iconFolderFilled from "../../images/figma-icons/global/folder-filled.svg";
@@ -359,6 +410,8 @@ import iconHappyFace from "../../images/figma-icons/global/happy-face.svg";
 import iconHeadphone from "../../images/figma-icons/global/headphone.svg";
 import iconHeadphone4432016 from "../../images/figma-icons/global/headphone-443-2016.svg";
 import iconHeart from "../../images/figma-icons/global/heart.svg";
+import iconHeartAlternate from "../../images/figma-icons/variants/heart-alternate.svg";
+import iconHeartDefault from "../../images/figma-icons/variants/heart-default.svg";
 import iconHide from "../../images/figma-icons/global/hide.svg";
 import iconHighlights from "../../images/figma-icons/global/highlights.svg";
 import iconHome from "../../images/figma-icons/global/home.svg";
@@ -525,6 +578,8 @@ import iconNotification from "../../images/figma-icons/global/notification.svg";
 import iconNotification201966 from "../../images/figma-icons/global/notification-20-1966.svg";
 import iconNotificationAll from "../../images/figma-icons/global/notification-all.svg";
 import iconNotificationDirect from "../../images/figma-icons/global/notification-direct.svg";
+import iconNotificationNew from "../../images/figma-icons/variants/notification-new.svg";
+import iconNotificationRead from "../../images/figma-icons/variants/notification-read.svg";
 import iconNumberQuestion from "../../images/figma-icons/global/number-question.svg";
 import iconObjectAnnouncement24Px from "../../images/figma-icons/object/24px/object-announcement-24px.svg";
 import iconObjectBlog16Px from "../../images/figma-icons/object/16px/object-blog-16px.svg";
@@ -600,6 +655,8 @@ import iconPillsBox from "../../images/figma-icons/global/pills-box.svg";
 import iconPlay from "../../images/figma-icons/global/play.svg";
 import iconPlus from "../../images/figma-icons/global/plus.svg";
 import iconPlusMinus from "../../images/figma-icons/global/plus-minus.svg";
+import iconPlusMinusMinus from "../../images/figma-icons/variants/plus-minus-minus.svg";
+import iconPlusMinusPlus from "../../images/figma-icons/variants/plus-minus-plus.svg";
 import iconPortfolio from "../../images/figma-icons/global/portfolio.svg";
 import iconPostMotor from "../../images/figma-icons/global/post-motor.svg";
 import iconPreferences from "../../images/figma-icons/global/preferences.svg";
@@ -631,6 +688,8 @@ import iconQueues from "../../images/figma-icons/global/queues.svg";
 import iconQuote from "../../images/figma-icons/global/quote.svg";
 import iconRadio from "../../images/figma-icons/global/radio.svg";
 import iconRadioButton from "../../images/figma-icons/global/radio-button.svg";
+import iconRadioButtonSelected from "../../images/figma-icons/variants/radio-button-selected.svg";
+import iconRadioButtonUnselected from "../../images/figma-icons/variants/radio-button-unselected.svg";
 import iconReceiptBill from "../../images/figma-icons/global/receipt-bill.svg";
 import iconRecent from "../../images/figma-icons/global/recent.svg";
 import iconRedo from "../../images/figma-icons/global/redo.svg";
@@ -663,9 +722,14 @@ import iconSignOut from "../../images/figma-icons/global/sign-out.svg";
 import iconSmallDefault from "../../images/figma-icons/global/small-default.svg";
 import iconSmartPhone from "../../images/figma-icons/global/smart-phone.svg";
 import iconSocialIcons from "../../images/figma-icons/global/social-icons.svg";
+import iconSocialIconsInstagram from "../../images/figma-icons/variants/social-icons-instagram.svg";
+import iconSocialIconsTelegram from "../../images/figma-icons/variants/social-icons-telegram.svg";
+import iconSocialIconsWhatsapp from "../../images/figma-icons/variants/social-icons-whatsapp.svg";
 import iconSort from "../../images/figma-icons/global/sort.svg";
 import iconStar from "../../images/figma-icons/global/star.svg";
 import iconStar202047 from "../../images/figma-icons/global/star-20-2047.svg";
+import iconStarAlternate from "../../images/figma-icons/variants/star-alternate.svg";
+import iconStarDefault from "../../images/figma-icons/variants/star-default.svg";
 import iconStarFilled from "../../images/figma-icons/global/star-filled.svg";
 import iconStarLarge from "../../images/figma-icons/global/star-large.svg";
 import iconStatus from "../../images/figma-icons/global/status.svg";
@@ -746,16 +810,39 @@ export const iconNames = [
   "arrow",
   "arrow-down",
   "arrow-down-circle",
+  "arrow-down-variant",
   "arrow-left",
   "arrow-left-circle",
+  "arrow-left-variant",
   "arrow-right",
   "arrow-right-circle",
+  "arrow-right-variant",
   "arrow-up",
   "arrow-up-circle",
+  "arrow-up-variant",
   "attach",
   "attachment",
   "audio",
   "audio-circle",
+  "avatar-presence-busy",
+  "avatar-presence-busy-24",
+  "avatar-presence-busy-32",
+  "avatar-presence-busy-96",
+  "avatar-presence-busy-mark",
+  "avatar-presence-focus",
+  "avatar-presence-focus-24",
+  "avatar-presence-focus-32",
+  "avatar-presence-focus-96",
+  "avatar-presence-focus-mark",
+  "avatar-presence-offline",
+  "avatar-presence-offline-24",
+  "avatar-presence-offline-32",
+  "avatar-presence-offline-96",
+  "avatar-presence-offline-mark",
+  "avatar-presence-online",
+  "avatar-presence-online-24",
+  "avatar-presence-online-32",
+  "avatar-presence-online-96",
   "backlog",
   "balini",
   "bank-logo-ansar-bank-logo",
@@ -789,6 +876,9 @@ export const iconNames = [
   "bank-logo-tejarat-bank-logo-svg-1",
   "bank-logo-tosee-taavon-bank-logo-1",
   "bank-logo-tourism-bank-logo-1",
+  "banner-error",
+  "banner-info",
+  "banner-warning",
   "billing",
   "billing-filled",
   "bitbucket-branches",
@@ -812,7 +902,11 @@ export const iconNames = [
   "bookmark",
   "bookmark-1",
   "bookmark-2",
+  "bookmark-alternate",
+  "bookmark-default",
   "bot",
+  "breadcrumb-bug",
+  "breadcrumb-task",
   "broom-outline",
   "building-office",
   "building1",
@@ -838,7 +932,16 @@ export const iconNames = [
   "check-verify",
   "checkbox",
   "checkbox-443-735",
+  "checkbox-check",
+  "checkbox-check-active",
+  "checkbox-check-disabled",
+  "checkbox-checked",
+  "checkbox-dash",
+  "checkbox-dash-active",
+  "checkbox-dash-disabled",
+  "checkbox-error",
   "checkbox-indeterminate",
+  "checkbox-unchecked",
   "checkmark",
   "chevron-down",
   "chevron-down-circle",
@@ -866,7 +969,11 @@ export const iconNames = [
   "creditcard-filled",
   "cross",
   "cross-443-769",
+  "cross-big-black",
+  "cross-black-and-white",
+  "cross-blue",
   "cross-circle",
+  "cross-red",
   "cup",
   "cup-443-1967",
   "danger",
@@ -994,6 +1101,8 @@ export const iconNames = [
   "error",
   "export",
   "eye",
+  "eye-hide",
+  "eye-show",
   "famili",
   "fardi",
   "feedback",
@@ -1067,7 +1176,13 @@ export const iconNames = [
   "filter",
   "filter-443-1972",
   "flag",
+  "flag-close",
+  "flag-close-warning",
+  "flag-error",
   "flag-filled",
+  "flag-info",
+  "flag-success",
+  "flag-warning",
   "folder",
   "folder-443-1942",
   "folder-filled",
@@ -1093,6 +1208,8 @@ export const iconNames = [
   "headphone",
   "headphone-443-2016",
   "heart",
+  "heart-alternate",
+  "heart-default",
   "hide",
   "highlights",
   "home",
@@ -1259,6 +1376,8 @@ export const iconNames = [
   "notification-20-1966",
   "notification-all",
   "notification-direct",
+  "notification-new",
+  "notification-read",
   "number-question",
   "object-announcement-24px",
   "object-blog-16px",
@@ -1334,6 +1453,8 @@ export const iconNames = [
   "play",
   "plus",
   "plus-minus",
+  "plus-minus-minus",
+  "plus-minus-plus",
   "portfolio",
   "post-motor",
   "preferences",
@@ -1365,6 +1486,8 @@ export const iconNames = [
   "quote",
   "radio",
   "radio-button",
+  "radio-button-selected",
+  "radio-button-unselected",
   "receipt-bill",
   "recent",
   "redo",
@@ -1397,9 +1520,14 @@ export const iconNames = [
   "small-default",
   "smart-phone",
   "social-icons",
+  "social-icons-instagram",
+  "social-icons-telegram",
+  "social-icons-whatsapp",
   "sort",
   "star",
   "star-20-2047",
+  "star-alternate",
+  "star-default",
   "star-filled",
   "star-large",
   "status",
@@ -1483,16 +1611,39 @@ export const figmaIcons: Record<IconName, string> = {
   arrow: iconArrow,
   "arrow-down": iconArrowDown,
   "arrow-down-circle": iconArrowDownCircle,
+  "arrow-down-variant": iconArrowDownVariant,
   "arrow-left": iconArrowLeft,
   "arrow-left-circle": iconArrowLeftCircle,
+  "arrow-left-variant": iconArrowLeftVariant,
   "arrow-right": iconArrowRight,
   "arrow-right-circle": iconArrowRightCircle,
+  "arrow-right-variant": iconArrowRightVariant,
   "arrow-up": iconArrowUp,
   "arrow-up-circle": iconArrowUpCircle,
+  "arrow-up-variant": iconArrowUpVariant,
   attach: iconAttach,
   attachment: iconAttachment,
   audio: iconAudio,
   "audio-circle": iconAudioCircle,
+  "avatar-presence-busy": iconAvatarPresenceBusy,
+  "avatar-presence-busy-24": iconAvatarPresenceBusy24,
+  "avatar-presence-busy-32": iconAvatarPresenceBusy32,
+  "avatar-presence-busy-96": iconAvatarPresenceBusy96,
+  "avatar-presence-busy-mark": iconAvatarPresenceBusyMark,
+  "avatar-presence-focus": iconAvatarPresenceFocus,
+  "avatar-presence-focus-24": iconAvatarPresenceFocus24,
+  "avatar-presence-focus-32": iconAvatarPresenceFocus32,
+  "avatar-presence-focus-96": iconAvatarPresenceFocus96,
+  "avatar-presence-focus-mark": iconAvatarPresenceFocusMark,
+  "avatar-presence-offline": iconAvatarPresenceOffline,
+  "avatar-presence-offline-24": iconAvatarPresenceOffline24,
+  "avatar-presence-offline-32": iconAvatarPresenceOffline32,
+  "avatar-presence-offline-96": iconAvatarPresenceOffline96,
+  "avatar-presence-offline-mark": iconAvatarPresenceOfflineMark,
+  "avatar-presence-online": iconAvatarPresenceOnline,
+  "avatar-presence-online-24": iconAvatarPresenceOnline24,
+  "avatar-presence-online-32": iconAvatarPresenceOnline32,
+  "avatar-presence-online-96": iconAvatarPresenceOnline96,
   backlog: iconBacklog,
   balini: iconBalini,
   "bank-logo-ansar-bank-logo": iconBankLogoAnsarBankLogo,
@@ -1526,6 +1677,9 @@ export const figmaIcons: Record<IconName, string> = {
   "bank-logo-tejarat-bank-logo-svg-1": iconBankLogoTejaratBankLogoSvg1,
   "bank-logo-tosee-taavon-bank-logo-1": iconBankLogoToseeTaavonBankLogo1,
   "bank-logo-tourism-bank-logo-1": iconBankLogoTourismBankLogo1,
+  "banner-error": iconBannerError,
+  "banner-info": iconBannerInfo,
+  "banner-warning": iconBannerWarning,
   billing: iconBilling,
   "billing-filled": iconBillingFilled,
   "bitbucket-branches": iconBitbucketBranches,
@@ -1549,7 +1703,11 @@ export const figmaIcons: Record<IconName, string> = {
   bookmark: iconBookmark,
   "bookmark-1": iconBookmark1,
   "bookmark-2": iconBookmark2,
+  "bookmark-alternate": iconBookmarkAlternate,
+  "bookmark-default": iconBookmarkDefault,
   bot: iconBot,
+  "breadcrumb-bug": iconBreadcrumbBug,
+  "breadcrumb-task": iconBreadcrumbTask,
   "broom-outline": iconBroomOutline,
   "building-office": iconBuildingOffice,
   building1: iconBuilding1,
@@ -1575,7 +1733,16 @@ export const figmaIcons: Record<IconName, string> = {
   "check-verify": iconCheckVerify,
   checkbox: iconCheckbox,
   "checkbox-443-735": iconCheckbox443735,
+  "checkbox-check": iconCheckboxCheck,
+  "checkbox-check-active": iconCheckboxCheckActive,
+  "checkbox-check-disabled": iconCheckboxCheckDisabled,
+  "checkbox-checked": iconCheckboxChecked,
+  "checkbox-dash": iconCheckboxDash,
+  "checkbox-dash-active": iconCheckboxDashActive,
+  "checkbox-dash-disabled": iconCheckboxDashDisabled,
+  "checkbox-error": iconCheckboxError,
   "checkbox-indeterminate": iconCheckboxIndeterminate,
+  "checkbox-unchecked": iconCheckboxUnchecked,
   checkmark: iconCheckmark,
   "chevron-down": iconChevronDown,
   "chevron-down-circle": iconChevronDownCircle,
@@ -1603,7 +1770,11 @@ export const figmaIcons: Record<IconName, string> = {
   "creditcard-filled": iconCreditcardFilled,
   cross: iconCross,
   "cross-443-769": iconCross443769,
+  "cross-big-black": iconCrossBigBlack,
+  "cross-black-and-white": iconCrossBlackAndWhite,
+  "cross-blue": iconCrossBlue,
   "cross-circle": iconCrossCircle,
+  "cross-red": iconCrossRed,
   cup: iconCup,
   "cup-443-1967": iconCup4431967,
   danger: iconDanger,
@@ -1731,6 +1902,8 @@ export const figmaIcons: Record<IconName, string> = {
   error: iconError,
   export: iconExport,
   eye: iconEye,
+  "eye-hide": iconEyeHide,
+  "eye-show": iconEyeShow,
   famili: iconFamili,
   fardi: iconFardi,
   feedback: iconFeedback,
@@ -1804,7 +1977,13 @@ export const figmaIcons: Record<IconName, string> = {
   filter: iconFilter,
   "filter-443-1972": iconFilter4431972,
   flag: iconFlag,
+  "flag-close": iconFlagClose,
+  "flag-close-warning": iconFlagCloseWarning,
+  "flag-error": iconFlagError,
   "flag-filled": iconFlagFilled,
+  "flag-info": iconFlagInfo,
+  "flag-success": iconFlagSuccess,
+  "flag-warning": iconFlagWarning,
   folder: iconFolder,
   "folder-443-1942": iconFolder4431942,
   "folder-filled": iconFolderFilled,
@@ -1830,6 +2009,8 @@ export const figmaIcons: Record<IconName, string> = {
   headphone: iconHeadphone,
   "headphone-443-2016": iconHeadphone4432016,
   heart: iconHeart,
+  "heart-alternate": iconHeartAlternate,
+  "heart-default": iconHeartDefault,
   hide: iconHide,
   highlights: iconHighlights,
   home: iconHome,
@@ -1996,6 +2177,8 @@ export const figmaIcons: Record<IconName, string> = {
   "notification-20-1966": iconNotification201966,
   "notification-all": iconNotificationAll,
   "notification-direct": iconNotificationDirect,
+  "notification-new": iconNotificationNew,
+  "notification-read": iconNotificationRead,
   "number-question": iconNumberQuestion,
   "object-announcement-24px": iconObjectAnnouncement24Px,
   "object-blog-16px": iconObjectBlog16Px,
@@ -2071,6 +2254,8 @@ export const figmaIcons: Record<IconName, string> = {
   play: iconPlay,
   plus: iconPlus,
   "plus-minus": iconPlusMinus,
+  "plus-minus-minus": iconPlusMinusMinus,
+  "plus-minus-plus": iconPlusMinusPlus,
   portfolio: iconPortfolio,
   "post-motor": iconPostMotor,
   preferences: iconPreferences,
@@ -2102,6 +2287,8 @@ export const figmaIcons: Record<IconName, string> = {
   quote: iconQuote,
   radio: iconRadio,
   "radio-button": iconRadioButton,
+  "radio-button-selected": iconRadioButtonSelected,
+  "radio-button-unselected": iconRadioButtonUnselected,
   "receipt-bill": iconReceiptBill,
   recent: iconRecent,
   redo: iconRedo,
@@ -2134,9 +2321,14 @@ export const figmaIcons: Record<IconName, string> = {
   "small-default": iconSmallDefault,
   "smart-phone": iconSmartPhone,
   "social-icons": iconSocialIcons,
+  "social-icons-instagram": iconSocialIconsInstagram,
+  "social-icons-telegram": iconSocialIconsTelegram,
+  "social-icons-whatsapp": iconSocialIconsWhatsapp,
   sort: iconSort,
   star: iconStar,
   "star-20-2047": iconStar202047,
+  "star-alternate": iconStarAlternate,
+  "star-default": iconStarDefault,
   "star-filled": iconStarFilled,
   "star-large": iconStarLarge,
   status: iconStatus,
