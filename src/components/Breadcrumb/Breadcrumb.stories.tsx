@@ -31,6 +31,27 @@ export const WithLinks: Story = {
   ),
 };
 
+const PersonGlyph = () => (
+  <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+    <circle cx="12" cy="8" r="4" />
+    <path d="M12 13c-4 0-7 2.4-7 6v1.5h14V19c0-3.6-3-6-7-6Z" />
+  </svg>
+);
+
+/** Figma: items with leading colored icon tiles. */
+export const WithIcons: Story = {
+  render: () => (
+    <Breadcrumb
+      items={[
+        { label: "خانه", icon: <PersonGlyph /> },
+        { label: "محصولات", icon: <PersonGlyph />, iconBackground: "#ff5630" },
+        { label: "دسته‌بندی", icon: <PersonGlyph />, iconBackground: "#00875a" },
+        { label: "جزئیات" },
+      ]}
+    />
+  ),
+};
+
 export const SingleItem: Story = {
   render: () => <Breadcrumb titles={["صفحه اصلی"]} />,
 };

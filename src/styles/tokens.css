@@ -13,6 +13,7 @@
   --sep-color-primary-active: #0747a6;
   --sep-color-primary-light: #4c9aff;
   --sep-color-primary-subtle: #deebff;
+  --sep-color-primary-tile: #2684ff;
   --sep-color-accent-blue: #3b82f6;
   --sep-color-accent-purple: #8b5cf6;
 
@@ -136,6 +137,7 @@
   --sep-color-primary-active: #388bff;
   --sep-color-primary-light: #85b8ff;
   --sep-color-primary-subtle: #09326c;
+  --sep-color-primary-tile: #579dff;
 
   --sep-color-danger: #f87168;
   --sep-color-danger-hover: #fd9891;

@@ -1,10 +1,17 @@
-import React, { ReactElement } from "react";
+import React, { ReactElement, ReactNode } from "react";
 import "./style.css";
 
 export type BreadcrumbItemType = {
   label: string | ReactElement;
   href?: string;
   current?: boolean;
+  /**
+   * Figma: leading icon tile (16×16 colored square with a white glyph)
+   * shown before the label. Glyph color is white on the tile.
+   */
+  icon?: ReactNode;
+  /** Tile background override (defaults to the Figma blue tile). */
+  iconBackground?: string;
 };
 
 export type BreadcrumbPropsType = {
@@ -43,6 +50,15 @@ const Breadcrumb: React.FC<BreadcrumbPropsType> = ({
           const content = item.label;
           return (
             <li className="breadcrumb-item" key={index}>
+              {item.icon ? (
+                <span
+                  className="breadcrumb-icon"
+                  style={item.iconBackground ? { background: item.iconBackground } : undefined}
+                  aria-hidden="true"
+                >
+                  {item.icon}
+                </span>
+              ) : null}
               {item.current || isLast ? (
                 <span aria-current="page" className="breadcrumb-current">
                   {content}

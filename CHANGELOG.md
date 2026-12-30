@@ -9,6 +9,18 @@ fixes or internal refactors as patch releases.
 
 ## [Unreleased]
 
+### Added
+
+- `Breadcrumb`: optional per-item leading icon tile (`icon` /
+  `iconBackground`, 16×16) as in Figma; new `--sep-color-primary-tile`
+  token (`#2684FF`).
+
+### Changed
+
+- `Breadcrumb`: current item is now muted `#6B778C` at weight 400 like
+  every other item (measured: no dark text anywhere on the Figma page);
+  was dark semibold.
+
 ## [0.23.0] - 2026-12-30
 
 ### Added
