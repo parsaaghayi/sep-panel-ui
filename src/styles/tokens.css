@@ -40,6 +40,7 @@
   --sep-color-text-strong: #091e42;
   --sep-color-text-secondary: #42526e;
   --sep-color-text-muted: #6b778c;
+  --sep-color-text-subtle: #344663;
 
   /* Status */
   --sep-color-danger: #de350b;
@@ -128,6 +129,7 @@
   --sep-color-text-strong: #f7f8f9;
   --sep-color-text-secondary: #b6c2cf;
   --sep-color-text-muted: #9aa5b8;
+  --sep-color-text-subtle: #b6c2cf;
   /* Dark filled surfaces (primary/danger) are light in dark mode, so text on
      them must be dark to keep WCAG AA contrast. */
   --sep-color-text-inverse: #091e42;

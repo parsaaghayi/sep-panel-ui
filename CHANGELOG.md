@@ -9,6 +9,15 @@ fixes or internal refactors as patch releases.
 
 ## [Unreleased]
 
+## [0.26.2] - 2026-12-30
+
+### Fixed
+
+- `EmptyState`: description color is now the Figma subtle text color
+  (`#344663`, new `--sep-color-text-subtle` token) instead of muted gray;
+  title line-height 20→24, illustration cap 120→240px (Figma spot
+  illustration measures ~226px), and section gaps adjusted to 24/12/36.
+
 ## [0.26.1] - 2026-12-30
 
 ### Fixed

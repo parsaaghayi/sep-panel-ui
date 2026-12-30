@@ -1,10 +1,13 @@
+/* Figma (Empty state), measured on canvas: spot illustration ~226px
+   wide, title 16px dark semibold, description 14px in the subtle text
+   color, primary action (48px button) below with generous gaps. */
 .emptyState {
   display: flex;
   flex-direction: column;
   align-items: center;
   justify-content: center;
   text-align: center;
-  gap: 8px;
+  gap: 12px;
   padding: 32px 16px;
   box-sizing: border-box;
 }
@@ -13,18 +16,18 @@
   align-items: center;
   justify-content: center;
   color: var(--sep-color-neutral-400, #7a869a);
-  margin-bottom: 8px;
+  margin-bottom: 12px;
 }
 .emptyState-illustration img,
 .emptyState-illustration svg {
-  max-width: 120px;
+  max-width: 240px;
   height: auto;
 }
 .emptyState-title {
   margin: 0;
   font-size: 16px;
   font-weight: 600;
-  line-height: 20px;
+  line-height: 24px;
   color: var(--sep-color-text, #172b4d);
 }
 .emptyState-description {
@@ -32,11 +35,11 @@
   font-size: 14px;
   font-weight: 400;
   line-height: 20px;
-  color: var(--sep-color-text-muted, #6b778c);
+  color: var(--sep-color-text-subtle, #344663);
   max-width: 420px;
 }
 .emptyState-action {
-  margin-top: 8px;
+  margin-top: 24px;
   display: flex;
   gap: 8px;
   flex-wrap: wrap;
