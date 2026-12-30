@@ -2,27 +2,46 @@
   display: inline-flex;
 }
 
+/* Figma (ADS Components - RTL → Tooltip), measured on canvas:
+   padding 2px 6px, radius 3px, height hug 24px,
+   fill Neutral (Light, Alpha)/N100A at 54% over white. */
 .tooltip-bubble {
   display: inline-block;
-  max-width: 240px;
-  padding: 4px 8px;
-  border-radius: 4px;
-  background: var(--neutral-light-n-800, var(--sep-color-text, #172b4d));
+  /* Abspos shrink-to-fit would otherwise squeeze wrapped text to the
+     trigger's width; hug the content (capped by max-width in wrap mode). */
+  width: max-content;
+  padding: 2px 6px;
+  border-radius: 3px;
+  background: rgba(9, 30, 66, 0.54);
   color: var(--sep-color-text-inverse, #fff);
   font-size: 12px;
   font-weight: 400;
-  line-height: 16px;
+  line-height: 20px;
   text-align: center;
   pointer-events: none;
   z-index: var(--sep-z-toast, 1500);
-  box-shadow: var(--sep-shadow-raised, 0 4px 12px rgba(9, 30, 66, 0.15));
+  box-sizing: border-box;
+}
+/* Figma canvas: the wrap bubble hugs at ~246px and the nowrap bubble at
+   ~336px wide — so the 240px cap must apply only where text may wrap or
+   must ellipsis; nowrap bubbles hug their full text. */
+.tooltip-wrap-text {
+  max-width: 240px;
   white-space: normal;
   word-break: break-word;
 }
+.tooltip-nowrap-text {
+  max-width: none;
+  white-space: nowrap;
+}
+.tooltip-truncate {
+  max-width: 240px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
 
-/* Inline (non-portal) placement via CSS classes from useFloatingPosition-like
-   naming is handled by the portal hook inline styles; the default inline
-   bubble sits above the trigger. */
+/* Inline (non-portal) placement: above the trigger, centred. */
 .tooltip-wrap .tooltip-bubble {
   position: absolute;
   bottom: calc(100% + 4px);

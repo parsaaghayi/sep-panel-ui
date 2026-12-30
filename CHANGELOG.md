@@ -9,6 +9,25 @@ fixes or internal refactors as patch releases.
 
 ## [Unreleased]
 
+### Added
+
+- `Toggle`: `size="large"` variant (Figma 38×20 track, Ø16 knob, 8px start
+  padding) alongside the default 32×16.
+- `Tooltip`: Figma `truncate` (single-line ellipsis) and `wrap=false`
+  (hug full text on one line) props; stories for all modes.
+
+### Changed
+
+- `Toggle` now matches Figma pixel-for-pixel in RTL and LTR: track internals
+  are direction-locked (icon left, knob right in both states), explicit
+  32×16 / 38×20 track sizes, and the disabled icon takes Neutral Light N70
+  instead of white (knob stays white). Glyphs render inline (`currentColor`)
+  from the Figma-exported check/cross paths.
+- `Tooltip` bubble verified against Figma canvas (padding 2×6, radius 3,
+  hug height 24, fill Neutral Alpha N100A at 54%); wrapped bubbles now hug
+  their content instead of squeezing to the trigger width, and the 240px
+  cap applies only in wrap/truncate modes.
+
 ## [0.22.0] - 2026-12-30
 
 Figma-parity release. Every existing component was audited against the

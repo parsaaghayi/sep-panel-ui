@@ -18,6 +18,11 @@ const meta: Meta<typeof Toggle> = {
       control: { type: "boolean" },
       description: "غیرفعال کردن سوییچ",
     },
+    size: {
+      control: { type: "radio" },
+      options: ["default", "large"],
+      description: "اندازه ترک در Figma: پیش‌فرض ۳۲×۱۶، بزرگ ۳۸×۲۰",
+    },
   },
 };
 
@@ -49,6 +54,16 @@ export const DisabledOn: Story = {
     disabled: true,
     onChange: () => console.log("toggle"),
   },
+};
+
+export const Large: Story = {
+  render: () => (
+    <div style={{ display: "flex", gap: "16px", alignItems: "center" }}>
+      <Toggle status onChange={() => {}} size="large" />
+      <Toggle status={false} onChange={() => {}} size="large" />
+      <Toggle status={false} disabled onChange={() => {}} size="large" />
+    </div>
+  ),
 };
 
 export const Interactive: Story = {

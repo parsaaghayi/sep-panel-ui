@@ -13,6 +13,10 @@ export type TooltipPropsType = {
   delay?: number;
   /** Render in a portal on `<body>` so ancestors' overflow never clips it. */
   portal?: boolean;
+  /** Figma: Truncate — single line, clipped with ellipsis (default false). */
+  truncate?: boolean;
+  /** Figma: Wrap — allow wrapping to multiple lines (default true). */
+  wrap?: boolean;
   "aria-label"?: string;
 };
 
@@ -27,6 +31,8 @@ const Tooltip: React.FC<TooltipPropsType> = ({
   placement = "top",
   delay = 300,
   portal = false,
+  truncate = false,
+  wrap = true,
   "aria-label": ariaLabel,
 }) => {
   const [visible, setVisible] = useState(false);
@@ -93,7 +99,9 @@ const Tooltip: React.FC<TooltipPropsType> = ({
       ref={portal ? floatingRef : undefined}
       id={tooltipId}
       role="tooltip"
-      className="tooltip-bubble"
+      className={`tooltip-bubble ${truncate ? "tooltip-truncate" : ""} ${
+        wrap ? "tooltip-wrap-text" : "tooltip-nowrap-text"
+      }`}
       style={portal ? floating.style : undefined}
       data-portal={portal || undefined}
     >

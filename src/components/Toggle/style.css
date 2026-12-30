@@ -12,13 +12,41 @@
 .toggle-container:active {
   border: none;
 }
+/* Figma (ADS Components - RTL → Toggle), measured on canvas at 3×:
+   default track 32×16, large track 38×20; icon 8×8 at the visual left,
+   knob (Ø12 default / Ø16 large) at the visual right — in BOTH states,
+   regardless of page direction. Hence `direction: ltr` locks the track
+   internals; the container + status text stay logical (RTL-aware).
+   Icon is white normally and Neutral Light N70 when disabled;
+   the knob stays white in every state. */
 .toggle-container .toggle-body {
+  direction: ltr;
+  box-sizing: border-box;
+  width: 32px;
+  height: 16px;
   cursor: pointer;
   border: none;
   padding: 0;
   font: inherit;
   background: none;
   appearance: none;
+  color: var(--sep-color-text-inverse, #fff);
+}
+.toggle-container .toggle-body svg {
+  display: block;
+  flex: none;
+}
+.toggle-container .toggle-body .toggle-icon {
+  width: 8px;
+  height: 8px;
+}
+.toggle-container .toggle-body .toggle-knob {
+  width: 12px;
+  height: 12px;
+  color: var(--sep-color-text-inverse, #fff);
+}
+.toggle-container .toggle-body.disable .toggle-icon {
+  color: var(--neutral-light-n-70, var(--sep-color-neutral-300, #a5adba));
 }
 .toggle-container .toggle-body:focus-visible {
   outline: 2px solid var(--sep-color-primary-light, #4c9aff);
@@ -59,6 +87,16 @@
 .toggle-container .toggle-body.active.disable {
   background: var(--neutral-light-n-20, var(--sep-color-surface-raised, #f4f5f7));
   cursor: default;
+}
+/* Size overrides must come after the state rules above (equal specificity). */
+.toggle-container .toggle-body.size-large {
+  width: 38px;
+  height: 20px;
+  padding-inline-start: 8px;
+}
+.toggle-container .toggle-body.size-large .toggle-knob {
+  width: 16px;
+  height: 16px;
 }
 /* Status text: rendered after the switch (logical end), so the switch stays
    pinned at the start while the text grows toward the end. */

@@ -66,6 +66,16 @@ describe("Toggle", () => {
     expect(onChange).toHaveBeenCalledTimes(1);
   });
 
+  test("size prop: default track class, large variant on request", () => {
+    const { container, rerender } = render(<Toggle status onChange={() => {}} />);
+    expect(container.querySelector(".toggle-body")).toHaveClass("size-default");
+
+    rerender(<Toggle status size="large" onChange={() => {}} />);
+    expect(container.querySelector(".toggle-body")).toHaveClass("size-large");
+    expect(container.querySelector(".toggle-body .toggle-knob")).not.toBeNull();
+    expect(container.querySelector(".toggle-body .toggle-icon")).not.toBeNull();
+  });
+
   test("no status text rendered without text props (backward compatible)", () => {
     const { container } = render(<Toggle status onChange={() => {}} />);
     expect(container.querySelector(".toggle-text")).toBeNull();
