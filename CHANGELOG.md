@@ -9,6 +9,16 @@ fixes or internal refactors as patch releases.
 
 ## [Unreleased]
 
+## [0.28.0] - 2026-12-30
+
+### Added
+
+- 16 more Figma icons harvested from the Icon page (Global Icons grid
+  continues): activity, addon, clock, club, dormitory, game, home, login,
+  percent, print, retry, shop, tarazo, uni-food, user-search, wallet.
+  Registry now holds 45 icons. Remaining Figma icon sets follow in later
+  releases.
+
 ## [0.27.0] - 2026-12-30
 
 ### Added
