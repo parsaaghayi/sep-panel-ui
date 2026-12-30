@@ -1,0 +1,38 @@
+.tooltip-wrap {
+  display: inline-flex;
+}
+
+.tooltip-bubble {
+  display: inline-block;
+  max-width: 240px;
+  padding: 4px 8px;
+  border-radius: 4px;
+  background: var(--neutral-light-n-800, var(--sep-color-text, #172b4d));
+  color: var(--sep-color-text-inverse, #fff);
+  font-size: 12px;
+  font-weight: 400;
+  line-height: 16px;
+  text-align: center;
+  pointer-events: none;
+  z-index: var(--sep-z-toast, 1500);
+  box-shadow: var(--sep-shadow-raised, 0 4px 12px rgba(9, 30, 66, 0.15));
+  white-space: normal;
+  word-break: break-word;
+}
+
+/* Inline (non-portal) placement via CSS classes from useFloatingPosition-like
+   naming is handled by the portal hook inline styles; the default inline
+   bubble sits above the trigger. */
+.tooltip-wrap .tooltip-bubble {
+  position: absolute;
+  bottom: calc(100% + 4px);
+  inset-inline-start: 50%;
+  transform: translateX(50%);
+}
+[dir="ltr"] .tooltip-wrap .tooltip-bubble {
+  transform: translateX(-50%);
+}
+.tooltip-wrap .tooltip-bubble[data-portal="true"] {
+  position: fixed;
+  transform: none;
+}

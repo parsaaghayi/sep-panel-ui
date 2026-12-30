@@ -1,6 +1,12 @@
 export { default as Avatar } from "./Avatar";
 export { AvatarGroup } from "./Avatar";
 export type { AvatarPropsType, AvatarSizeType, AvatarGroupPropsType } from "./Avatar";
+export { default as Badge } from "./Badge";
+export type { BadgeColorType, BadgePropsType } from "./Badge";
+export { default as Tag } from "./Tag";
+export type { TagColorType, TagPropsType } from "./Tag";
+export { default as Tooltip } from "./Tooltip";
+export type { TooltipPropsType } from "./Tooltip";
 export { default as Breadcrumb } from "./Breadcrumb";
 export { default as Button } from "./Button";
 export { default as Checkbox } from "./Checkbox";

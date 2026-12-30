@@ -5,7 +5,7 @@ import useAsyncState from "../../hooks/useAsyncState";
 import type { AsyncStateProps } from "../../types/async";
 
 export type TabsPropsType = AsyncStateProps & {
-  tabTitles: string[];
+  tabTitles: React.ReactNode[];
   selectedTab: number;
   setSelectedTab: (tabNumber: number) => void;
   className?: string;
@@ -22,6 +22,8 @@ export type TabsPropsType = AsyncStateProps & {
    * `role="tabpanel"`; when omitted the DOM is identical to previous versions.
    */
   panels?: React.ReactNode[];
+  /** Stack tabs vertically (Figma: vertical tab list). ArrowUp/Down navigate. */
+  orientation?: "horizontal" | "vertical";
 };
 
 const Tabs: React.FC<TabsPropsType> = ({
@@ -34,6 +36,7 @@ const Tabs: React.FC<TabsPropsType> = ({
   ariaLabel,
   disabledTabs = [],
   panels,
+  orientation = "horizontal",
   loading,
   loadingText,
   errorMessage,
@@ -107,13 +110,27 @@ const Tabs: React.FC<TabsPropsType> = ({
   const handleKeyDown = (event: React.KeyboardEvent<HTMLButtonElement>, index: number) => {
     switch (event.key) {
       case "ArrowRight": {
+        if (orientation === "vertical") break;
         event.preventDefault();
         focusTab(direction === "rtl" ? findEnabled(index, -1) : findEnabled(index, 1));
         break;
       }
       case "ArrowLeft": {
+        if (orientation === "vertical") break;
         event.preventDefault();
         focusTab(direction === "rtl" ? findEnabled(index, 1) : findEnabled(index, -1));
+        break;
+      }
+      case "ArrowDown": {
+        if (orientation !== "vertical") break;
+        event.preventDefault();
+        focusTab(findEnabled(index, 1));
+        break;
+      }
+      case "ArrowUp": {
+        if (orientation !== "vertical") break;
+        event.preventDefault();
+        focusTab(findEnabled(index, -1));
         break;
       }
       case "Home": {
@@ -135,14 +152,18 @@ const Tabs: React.FC<TabsPropsType> = ({
 
   return (
     <>
-      <div className={`tabs-container ${className ? className : ""}`.trim()}>
+      <div
+        className={`tabs-container ${orientation === "vertical" ? "tabs-vertical" : ""} ${
+          className ? className : ""
+        }`.trim()}
+      >
         <div
           className="tabs-body"
           role="tablist"
           aria-label={ariaLabel}
-          aria-orientation="horizontal"
+          aria-orientation={orientation}
         >
-          {tabTitles.map((tab: string, index: number) => {
+          {tabTitles.map((tab: React.ReactNode, index: number) => {
             const isSelected = selectedTab === index;
             const disabled = isDisabled(index);
             return (
