@@ -103,10 +103,11 @@ export function useFloatingPosition({
     outOfViewRef.current = false;
 
     const floating = floatingRef?.current;
-    const floatingWidth = floating?.offsetWidth || rect.width;
+    const floatingWidth = rect.width;
     const floatingHeight = floating?.offsetHeight || 0;
 
-    const direction = window.getComputedStyle(anchor).direction;
+    const computed = window.getComputedStyle(anchor);
+    const direction = computed.direction;
     const isRtl = direction === "rtl";
 
     let vertical: "top" | "bottom";
@@ -159,6 +160,15 @@ export function useFloatingPosition({
       maxHeight: Math.max(0, availableHeight),
       visibility: floating ? "visible" : prev.visibility,
       direction: direction as React.CSSProperties["direction"],
+      // Inherit the anchor's computed typography so a portalled popover looks
+      // identical to its inline counterpart even when the host app scopes its
+      // font/theme tokens to a wrapper element (which a portal escapes).
+      fontFamily: computed.fontFamily,
+      fontSize: computed.fontSize,
+      lineHeight: computed.lineHeight,
+      fontWeight: computed.fontWeight,
+      color: computed.color,
+      letterSpacing: computed.letterSpacing,
     }));
   }, [anchorRef, floatingRef, placement, offset, viewportPadding]);
 

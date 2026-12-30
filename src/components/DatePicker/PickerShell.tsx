@@ -244,8 +244,7 @@ const PickerShell: React.FC<PickerShellProps> = ({
 
   const handleContainerClick = () => {
     if (!canToggle) return;
-    if (!portal) onOpenChange(!open);
-    else if (!open) onOpenChange(true);
+    onOpenChange(!open);
   };
 
   const handleIconClick = (event: React.MouseEvent) => {
@@ -253,8 +252,7 @@ const PickerShell: React.FC<PickerShellProps> = ({
     if (iconClick) {
       iconClick();
     } else if (canToggle) {
-      if (!portal) onOpenChange(!open);
-      else if (!open) onOpenChange(true);
+      onOpenChange(!open);
     }
   };
 

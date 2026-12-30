@@ -9,6 +9,23 @@ fixes or internal refactors as patch releases.
 
 ## [Unreleased]
 
+## [0.21.1] - 2026-12-30
+
+### Fixed
+
+- `SelectInput` portal mode: clicking the field (or its arrow) again now
+  closes the menu (open → closed → open works with `aria-expanded` in sync);
+  previously the second click did nothing because the outside-click exemption
+  swallowed it and portal toggling was disabled. The same toggle fix applies
+  to the calendar pickers.
+- Portalled menus/calendars now match their inline counterparts exactly:
+  the hook pins the popover width to the field width (instead of the menu's
+  own measured width) and copies the anchor's computed typography
+  (font-family/size/weight/line-height/color) onto the portal node, so a
+  host app that scopes its font/theme tokens to a wrapper (e.g. `<main>`)
+  renders the portal identically — without hardcoding any font. Only
+  viewport-fit adjustments (flip/clamp/max-height + scroll) differ.
+
 ## [0.21.0] - 2026-12-30
 
 ### Added
@@ -346,7 +363,8 @@ is additive: no existing prop, export, or DOM contract was changed.
 - Priority order for SelectInput states: loading > error > options > empty.
 - Keyboard navigation and an accessible retry action for the error state.
 
-[Unreleased]: https://github.com/parsaaghayi/sep-panel-ui/compare/v0.21.0...HEAD
+[Unreleased]: https://github.com/parsaaghayi/sep-panel-ui/compare/v0.21.1...HEAD
+[0.21.1]: https://github.com/parsaaghayi/sep-panel-ui/compare/v0.21.0...v0.21.1
 [0.21.0]: https://github.com/parsaaghayi/sep-panel-ui/compare/v0.20.1...v0.21.0
 [0.20.1]: https://github.com/parsaaghayi/sep-panel-ui/compare/v0.20.0...v0.20.1
 [0.20.0]: https://github.com/parsaaghayi/sep-panel-ui/compare/v0.19.0...v0.20.0

@@ -268,10 +268,7 @@ const SelectInput = React.forwardRef<HTMLDivElement, SelectInputPropsType>(({
         setHighlightedIndex(currentIndex >= 0 ? currentIndex + 1 : 0);
       }
       setIsOpen(true);
-    } else if (!portal) {
-      // Legacy toggle only outside portal mode: in portal mode the
-      // outside-click handler already closed the menu on mousedown, so a
-      // trigger click while open means "open again", never toggle twice.
+    } else {
       setIsOpen(false);
       setHighlightedIndex(-1);
     }

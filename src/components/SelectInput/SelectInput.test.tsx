@@ -574,6 +574,122 @@ describe("SelectInput", () => {
     expect(screen.getByText("Active")).toBeInTheDocument();
   });
 
+  test("portal toggle: field click cycles open → closed → open with aria-expanded in sync", () => {
+    render(
+      <SelectInput
+        label="status"
+        placeHolder="choose"
+        menuItems={[{ label: "Active", value: "active" }]}
+        selectedOption={null}
+        setSelectedOption={() => {}}
+        onChange={() => {}}
+        portal
+      />,
+    );
+    const combobox = screen.getByRole("combobox");
+    expect(combobox).toHaveAttribute("aria-expanded", "false");
+    // 1) open
+    fireEvent.mouseDown(combobox);
+    fireEvent.click(combobox);
+    expect(screen.getByRole("listbox")).toBeInTheDocument();
+    expect(combobox).toHaveAttribute("aria-expanded", "true");
+    // 2) close via the same field (no outside click needed)
+    fireEvent.mouseDown(combobox);
+    fireEvent.click(combobox);
+    expect(screen.queryByRole("listbox")).not.toBeInTheDocument();
+    expect(combobox).toHaveAttribute("aria-expanded", "false");
+    // 3) reopen for real (not a stale reopen glitch)
+    fireEvent.mouseDown(combobox);
+    fireEvent.click(combobox);
+    expect(screen.getByRole("listbox")).toBeInTheDocument();
+    expect(combobox).toHaveAttribute("aria-expanded", "true");
+  });
+
+  test("portal toggle also works by clicking the dropdown arrow", () => {
+    render(
+      <SelectInput
+        label="status"
+        placeHolder="choose"
+        menuItems={[{ label: "Active", value: "active" }]}
+        selectedOption={null}
+        setSelectedOption={() => {}}
+        onChange={() => {}}
+        portal
+      />,
+    );
+    const icon = document.querySelector(".selectInput-input-dropdownIcon") as HTMLElement;
+    expect(icon).not.toBeNull();
+    fireEvent.mouseDown(icon);
+    fireEvent.click(icon);
+    expect(screen.getByRole("listbox")).toBeInTheDocument();
+    fireEvent.mouseDown(icon);
+    fireEvent.click(icon);
+    expect(screen.queryByRole("listbox")).not.toBeInTheDocument();
+    fireEvent.mouseDown(icon);
+    fireEvent.click(icon);
+    expect(screen.getByRole("listbox")).toBeInTheDocument();
+  });
+
+  test("inline (non-portal) toggle sequence still works", () => {
+    render(
+      <SelectInput
+        label="status"
+        placeHolder="choose"
+        menuItems={[{ label: "Active", value: "active" }]}
+        selectedOption={null}
+        setSelectedOption={() => {}}
+        onChange={() => {}}
+      />,
+    );
+    const combobox = screen.getByRole("combobox");
+    fireEvent.click(combobox);
+    expect(screen.getByRole("listbox")).toBeInTheDocument();
+    fireEvent.click(combobox);
+    expect(screen.queryByRole("listbox")).not.toBeInTheDocument();
+    fireEvent.click(combobox);
+    expect(screen.getByRole("listbox")).toBeInTheDocument();
+  });
+
+  test("portal menu inherits the field's typography via useFloatingPosition", () => {
+    // jsdom does not cascade inherited styles the way browsers do, so assert
+    // the mechanism: the hook copies the anchor's computed font onto the menu.
+    const original = window.getComputedStyle;
+    const spy = jest
+      .spyOn(window, "getComputedStyle")
+      .mockImplementation(((el: Element, pseudo?: string | null) => {
+        const real = original.call(window, el, pseudo);
+        if ((el as HTMLElement).getAttribute?.("role") === "combobox") {
+          return new Proxy(real, {
+            get(target, prop) {
+              if (prop === "fontFamily") return "IRANYekan, Tahoma, sans-serif";
+              if (prop === "fontSize") return "15px";
+              if (prop === "lineHeight") return "22px";
+              const value = Reflect.get(target, prop, target);
+              return typeof value === "function" ? value.bind(target) : value;
+            },
+          }) as CSSStyleDeclaration;
+        }
+        return real;
+      }) as typeof window.getComputedStyle);
+    render(
+      <SelectInput
+        label="status"
+        placeHolder="choose"
+        menuItems={[{ label: "Active", value: "active" }]}
+        selectedOption={null}
+        setSelectedOption={() => {}}
+        onChange={() => {}}
+        portal
+      />,
+    );
+    fireEvent.click(screen.getByRole("combobox"));
+    const menu = document.querySelector(".selectInput-menu") as HTMLElement;
+    expect(menu).toHaveAttribute("data-portal", "true");
+    expect(menu.style.fontFamily).toContain("IRANYekan");
+    expect(menu.style.fontSize).toBe("15px");
+    spy.mockRestore();
+  });
+
   test("portal: Escape closes the menu first (not the surrounding dialog)", () => {
     const onClose = jest.fn();
     render(

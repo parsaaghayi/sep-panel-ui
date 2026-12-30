@@ -346,10 +346,13 @@
   cursor: not-allowed;
 }
 
-/* Portalled calendar wrapper: pinned by useFloatingPosition (fixed) */
+/* Portalled calendar wrapper: pinned by useFloatingPosition (fixed).
+   Font/typography are inherited from the field via the hook so it matches
+   the inline calendar even when the host scopes fonts to a wrapper. */
 .datePicker-portalWrap {
   position: fixed;
   z-index: 1200;
+  font-family: inherit;
 }
 .datePicker-portalWrap .datePicker-calendar {
   position: static;
