@@ -14,6 +14,15 @@
 }
 .toggle-container .toggle-body {
   cursor: pointer;
+  border: none;
+  padding: 0;
+  font: inherit;
+  background: none;
+  appearance: none;
+}
+.toggle-container .toggle-body:focus-visible {
+  outline: 2px solid var(--sep-focus-ring-color, #4c9aff);
+  outline-offset: 2px;
 }
 .toggle-container .toggle-body.not-active {
   display: flex;

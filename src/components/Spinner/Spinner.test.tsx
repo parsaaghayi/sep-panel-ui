@@ -23,4 +23,11 @@ describe("Spinner", () => {
     expect(spinner).toHaveClass("spinner-neutral");
     expect(spinner).toHaveClass("custom");
   });
+
+  test("inverse and currentColor variants render", () => {
+    const { rerender } = render(<Spinner color="inverse" />);
+    expect(screen.getByTestId("spinner")).toHaveClass("spinner-inverse");
+    rerender(<Spinner color="currentColor" />);
+    expect(screen.getByTestId("spinner")).toHaveClass("spinner-currentColor");
+  });
 });

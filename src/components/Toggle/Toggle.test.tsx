@@ -8,9 +8,22 @@ describe("Toggle", () => {
   });
 
   test("forwards the switch surface ref", () => {
-    const ref = React.createRef<HTMLDivElement>();
+    const ref = React.createRef<HTMLButtonElement>();
     render(<Toggle ref={ref} status onChange={() => {}} />);
     expect(ref.current).toHaveClass("toggle-body");
+    expect(ref.current).toHaveAttribute("role", "switch");
+  });
+
+  test("behaves as a real switch: aria-checked and keyboard toggle", () => {
+    const onChange = jest.fn();
+    const { rerender } = render(<Toggle status={false} onChange={onChange} aria-label="Feature" />);
+    const sw = screen.getByRole("switch", { name: "Feature" });
+    expect(sw).toHaveAttribute("aria-checked", "false");
+    fireEvent.click(sw);
+    expect(onChange).toHaveBeenCalledTimes(1);
+
+    rerender(<Toggle status onChange={onChange} aria-label="Feature" />);
+    expect(screen.getByRole("switch")).toHaveAttribute("aria-checked", "true");
   });
 
   test("does not call onChange while disabled", () => {

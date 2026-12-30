@@ -27,4 +27,21 @@ describe("Checkbox", () => {
     );
     expect(ref.current).toBe(container.querySelector("input[type='checkbox']"));
   });
+
+  test("indeterminate shows mixed state on the native input", () => {
+    const { container } = render(
+      <Checkbox checked={false} indeterminate id="mix-checkbox" onChange={() => {}} />,
+    );
+    const input = container.querySelector("input[type='checkbox']") as HTMLInputElement;
+    expect(input.indeterminate).toBe(true);
+    expect(input).toHaveAttribute("aria-checked", "mixed");
+    expect(container.querySelector(".checkbox-square.indeterminate")).not.toBeNull();
+  });
+
+  test("ReactNode label renders", () => {
+    render(
+      <Checkbox checked id="node-checkbox" label={<span>Agree</span>} onChange={() => {}} />,
+    );
+    expect(document.body.textContent).toContain("Agree");
+  });
 });
