@@ -1,17 +1,45 @@
 .breadcrumb-container {
   display: flex;
-  gap: 8px;
   width: 100%;
   align-items: center;
   overflow: hidden;
-  /* direction: rtl; */
 }
-.breadcrumb-item,
-.breadcrumb-item * {
+.breadcrumb-list {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  flex-wrap: wrap;
+}
+.breadcrumb-item {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
   color: var(--neutral-light-n-200, var(--sep-color-text-muted, #6b778c));
+  font-size: 14px;
   font-style: normal;
   font-weight: 400;
   line-height: 20px;
+  white-space: nowrap;
+}
+.breadcrumb-link {
+  color: inherit;
+  text-decoration: none;
+}
+.breadcrumb-link:hover {
+  color: var(--sep-color-primary, #0052cc);
+  text-decoration: underline;
+}
+.breadcrumb-link:focus-visible {
+  outline: 2px solid var(--sep-focus-ring-color, #4c9aff);
+  outline-offset: 2px;
+  border-radius: 2px;
+}
+.breadcrumb-current {
+  color: var(--sep-color-text, #172b4d);
+  font-weight: 600;
 }
 .breadcrumb-slash {
   color: var(--neutral-light-n-200, var(--sep-color-text-muted, #6b778c));

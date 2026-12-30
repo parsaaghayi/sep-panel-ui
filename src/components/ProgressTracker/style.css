@@ -5,44 +5,55 @@
 .progressTracker-container {
   display: flex;
   width: 100%;
-  align-items: center;
+  align-items: flex-start;
   justify-content: center;
+  list-style: none;
 }
 .progressTracker-step {
   display: flex;
   flex-direction: column;
   align-items: center;
-  padding: 40px 0 16px;
-  gap: 20px;
+  gap: 8px;
   position: relative;
+  flex: 1;
+  min-width: 0;
+  padding-top: 8px;
+}
+.progressTracker-stepCircle {
+  width: 24px;
+  height: 24px;
+  border-radius: 50%;
+  background: var(--sep-color-surface-sunken, #ebecf0);
+  border: 2px solid var(--sep-color-neutral-300, #a5adba);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 1;
+  box-sizing: border-box;
+}
+.progressTracker-check {
+  font-size: 12px;
+  line-height: 1;
+  color: var(--sep-color-text-inverse, #fff);
+}
+.progressTracker-step.done .progressTracker-stepCircle,
+.progressTracker-step.active .progressTracker-stepCircle {
+  background: var(--sep-color-primary, #0052cc);
+  border-color: var(--sep-color-primary, #0052cc);
 }
 .progressTracker-track {
   position: absolute;
-  top: 40px;
-  height: 8px;
+  top: 19px;
+  inset-inline-start: 50%;
   width: 100%;
+  height: 2px;
+  background: var(--sep-color-neutral-300, #a5adba);
+  z-index: 0;
 }
-.progressTracker-step.active .progressTracker-track {
-  position: absolute;
-  top: 40px;
-  height: 8px;
-  width: 50%;
-  background-color: var(--sep-color-primary-hover, #0065ff);
+.progressTracker-track.done {
+  background: var(--sep-color-primary, #0052cc);
 }
-
-.progressTracker-step.active .progressTracker-stepTilte {
-  color: var(--Blue-B300, var(--sep-color-primary-hover, #0065ff));
-}
-.progressTracker-step.active .progressTracker-stepCircle {
-  background-color: var(--Blue-B300, var(--sep-color-primary-hover, #0065ff));
-}
-
-.progressTracker-stepCircle {
-  width: 8px;
-  height: 8px;
-  background-color: var(--sep-color-neutral-300, #a5adba);
-  border-radius: 50%;
-}
+.progressTracker-stepTitle,
 .progressTracker-stepTilte {
   color: var(--neutral-light-n-300, var(--sep-color-neutral-550, #5e6c84));
   font-size: 14px;
@@ -51,4 +62,13 @@
   line-height: 16px;
   white-space: nowrap;
   padding: 0 8px;
+  text-align: center;
+}
+.progressTracker-step.active .progressTracker-stepTitle,
+.progressTracker-step.active .progressTracker-stepTilte {
+  color: var(--sep-color-primary, #0052cc);
+}
+.progressTracker-step.done .progressTracker-stepTitle,
+.progressTracker-step.done .progressTracker-stepTilte {
+  color: var(--sep-color-text, #172b4d);
 }
