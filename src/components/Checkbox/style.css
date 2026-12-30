@@ -64,7 +64,7 @@
   width: 10px;
   height: 0;
   border: none;
-  border-top: 3px solid #fff;
+  border-top: 3px solid var(--sep-color-text-inverse, #fff);
   border-radius: 0;
   transform: none;
 }
@@ -73,7 +73,7 @@
 }
 /* Keyboard focus ring on the visible square. */
 .checkbox-input:focus-visible ~ .checkbox-square {
-  outline: 2px solid var(--sep-focus-ring-color, #4c9aff);
+  outline: 2px solid var(--sep-color-primary-light, #4c9aff);
   outline-offset: 2px;
 }
 .checkbox-square:hover,

@@ -19,7 +19,7 @@
   border-color: var(--sep-color-border, #dfe1e6);
 }
 .inlineEdit-trigger:focus-visible {
-  outline: 2px solid var(--sep-focus-ring-color, #4c9aff);
+  outline: 2px solid var(--sep-color-primary-light, #4c9aff);
   outline-offset: 1px;
 }
 .inlineEdit-trigger.disabled {
@@ -41,7 +41,7 @@
 }
 .inlineEdit-input {
   padding: 4px 6px;
-  border: 2px solid var(--sep-color-primary-light, #4c9aff);
+  border: 2px solid var(--sep-color-primary-light, var(--sep-color-primary-light, #4c9aff));
   border-radius: 4px;
   background: var(--sep-color-surface, #fff);
   color: var(--sep-color-text, #172b4d);

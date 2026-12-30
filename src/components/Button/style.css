@@ -266,7 +266,7 @@
 
 /* Keyboard focus ring (matches the design-system focus token). */
 .button:focus-visible {
-  outline: 2px solid var(--sep-focus-ring-color, #4c9aff);
+  outline: 2px solid var(--sep-color-primary-light, #4c9aff);
   outline-offset: 2px;
   box-shadow: 0 0 0 4px rgba(76, 154, 255, 0.2);
 }

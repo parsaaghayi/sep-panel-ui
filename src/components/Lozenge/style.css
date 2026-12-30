@@ -38,7 +38,7 @@
 }
 .lozenge-warning {
   background: rgba(255, 171, 0, 0.18);
-  color: #7a4a00;
+  color: var(--sep-color-warning-active, #ff991f);
 }
 .lozenge-danger {
   background: rgba(222, 53, 11, 0.12);

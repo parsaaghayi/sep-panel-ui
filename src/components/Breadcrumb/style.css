@@ -33,7 +33,7 @@
   text-decoration: underline;
 }
 .breadcrumb-link:focus-visible {
-  outline: 2px solid var(--sep-focus-ring-color, #4c9aff);
+  outline: 2px solid var(--sep-color-primary-light, #4c9aff);
   outline-offset: 2px;
   border-radius: 2px;
 }
