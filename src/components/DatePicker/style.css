@@ -346,6 +346,18 @@
   cursor: not-allowed;
 }
 
+/* Portalled calendar wrapper: pinned by useFloatingPosition (fixed) */
+.datePicker-portalWrap {
+  position: fixed;
+  z-index: 1200;
+}
+.datePicker-portalWrap .datePicker-calendar {
+  position: static;
+  margin-top: 0;
+  max-height: inherit;
+  overflow-y: auto;
+}
+
 /* Calendar Styles */
 .datePicker-calendar {
   position: absolute;

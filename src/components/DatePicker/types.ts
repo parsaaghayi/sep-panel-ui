@@ -194,6 +194,11 @@ export interface PickerInputProps {
   /** Where the calendar popover opens (default: "bottom"). "auto" picks
    *  the side with more viewport space. */
   dropdownPosition?: DropdownPositionType;
+  /** Render the calendar in a portal on `<body>` (fixed positioning, immune
+   *  to ancestor `overflow`). Defaults to `false` (legacy inline behaviour).
+   *  Useful inside scrollable modal bodies: the popover follows the field
+   *  on scroll/resize and closes when the field leaves the viewport. */
+  portal?: boolean;
 }
 
 export interface DatePickerProps<O extends "date" | "string" = "date">

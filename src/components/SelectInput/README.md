@@ -88,6 +88,7 @@ function MyComponent() {
 | `setSelectedOption` | `React.Dispatch<React.SetStateAction<{ label: string; value: string \| number } \| null>>` | - | setter وضعیت انتخاب (controlled) |
 | `onChange` | `(option: { label: string; value: string \| number } \| null) => void` | - | کال‌بک تغییر انتخاب/پاک کردن |
 | `dropdownPosition` | `"auto" \| "bottom" \| "bottom-start" \| "bottom-end" \| "top" \| "top-start" \| "top-end"` | `"bottom"` | موقعیت منوی کشویی |
+| `portal` | `boolean` | `false` | رندر منو در Portal روی `<body>` با جای‌گذاری fixed؛ برای بدنه‌های اسکرولی مودال (منو بریده نمی‌شود، با اسکرول/تغییر اندازه جابه‌جا می‌شود و اگر فیلد از دید خارج شود بسته می‌شود). پیش‌فرض همان رفتار قدیمی inline است |
 | `loading` | `boolean` | `false` | نمایش حالت بارگذاری (اولویت بالاتر از error/options/empty) |
 | `loadingText` | `string` | `"در حال بارگذاری..."` | متن حالت بارگذاری |
 | `errorMessage` | `string` | - | پیام خطا (وقتی `loading` نیست) |

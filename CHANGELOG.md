@@ -9,6 +9,20 @@ fixes or internal refactors as patch releases.
 
 ## [Unreleased]
 
+## [0.21.0] - 2026-12-30
+
+### Added
+
+- Optional portal rendering for dropdowns/calendars: `SelectInput` and the
+  calendar pickers accept `portal?: boolean` (default `false`, legacy inline
+  behaviour unchanged). When enabled, the menu/calendar is portalled to
+  `<body>` with fixed positioning so it is never clipped by a scrollable
+  ancestor's `overflow` (e.g. a modal body with fixed header/footer). It is
+  anchored and RTL-aware, flips/clamps within the viewport, follows the
+  field on scroll/resize, and closes when the field leaves the viewport.
+  Clicks inside the portal do not close the host dialog, and Escape closes
+  the popover first. The shared `useFloatingPosition` hook is exported.
+
 ## [0.20.1] - 2026-12-28
 
 ### Fixed
@@ -332,7 +346,8 @@ is additive: no existing prop, export, or DOM contract was changed.
 - Priority order for SelectInput states: loading > error > options > empty.
 - Keyboard navigation and an accessible retry action for the error state.
 
-[Unreleased]: https://github.com/parsaaghayi/sep-panel-ui/compare/v0.20.1...HEAD
+[Unreleased]: https://github.com/parsaaghayi/sep-panel-ui/compare/v0.21.0...HEAD
+[0.21.0]: https://github.com/parsaaghayi/sep-panel-ui/compare/v0.20.1...v0.21.0
 [0.20.1]: https://github.com/parsaaghayi/sep-panel-ui/compare/v0.20.0...v0.20.1
 [0.20.0]: https://github.com/parsaaghayi/sep-panel-ui/compare/v0.19.0...v0.20.0
 [0.19.0]: https://github.com/parsaaghayi/sep-panel-ui/compare/v0.18.0...v0.19.0

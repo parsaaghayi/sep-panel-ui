@@ -72,7 +72,9 @@ export function useFocusTrap<T extends HTMLElement>(
 
     const handleKeyDown = (event: KeyboardEvent) => {
       if (event.key === "Escape") {
-        onEscape?.();
+        // An inner popover (select menu / calendar) that already handled
+        // Escape prevents the default; only close when nobody did.
+        if (!event.defaultPrevented) onEscape?.();
         return;
       }
       if (event.key !== "Tab") return;

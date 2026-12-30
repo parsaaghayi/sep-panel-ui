@@ -1,6 +1,6 @@
 import React from "react";
 import { render, fireEvent, screen, within } from "@testing-library/react";
-import SelectInput from "./SelectInput";
+import SelectInput, { type SelectOptionType } from "./SelectInput";
 
 describe("SelectInput", () => {
   test("supports translated labels and preserves explicit text overrides", () => {
@@ -539,6 +539,63 @@ describe("SelectInput", () => {
     fireEvent.change(search, { target: { value: "zzz" } });
     expect(screen.getByText("نتیجه‌ای یافت نشد")).toBeInTheDocument();
     expect(screen.queryByRole("option", { name: "Apple" })).not.toBeInTheDocument();
+  });
+
+  test("portal mode renders the menu on document.body and still selects", () => {
+    const onChange = jest.fn();
+    function Harness() {
+      const [selected, setSelected] = React.useState<SelectOptionType | null>(null);
+      return (
+        <div style={{ overflow: "hidden", height: 60 }}>
+          <SelectInput
+            id="portal-owner"
+            label="status"
+            placeHolder="choose"
+            menuItems={[{ label: "Active", value: "active" }]}
+            selectedOption={selected}
+            setSelectedOption={setSelected}
+            onChange={onChange}
+            portal
+          />
+        </div>
+      );
+    }
+    render(<Harness />);
+    const combobox = screen.getByRole("combobox");
+    fireEvent.click(combobox);
+    const menu = document.querySelector(".selectInput-menu")!;
+    expect(menu).toHaveAttribute("data-portal", "true");
+    expect(document.body.contains(menu)).toBe(true);
+    expect(
+      screen.getByRole("combobox").closest(".selectInput-container")?.contains(menu),
+    ).toBe(false);
+    fireEvent.click(screen.getByRole("option", { name: "Active" }));
+    expect(onChange).toHaveBeenCalledWith({ label: "Active", value: "active" });
+    expect(screen.getByText("Active")).toBeInTheDocument();
+  });
+
+  test("portal: Escape closes the menu first (not the surrounding dialog)", () => {
+    const onClose = jest.fn();
+    render(
+      <div role="dialog" aria-label="filters" onKeyDown={onClose}>
+        <SelectInput
+          label="status"
+          placeHolder="choose"
+          menuItems={[{ label: "Active", value: "active" }]}
+          selectedOption={null}
+          setSelectedOption={() => {}}
+          onChange={() => {}}
+          portal
+        />
+      </div>,
+    );
+    const combobox = screen.getByRole("combobox");
+    combobox.focus();
+    fireEvent.click(combobox);
+    expect(screen.getByRole("listbox")).toBeInTheDocument();
+    fireEvent.keyDown(combobox, { key: "Escape" });
+    expect(screen.queryByRole("listbox")).not.toBeInTheDocument();
+    expect(onClose).not.toHaveBeenCalled();
   });
 
   test("ReactNode label and hint", () => {

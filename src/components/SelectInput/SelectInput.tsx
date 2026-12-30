@@ -1,6 +1,8 @@
 import React, { useState, useRef, useEffect, useId } from "react";
+import { createPortal } from "react-dom";
 import "./style.css";
 import useAsyncState from "../../hooks/useAsyncState";
+import { useFloatingPosition, type ResolvedFloatingPlacement } from "../../hooks/useFloatingPosition";
 import {
   CharacterCounter,
   hasAdornment,
@@ -108,6 +110,11 @@ export type SelectInputPropsType = {
   /** Called with the selected option (or null), not a DOM event, before setSelectedOption. */
   onChange: (option: optionType | null) => void;
   dropdownPosition?: DropdownPositionType;
+  /** Render the menu in a portal on `<body>` (fixed positioning, immune to
+   *  ancestor `overflow`). Defaults to `false` (legacy inline behaviour).
+   *  Useful inside scrollable modal bodies: the menu follows the field on
+   *  scroll/resize and closes when the field leaves the viewport. */
+  portal?: boolean;
   loading?: boolean;
   loadingText?: string;
   errorMessage?: string;
@@ -152,6 +159,7 @@ const SelectInput = React.forwardRef<HTMLDivElement, SelectInputPropsType>(({
   setSelectedOption,
   onChange,
   dropdownPosition,
+  portal = false,
   loading,
   loadingText,
   errorMessage,
@@ -176,6 +184,19 @@ const SelectInput = React.forwardRef<HTMLDivElement, SelectInputPropsType>(({
   const inputRef = useRef<HTMLDivElement>(null);
   const menuRef = useRef<HTMLDivElement>(null);
   const menuItemRefs = useRef<(HTMLDivElement | null)[]>([]);
+
+  const closeMenu = React.useCallback(() => {
+    setIsOpen(false);
+    setHighlightedIndex(-1);
+  }, []);
+  const floating = useFloatingPosition({
+    open: portal && isOpen,
+    anchorRef: inputRef,
+    floatingRef: menuRef,
+    placement: dropdownPosition,
+    onAnchorOutOfView: closeMenu,
+  });
+  const effectivePosition: ResolvedFloatingPlacement = portal ? floating.placement : resolvedPosition;
 
   const reactId = useId();
   const baseId = id ?? `select-input-${reactId.replace(/:/g, "")}`;
@@ -245,11 +266,15 @@ const SelectInput = React.forwardRef<HTMLDivElement, SelectInputPropsType>(({
           ? flatOptions.findIndex((item) => item.value === selectedOption.value)
           : -1;
         setHighlightedIndex(currentIndex >= 0 ? currentIndex + 1 : 0);
-      } else {
-        setHighlightedIndex(-1);
       }
+      setIsOpen(true);
+    } else if (!portal) {
+      // Legacy toggle only outside portal mode: in portal mode the
+      // outside-click handler already closed the menu on mousedown, so a
+      // trigger click while open means "open again", never toggle twice.
+      setIsOpen(false);
+      setHighlightedIndex(-1);
     }
-    setIsOpen((prev) => !prev);
   }
 
   function setSelectedOptionValue(option: optionType) {
@@ -314,6 +339,7 @@ const SelectInput = React.forwardRef<HTMLDivElement, SelectInputPropsType>(({
 
       case "Escape":
         event.preventDefault();
+        event.stopPropagation();
         if (isOpen) {
           setIsOpen(false);
           setHighlightedIndex(-1);
@@ -381,6 +407,7 @@ const SelectInput = React.forwardRef<HTMLDivElement, SelectInputPropsType>(({
       }
     } else if (event.key === "Escape") {
       event.preventDefault();
+      event.stopPropagation();
       setIsOpen(false);
       setHighlightedIndex(-1);
       inputRef.current?.focus();
@@ -415,7 +442,14 @@ const SelectInput = React.forwardRef<HTMLDivElement, SelectInputPropsType>(({
   useEffect(() => {
     if (typeof document === "undefined") return;
     function handleClickOutside(event: MouseEvent) {
-      if (containerRef.current && !containerRef.current.contains(event.target as Node)) {
+      const target = event.target as Node;
+      const insideContainer = containerRef.current?.contains(target);
+      const insideTrigger = inputRef.current?.contains(target);
+      const insideMenu = menuRef.current?.contains(target);
+      // Portal clicks land outside the container in the DOM; ignore them so
+      // selecting an option (or clicking inside the menu) never closes first.
+      // Trigger clicks are exempt too: openMenu handles toggling.
+      if (!insideContainer && !insideTrigger && !insideMenu) {
         setIsOpen(false);
         setHighlightedIndex(-1);
       }
@@ -452,6 +486,11 @@ const SelectInput = React.forwardRef<HTMLDivElement, SelectInputPropsType>(({
   useEffect(() => {
     if (!isOpen) setSearchQuery("");
   }, [isOpen]);
+
+  useEffect(() => {
+    if (portal && isOpen) floating.update();
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [portal, isOpen, visibleOptions.length]);
 
   const {
     valueDirection: resolvedValueDirection,
@@ -506,24 +545,8 @@ const SelectInput = React.forwardRef<HTMLDivElement, SelectInputPropsType>(({
     return [...acc, renderOption(item, `f${groupKey}`)];
   }, []);
 
-  return (
-    <div
-      ref={(node) => {
-        containerRef.current = node;
-        if (typeof ref === "function") ref(node);
-        else if (ref) ref.current = node;
-      }}
-      className={`selectInput-container ${disabled ? "disabled" : ""} ${
-        className ? className : ""
-      } ${
-        resolvedPlaceholderDirection
-          ? `selectInput-placeholder-${resolvedPlaceholderDirection} selectInput-placeholderDirection-${resolvedPlaceholderDirection} placeholder-${resolvedPlaceholderDirection}`
-          : ""
-      } ${resolvedValueDirection ? `selectInput-value-${resolvedValueDirection}` : ""}`}
-      style={resolvedValueDirection ? { direction: resolvedValueDirection } : undefined}
-      data-value-direction={resolvedValueDirection}
-      data-placeholder-direction={resolvedPlaceholderDirection}
-    >
+  const triggerAndStatus = (
+    <>
       <div className="selectInput-title">
         <div className="selectInput-title-text" onClick={openMenu}>
           {label}
@@ -622,9 +645,16 @@ const SelectInput = React.forwardRef<HTMLDivElement, SelectInputPropsType>(({
           {statusMessage}
         </div>
       ) : null}
+    </>
+  );
 
-      {isOpen ? (
-        <div ref={menuRef} className={`selectInput-menu ${resolvedPosition}`}>
+  const portalMenu = isOpen ? (
+        <div
+          ref={menuRef}
+          data-portal={portal || undefined}
+          className={`selectInput-menu ${portal ? `selectInput-menu-portal ${effectivePosition}` : resolvedPosition}`}
+          style={portal ? floating.style : undefined}
+        >
           {searchable && hasOptions ? (
             <div className="selectInput-searchRow">
               <input
@@ -706,9 +736,37 @@ const SelectInput = React.forwardRef<HTMLDivElement, SelectInputPropsType>(({
             </div>
           ) : null}
         </div>
-      ) : null}
-    </div>
+  ) : null;
+
+  const body = (
+    <div
+      ref={(node) => {
+        containerRef.current = node;
+        if (typeof ref === "function") ref(node);
+        else if (ref) ref.current = node;
+      }}
+      className={`selectInput-container ${disabled ? "disabled" : ""} ${
+        className ? className : ""
+      } ${
+        resolvedPlaceholderDirection
+          ? `selectInput-placeholder-${resolvedPlaceholderDirection} selectInput-placeholderDirection-${resolvedPlaceholderDirection} placeholder-${resolvedPlaceholderDirection}`
+          : ""
+      } ${resolvedValueDirection ? `selectInput-value-${resolvedValueDirection}` : ""}`}
+      style={resolvedValueDirection ? { direction: resolvedValueDirection } : undefined}
+      data-value-direction={resolvedValueDirection}
+      data-placeholder-direction={resolvedPlaceholderDirection}
+    >{triggerAndStatus}{!portal ? portalMenu : null}</div>
   );
+
+  if (portal && portalMenu && typeof document !== "undefined") {
+    return (
+      <>
+        {body}
+        {createPortal(portalMenu, document.body)}
+      </>
+    );
+  }
+  return body;
 });
 
 SelectInput.displayName = "SelectInput";

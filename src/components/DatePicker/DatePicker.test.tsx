@@ -678,6 +678,50 @@ describe("DatePicker", () => {
     expect(screen.queryByRole("button", { name: "پاک کردن" })).not.toBeInTheDocument();
   });
 
+  test("portal mode renders the calendar on document.body; picking still works", () => {
+    render(
+      <div style={{ overflow: "hidden", height: 60 }}>
+        <DatePicker
+          id="portal-owner"
+          label="Date"
+          value={null}
+          onChange={mockOnChange}
+          locale="fa"
+          portal
+        />
+      </div>,
+    );
+    const input = screen.getByRole("textbox");
+    fireEvent.click(input);
+    const calendar = document.querySelector(".datePicker-calendar")!;
+    const wrap = calendar.closest(".datePicker-portalWrap")!;
+    expect(wrap).toHaveAttribute("data-portal", "true");
+    expect(document.body.contains(wrap)).toBe(true);
+    expect(input.closest(".datePicker-container")?.contains(wrap)).toBe(false);
+
+    const day = Array.from(document.querySelectorAll(".datePicker-calendar-day")).find(
+      (el) => el.textContent?.trim() === "۱۵" && !el.className.includes("otherMonth"),
+    )!;
+    fireEvent.click(day);
+    expect(mockOnChange).toHaveBeenCalledTimes(1);
+    expect(document.querySelector(".datePicker-calendar")).toBeNull();
+  });
+
+  test("portal: Escape closes the calendar first (not the surrounding dialog)", () => {
+    const onClose = jest.fn();
+    render(
+      <div role="dialog" aria-label="filters" onKeyDown={onClose}>
+        <DatePicker id="portal-esc" label="Date" value={null} onChange={mockOnChange} locale="fa" portal />
+      </div>,
+    );
+    const input = screen.getByRole("textbox");
+    fireEvent.click(input);
+    expect(document.querySelector(".datePicker-calendar")).not.toBeNull();
+    fireEvent.keyDown(document, { key: "Escape" });
+    expect(document.querySelector(".datePicker-calendar")).toBeNull();
+    expect(onClose).not.toHaveBeenCalled();
+  });
+
   test("date input defaults autocomplete off (no browser autofill suggestions)", () => {
     render(<DatePicker id="ac-off" label="Date" value={null} onChange={mockOnChange} />);
     expect(screen.getByRole("textbox")).toHaveAttribute("autocomplete", "off");

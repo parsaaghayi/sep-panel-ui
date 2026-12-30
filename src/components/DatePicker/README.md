@@ -80,6 +80,21 @@ function MyComponent() {
 - `rangePresets`: دکمه‌های انتخاب سریع کنار تقویم (فقط RangePicker) - آرایه‌ای از `{ label, amount, unit }` که unit می‌تواند "day" | "week" | "month" | "year" باشد؛ کلیک روی هر دکمه بازه «از `amount` واحد قبل تا امروز» را انتخاب می‌کند
 - `presetsPosition`: محل نمایش دکمه‌های انتخاب سریع — "bottom" ردیف افقی زیر تقویم (با flex-wrap) | "start" ستون سمت شروع (در RTL: راست) | "end" ستون سمت پایان (در RTL: چپ) - پیش‌فرض: "end"
 
+### Portal (تقویم خارج از بدنهٔ اسکرولی)
+
+- `portal` (پیش‌فرض `false`): تقویم در Portal روی `<body>` با جای‌گذاری fixed رندر می‌شود تا زیر overflow بدنهٔ اسکرولی مودال بریده نشود. موقعیت نسبت به فیلد در RTL درست تراز می‌شود، با اسکرول/تغییر اندازهٔ پنجره به‌روز می‌شود و اگر فیلد از محدودهٔ دید خارج شود تقویم بسته می‌شود. کلیک داخل تقویم مودال را نمی‌بندد و Escape ابتدا تقویم را می‌بندد.
+
+```tsx
+<DatePicker
+  id="birthdate"
+  label="تاریخ تولد"
+  portal
+  direction="rtl"
+  value={value}
+  onChange={setValue}
+/>
+```
+
 ### Styling Props
 
 - `size`: اندازه ("sm" | "md" | "lg") - پیش‌فرض: "md"

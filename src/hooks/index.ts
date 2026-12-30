@@ -6,6 +6,13 @@ export { useControllableState } from "./useControllableState";
 export type { UseControllableStateOptions, SetControllableState } from "./useControllableState";
 export { useFocusTrap } from "./useFocusTrap";
 export type { UseFocusTrapOptions } from "./useFocusTrap";
+export { useFloatingPosition } from "./useFloatingPosition";
+export type {
+  FloatingPlacement,
+  FloatingPosition,
+  ResolvedFloatingPlacement,
+  UseFloatingPositionOptions,
+} from "./useFloatingPosition";
 export { usePopoverPosition } from "./usePopoverPosition";
 export type {
   PopoverPlacement,

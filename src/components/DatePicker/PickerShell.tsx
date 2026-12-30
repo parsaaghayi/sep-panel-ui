@@ -1,6 +1,14 @@
 import * as React from "react";
 import { useEffect, useId, useRef, useState } from "react";
+import { createPortal } from "react-dom";
 import { PickerShellProps, DropdownPositionType, resolveDatePickerLabels } from "./types";
+import { useFloatingPosition, type ResolvedFloatingPlacement } from "../../hooks/useFloatingPosition";
+
+function resolvedPositionExternal(
+  dropdownPosition: DropdownPositionType | undefined,
+): ResolvedFloatingPlacement {
+  return dropdownPosition && dropdownPosition !== "auto" ? dropdownPosition : "bottom";
+}
 import FieldStatus from "../FieldStatus";
 import infoIcon from "../../images/info.svg";
 import successIcon from "../../images/success.svg";
@@ -58,6 +66,7 @@ const PickerShell: React.FC<PickerShellProps> = ({
   locale,
   direction,
   dropdownPosition,
+  portal = false,
   labels,
   children,
 }) => {
@@ -72,7 +81,22 @@ const PickerShell: React.FC<PickerShellProps> = ({
 
   const containerRef = useRef<HTMLDivElement>(null);
   const inputRef = useRef<HTMLInputElement>(null);
+  const calendarWrapRef = useRef<HTMLDivElement>(null);
   const [isFocused, setIsFocused] = useState(false);
+
+  const closeCalendar = React.useCallback(() => {
+    onOpenChange(false);
+  }, [onOpenChange]);
+  const floating = useFloatingPosition({
+    open: portal && open,
+    anchorRef: inputRef,
+    floatingRef: calendarWrapRef,
+    placement: dropdownPosition,
+    onAnchorOutOfView: closeCalendar,
+  });
+  const effectivePosition: ResolvedFloatingPlacement = portal
+    ? floating.placement
+    : resolvedPositionExternal(dropdownPosition);
   const [resolvedPosition, setResolvedPosition] = useState<Exclude<DropdownPositionType, "auto">>(
     dropdownPosition && dropdownPosition !== "auto" ? dropdownPosition : "bottom",
   );
@@ -99,13 +123,21 @@ const PickerShell: React.FC<PickerShellProps> = ({
     if (!open || typeof document === "undefined") return;
 
     const handleClickOutside = (event: MouseEvent) => {
-      if (containerRef.current && !containerRef.current.contains(event.target as Node)) {
+      const target = event.target as Node;
+      const insideContainer = containerRef.current?.contains(target);
+      const insideInput = inputRef.current?.contains(target);
+      const insideCalendar = calendarWrapRef.current?.contains(target);
+      if (!insideContainer && !insideInput && !insideCalendar) {
         onOpenChange(false);
       }
     };
 
     const handleKeyDown = (event: KeyboardEvent) => {
-      if (event.key === "Escape") onOpenChange(false);
+      if (event.key === "Escape") {
+        event.preventDefault();
+        event.stopPropagation();
+        onOpenChange(false);
+      }
     };
 
     document.addEventListener("mousedown", handleClickOutside);
@@ -212,7 +244,8 @@ const PickerShell: React.FC<PickerShellProps> = ({
 
   const handleContainerClick = () => {
     if (!canToggle) return;
-    onOpenChange(!open);
+    if (!portal) onOpenChange(!open);
+    else if (!open) onOpenChange(true);
   };
 
   const handleIconClick = (event: React.MouseEvent) => {
@@ -220,14 +253,15 @@ const PickerShell: React.FC<PickerShellProps> = ({
     if (iconClick) {
       iconClick();
     } else if (canToggle) {
-      onOpenChange(!open);
+      if (!portal) onOpenChange(!open);
+      else if (!open) onOpenChange(true);
     }
   };
 
-  return (
+  const body = (
     <div
       ref={containerRef}
-      className={`datePicker-container datePicker-dropdown-${resolvedPosition} ${
+      className={`datePicker-container datePicker-dropdown-${portal ? effectivePosition : resolvedPosition} ${
         fullWidth ? "datePicker-fullWidth" : ""
       } datePicker-${size} datePicker-${variant} datePicker-${color} ${
         resolvedPlaceholderDirection
@@ -384,7 +418,7 @@ const PickerShell: React.FC<PickerShellProps> = ({
         </p>
       ) : null}
 
-      {open && !loading && children}
+      {open && !loading && !portal ? children : null}
 
       {loading ? (
         <FieldStatus
@@ -425,6 +459,26 @@ const PickerShell: React.FC<PickerShellProps> = ({
       ) : null}
     </div>
   );
+
+  if (portal && open && !loading && typeof document !== "undefined") {
+    return (
+      <>
+        {body}
+        {createPortal(
+          <div
+            ref={calendarWrapRef}
+            data-portal="true"
+            className={`datePicker-portalWrap datePicker-dropdown-${effectivePosition}`}
+            style={floating.style}
+          >
+            {children}
+          </div>,
+          document.body,
+        )}
+      </>
+    );
+  }
+  return body;
 };
 
 export default PickerShell;
