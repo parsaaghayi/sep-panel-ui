@@ -1,7 +1,8 @@
 import type { Meta, StoryObj } from "@storybook/react-webpack5";
-import React from "react";
+import React, { useState } from "react";
+import catalog from "../../images/figma-icons/catalog.json";
 import Icon from "./Icon";
-import { iconNames } from "./icons";
+import { figmaIcons, iconNames, type IconName } from "./icons";
 
 const meta: Meta<typeof Icon> = {
   title: "Components/Icon",
@@ -14,7 +15,7 @@ const meta: Meta<typeof Icon> = {
     name: {
       control: "select",
       options: iconNames,
-      description: "نام آیکون Figma (ست Global Icons)",
+      description: "نام آیکون در کاتالوگ Figma",
     },
     size: { control: "number", description: "اندازهٔ رندر به پیکسل" },
   },
@@ -23,27 +24,83 @@ const meta: Meta<typeof Icon> = {
 export default meta;
 type Story = StoryObj<typeof meta>;
 
-/** Every harvested Figma icon in the Global Icons set. */
-export const Gallery: Story = {
-  render: () => (
-    <div
-      style={{
-        display: "grid",
-        gridTemplateColumns: "repeat(auto-fill, 96px)",
-        gap: 16,
-      }}
-    >
-      {iconNames.map((name) => (
-        <div
-          key={name}
-          style={{ display: "flex", flexDirection: "column", alignItems: "center", gap: 6 }}
-        >
-          <Icon name={name} />
-          <span style={{ fontSize: 11, color: "#42526e", textAlign: "center" }}>{name}</span>
-        </div>
-      ))}
+function IconGallery() {
+  const [query, setQuery] = useState("");
+  const term = query.trim().toLowerCase();
+  const sections = catalog.sections.map(({ name, icons }) => ({
+    name,
+    icons: icons.filter((icon) =>
+      `${name} ${icon.name} ${icon.label} ${icon.nodeId}`.toLowerCase().includes(term),
+    ),
+  }));
+  const count = sections.reduce((total, section) => total + section.icons.length, 0);
+
+  return (
+    <div>
+      <h1>Figma icon catalog</h1>
+      <label style={{ display: "grid", maxWidth: "24rem", gap: 4 }}>
+        Search by name, group, or Figma node ID
+        <input type="search" value={query} onChange={(event) => setQuery(event.target.value)} />
+      </label>
+      <p role="status">
+        {count} {count === 1 ? "asset" : "assets"}
+      </p>
+      {sections
+        .filter(({ icons }) => icons.length > 0)
+        .map(({ name, icons }) => (
+          <section key={name}>
+            <h2>
+              {name} ({icons.length})
+            </h2>
+            <ul
+              role="list"
+              style={{
+                display: "grid",
+                gridTemplateColumns: "repeat(auto-fill, minmax(min(100%, 10rem), 1fr))",
+                padding: 0,
+                listStyle: "none",
+                gap: 16,
+              }}
+            >
+              {icons.map((icon) => (
+                <li
+                  key={icon.nodeId}
+                  style={{
+                    display: "grid",
+                    justifyItems: "center",
+                    alignContent: "start",
+                    textAlign: "center",
+                    overflowWrap: "anywhere",
+                    gap: 6,
+                  }}
+                >
+                  <img
+                    src={figmaIcons[icon.name as IconName]}
+                    alt=""
+                    width={icon.width}
+                    height={icon.height}
+                    loading="lazy"
+                    style={{ maxWidth: "100%", height: "auto" }}
+                  />
+                  <code>
+                    <bdi>{icon.name}</bdi>
+                  </code>
+                  <small>
+                    <bdi>
+                      {icon.label} · {icon.width} × {icon.height}
+                    </bdi>
+                  </small>
+                </li>
+              ))}
+            </ul>
+          </section>
+        ))}
     </div>
-  ),
+  );
+}
+
+export const Gallery: Story = {
+  render: () => <IconGallery />,
 };
 
 export const Sizes: Story = {

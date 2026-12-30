@@ -9,6 +9,21 @@ fixes or internal refactors as patch releases.
 
 ## [Unreleased]
 
+## [0.29.0] - 2026-12-30
+
+### Added
+
+- 727 original SVG exports from ADS Components - RTL, including all 351 Global
+  Icons, the other Icon page groups, File Type, Object, Priority, Bank Logo,
+  macOS Cursor, and Errors & Media artwork. Size variants and duplicate Figma
+  names are registered separately. The Storybook gallery is grouped and searchable.
+
+### Fixed
+
+- Replaced the 57 existing registry assets with original exports without changing
+  their public names. Both npm entry points embed SVGs byte-for-byte, without
+  requiring a source path or an asset server.
+
 ## [0.28.2] - 2026-12-30
 
 ### Added

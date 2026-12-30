@@ -6,7 +6,17 @@ import { dts } from "rollup-plugin-dts";
 import postcss from "rollup-plugin-postcss";
 import image from "@rollup/plugin-image";
 import peerDepsExternal from "rollup-plugin-peer-deps-external";
-import { copyFileSync, writeFileSync } from "node:fs";
+import { copyFileSync, readFileSync, writeFileSync } from "node:fs";
+
+const figmaIconAssets = {
+  name: "figma-icon-assets",
+  load(id) {
+    if (!/[\\/]src[\\/]images[\\/]figma-icons[\\/].+\.svg$/.test(id)) return null;
+    this.addWatchFile(id);
+    const src = `data:image/svg+xml;base64,${readFileSync(id, "base64")}`;
+    return `export default ${JSON.stringify(src)};`;
+  },
+};
 
 const packageMetadata = {
   name: "package-metadata",
@@ -49,6 +59,7 @@ export default [
         ],
       }),
       postcss(),
+      figmaIconAssets,
       image(),
       // Every component is a client component (hooks/state). The directive lets
       // Next.js App Router / React Server Components consumers import the

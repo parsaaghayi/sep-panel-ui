@@ -1,5 +1,6 @@
 import assert from "node:assert/strict";
 import { execFileSync } from "node:child_process";
+import { createHash } from "node:crypto";
 import fs from "node:fs";
 import { createRequire } from "node:module";
 import path from "node:path";
@@ -25,14 +26,29 @@ assert.equal(pkg.exports?.["."]?.import?.types, "./dist/index.d.mts");
 assert.equal(pkg.exports?.["."]?.require?.default, "./dist/cjs/index.js");
 assert.equal(pkg.exports?.["."]?.require?.types, "./dist/index.d.ts");
 assert.ok(pkg.sideEffects?.includes("**/*.css"), "package.json must declare CSS side effects");
-assert.ok(pkg.sideEffects?.includes("./dist/esm/index.js"), "ESM entry must be a declared side effect");
-assert.ok(pkg.sideEffects?.includes("./dist/cjs/index.js"), "CJS entry must be a declared side effect");
+assert.ok(
+  pkg.sideEffects?.includes("./dist/esm/index.js"),
+  "ESM entry must be a declared side effect",
+);
+assert.ok(
+  pkg.sideEffects?.includes("./dist/cjs/index.js"),
+  "CJS entry must be a declared side effect",
+);
 assert.equal(pkg.types, "./dist/index.d.ts", "package.json must declare the top-level types entry");
-assert.equal(pkg.publishConfig?.access, "public", "package must publish with public access by default");
+assert.equal(
+  pkg.publishConfig?.access,
+  "public",
+  "package must publish with public access by default",
+);
 assert.ok(pkg.engines?.node, "package.json must declare a Node engine range");
-assert.ok(pkg.repository?.url?.includes("github.com"), "package.json must link the source repository");
+assert.ok(
+  pkg.repository?.url?.includes("github.com"),
+  "package.json must link the source repository",
+);
 
-const esmPackageType = JSON.parse(fs.readFileSync(path.join(root, "dist/esm/package.json"), "utf8"));
+const esmPackageType = JSON.parse(
+  fs.readFileSync(path.join(root, "dist/esm/package.json"), "utf8"),
+);
 assert.equal(esmPackageType.type, "module");
 
 const esm = await import("@parsaaghayi/sep-panel-ui");
@@ -43,12 +59,51 @@ assert.equal(esm.defaultFieldStatusLabels?.retry, "تلاش مجدد");
 assert.equal(esm.defaultTextFieldLabels?.validating, "در حال بررسی...");
 assert.equal(esm.defaultDatePickerLabels?.fa?.previous, "قبلی");
 assert.equal(esm.defaultDatePickerLabels?.en?.previous, "previous");
-assert.equal(typeof esm.resolveDatePickerLabels, "function", "ESM entry should export resolveDatePickerLabels");
+assert.equal(
+  typeof esm.resolveDatePickerLabels,
+  "function",
+  "ESM entry should export resolveDatePickerLabels",
+);
 
 const requireFromHere = createRequire(import.meta.url);
 const cjs = requireFromHere("@parsaaghayi/sep-panel-ui");
 assert.ok(cjs.Button, "CJS entry should export Button");
 assert.ok(cjs.SelectInput, "CJS entry should export SelectInput");
+
+const catalogRoot = path.join(root, "src/images/figma-icons");
+const catalog = JSON.parse(fs.readFileSync(path.join(catalogRoot, "catalog.json"), "utf8"));
+const icons = catalog.sections.flatMap(({ icons }) => icons);
+const expectedIconNames = icons.map(({ name }) => name).sort();
+const svgPrefix = "data:image/svg+xml;base64,";
+assert.equal(new Set(expectedIconNames).size, icons.length, "Catalog names must be distinct");
+assert.equal(
+  new Set(icons.map(({ nodeId }) => nodeId)).size,
+  icons.length,
+  "Figma nodes must be distinct",
+);
+
+for (const [moduleType, entry] of [
+  ["ESM", esm],
+  ["CJS", cjs],
+]) {
+  assert.ok(entry.Icon, `${moduleType} entry should export Icon`);
+  assert.deepEqual([...entry.iconNames].sort(), expectedIconNames);
+  assert.deepEqual(Object.keys(entry.figmaIcons).sort(), expectedIconNames);
+  for (const { name, file, sha256 } of icons) {
+    const src = entry.figmaIcons[name];
+    const original = fs.readFileSync(path.join(catalogRoot, file));
+    assert.equal(
+      createHash("sha256").update(original).digest("hex"),
+      sha256,
+      `${file} must match its original Figma export`,
+    );
+    assert.ok(src.startsWith(svgPrefix), `${moduleType} icon ${name} must be self-contained`);
+    assert.ok(
+      Buffer.from(src.slice(svgPrefix.length), "base64").equals(original),
+      `${moduleType} icon ${name} must preserve the exported SVG bytes`,
+    );
+  }
+}
 
 for (const typesFile of ["dist/index.d.ts", "dist/index.d.mts"]) {
   const declarations = fs.readFileSync(path.join(root, typesFile), "utf8");
@@ -72,7 +127,10 @@ for (const bundle of ["dist/esm/index.js", "dist/cjs/index.js"]) {
     `${bundle} must start with the "use client" directive for React Server Components consumers`,
   );
   assert.ok(!code.includes("/src/images/"), `${bundle} must not reference source-tree images`);
-  assert.ok(!code.includes("src/styles/tokens.css"), `${bundle} must not reference source CSS paths`);
+  assert.ok(
+    !code.includes("src/styles/tokens.css"),
+    `${bundle} must not reference source CSS paths`,
+  );
 }
 
 const packOutput =
@@ -93,10 +151,21 @@ for (const expected of [...requiredDistFiles, "package.json", "README.md"]) {
 }
 
 for (const packedPath of packedPaths) {
-  assert.ok(!packedPath.startsWith("src/"), `npm pack must not include source files: ${packedPath}`);
+  assert.ok(
+    !packedPath.startsWith("src/"),
+    `npm pack must not include source files: ${packedPath}`,
+  );
   assert.ok(!packedPath.startsWith("scripts/"), `npm pack must not include scripts: ${packedPath}`);
-  assert.ok(!packedPath.startsWith("graphify-out/"), `npm pack must not include graph output: ${packedPath}`);
-  assert.ok(!packedPath.startsWith(".storybook/"), `npm pack must not include Storybook config: ${packedPath}`);
+  assert.ok(
+    !packedPath.startsWith("graphify-out/"),
+    `npm pack must not include graph output: ${packedPath}`,
+  );
+  assert.ok(
+    !packedPath.startsWith(".storybook/"),
+    `npm pack must not include Storybook config: ${packedPath}`,
+  );
 }
 
-console.log(`Package smoke passed: ESM/CJS/types resolve and npm pack contains ${packedPaths.size} intended files.`);
+console.log(
+  `Package smoke passed: ESM/CJS/types resolve and npm pack contains ${packedPaths.size} intended files.`,
+);
