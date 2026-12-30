@@ -9,6 +9,13 @@ fixes or internal refactors as patch releases.
 
 ## [Unreleased]
 
+## [0.28.1] - 2026-12-30
+
+### Added
+
+- 3 more harvested Figma icons: compare, hambuger (Figma layer name),
+  hand-scroll. Registry now holds 48 icons; harvesting continues.
+
 ## [0.28.0] - 2026-12-30
 
 ### Added

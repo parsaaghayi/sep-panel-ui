@@ -13,12 +13,15 @@ import iconBalini from "../../images/figma-icons/global/balini.svg";
 import iconCheckmark from "../../images/figma-icons/global/checkmark.svg";
 import iconClock from "../../images/figma-icons/global/clock.svg";
 import iconClub from "../../images/figma-icons/global/club.svg";
+import iconCompare from "../../images/figma-icons/global/compare.svg";
 import iconDoctor from "../../images/figma-icons/global/doctor.svg";
 import iconDormitory from "../../images/figma-icons/global/dormitory.svg";
 import iconEducationalHat from "../../images/figma-icons/global/educational-hat.svg";
 import iconFreeFood from "../../images/figma-icons/global/free-food.svg";
 import iconGame from "../../images/figma-icons/global/game.svg";
+import iconHambuger from "../../images/figma-icons/global/hambuger.svg";
 import iconHamburger from "../../images/figma-icons/global/hamburger.svg";
+import iconHandScroll from "../../images/figma-icons/global/hand-scroll.svg";
 import iconHide from "../../images/figma-icons/global/hide.svg";
 import iconHome from "../../images/figma-icons/global/home.svg";
 import iconJob from "../../images/figma-icons/global/job.svg";
@@ -60,12 +63,15 @@ export const iconNames = [
   "checkmark",
   "clock",
   "club",
+  "compare",
   "doctor",
   "dormitory",
   "educational-hat",
   "free-food",
   "game",
+  "hambuger",
   "hamburger",
+  "hand-scroll",
   "hide",
   "home",
   "job",
@@ -110,12 +116,15 @@ export const figmaIcons: Record<IconName, string> = {
   "checkmark": iconCheckmark,
   "clock": iconClock,
   "club": iconClub,
+  "compare": iconCompare,
   "doctor": iconDoctor,
   "dormitory": iconDormitory,
   "educational-hat": iconEducationalHat,
   "free-food": iconFreeFood,
   "game": iconGame,
+  "hambuger": iconHambuger,
   "hamburger": iconHamburger,
+  "hand-scroll": iconHandScroll,
   "hide": iconHide,
   "home": iconHome,
   "job": iconJob,
