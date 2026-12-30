@@ -9,6 +9,13 @@ fixes or internal refactors as patch releases.
 
 ## [Unreleased]
 
+## [0.23.1] - 2026-12-30
+
+### Fixed
+
+- `Blanket`: dimmed overlay opacity corrected to the Figma value
+  (Neutral Alpha N100A at 54%, was 45%).
+
 ### Added
 
 - `Breadcrumb`: optional per-item leading icon tile (`icon` /

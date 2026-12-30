@@ -11,7 +11,9 @@
   text-align: center;
   z-index: var(--sep-z-modal, 1400);
 }
+/* Figma (Blanket): Neutral Alpha N100A at 54% over white (same fill
+   family as the Tooltip bubble). */
 .blanket-dimmed {
-  background: rgba(9, 30, 66, 0.45);
+  background: rgba(9, 30, 66, 0.54);
   color: var(--sep-color-text-inverse, #fff);
 }
