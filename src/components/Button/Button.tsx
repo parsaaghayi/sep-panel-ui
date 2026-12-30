@@ -13,7 +13,7 @@ export type ButtonPropsType = {
   label: string;
   type?: "submit" | "reset" | "button";
   colorType?: ButtonColorType;
-  /** Visual size (defaults to the historical 32px height). */
+  /** Visual size (md = Figma-measured 48px height). */
   size?: ButtonSizeType;
   /** @deprecated Use firstIconSrc instead. */
   fistIconSrc?: string;

@@ -1,10 +1,13 @@
+/* Figma (Button), measured on canvas: showcased height 48, radius 4,
+   icon glyphs 16px inside 20px icon boxes, 8px icon-text gap. Colors and
+   state shades below already match the canvas palette exactly. */
 .button {
   display: inline-flex;
-  height: 32px;
-  padding: 4px 12px;
+  height: 48px;
+  padding: 12px 16px;
   justify-content: center;
   align-items: center;
-  gap: 4px;
+  gap: 8px;
   flex-shrink: 0;
   text-align: center;
   font-size: 14px;
@@ -14,7 +17,7 @@
   border: none;
   outline: none;
   cursor: pointer;
-  border-radius: 3px;
+  border-radius: 4px;
   white-space: nowrap;
 }
 .button.base {
@@ -226,8 +229,8 @@
 }
 .button .first-icon,
 .button .last-icon {
-  width: 24px;
-  height: 24px;
+  width: 20px;
+  height: 20px;
 }
 .button-srOnly {
   position: absolute;
@@ -244,22 +247,23 @@
   cursor: progress;
 }
 
-/* Sizes (md = the historical 32px). Icons stay 24px at every size. */
+/* Sizes: md (48px) is the Figma-measured height; sm/lg step by 8 around
+   it (the Figma page showcases a single size). Icons stay 20px. */
 .button-sm {
-  height: 24px;
-  padding: 2px 8px;
-  font-size: 12px;
-  line-height: 16px;
+  height: 40px;
+  padding: 8px 12px;
+  font-size: 14px;
+  line-height: 24px;
 }
 .button-md {
-  height: 32px;
-  padding: 4px 12px;
+  height: 48px;
+  padding: 12px 16px;
   font-size: 14px;
   line-height: 24px;
 }
 .button-lg {
-  height: 40px;
-  padding: 8px 16px;
+  height: 56px;
+  padding: 16px 20px;
   font-size: 14px;
   line-height: 24px;
 }
@@ -273,16 +277,16 @@
 
 /* Icon-only: square, no visible label (label is the accessible name). */
 .button-iconOnly {
-  padding: 4px;
-  width: 32px;
+  padding: 0;
+  width: 48px;
 }
 .button-iconOnly.button-sm {
-  width: 24px;
+  width: 40px;
   padding: 0;
 }
 .button-iconOnly.button-lg {
-  width: 40px;
-  padding: 8px;
+  width: 56px;
+  padding: 0;
 }
 
 .button .button-startIcon,
@@ -290,14 +294,14 @@
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  width: 24px;
-  height: 24px;
+  width: 20px;
+  height: 20px;
   flex: 0 0 auto;
 }
 .button .button-startIcon img,
 .button .button-endIcon img {
-  width: 24px;
-  height: 24px;
+  width: 20px;
+  height: 20px;
 }
 
 /* Loading spinner (Figma: spinner replaces content, label stays for AT). */

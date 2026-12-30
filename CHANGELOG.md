@@ -9,6 +9,16 @@ fixes or internal refactors as patch releases.
 
 ## [Unreleased]
 
+## [0.24.0] - 2026-12-30
+
+### Changed
+
+- `Button`: heights remapped to the Figma-measured 48px (md; sm 40 / lg 56
+  step by 8 — the Figma page showcases a single size), radius 3→4,
+  padding/gap updated (md 12×16, gap 8), icons 24→20px. Colors and state
+  shades already matched the canvas palette. Visual size change: consumers
+  expecting the old 32px md height will see taller buttons.
+
 ## [0.23.1] - 2026-12-30
 
 ### Fixed
