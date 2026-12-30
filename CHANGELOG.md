@@ -9,6 +9,14 @@ fixes or internal refactors as patch releases.
 
 ## [Unreleased]
 
+## [0.30.0] - 2026-12-30
+
+### Added
+
+- Registered the five original EmptyState illustration variants exported from
+  their Figma component instances. The Storybook examples use these exports
+  instead of the temporary avatar illustration.
+
 ## [0.29.0] - 2026-12-30
 
 ### Added

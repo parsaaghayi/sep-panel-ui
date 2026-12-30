@@ -8092,6 +8092,66 @@
           "sha256": "b31f09aef13b8332bfebb1e667885620b1e42ad5b95c345e26eae337163e1b6e"
         }
       ]
+    },
+    {
+      "name": "Empty state / instance artwork",
+      "icons": [
+        {
+          "name": "empty-state-design",
+          "label": "DESIGN",
+          "pageId": "143-8707",
+          "nodeId": "406:1157",
+          "exportName": "DESIGN.svg",
+          "width": 300,
+          "height": 270,
+          "file": "empty-state/empty-state-design.svg",
+          "sha256": "66e0801d88d8c27cf45280177364d6fd8f9c50a1a738e6b1f74bdf3f90561ce3"
+        },
+        {
+          "name": "empty-state-new-file",
+          "label": "New file",
+          "pageId": "143-8707",
+          "nodeId": "178:9182",
+          "exportName": "New file.svg",
+          "width": 225,
+          "height": 180,
+          "file": "empty-state/empty-state-new-file.svg",
+          "sha256": "b7a9ac4eb7ddff1baba1a113f56e4b36ce37333cf8bb856c7b3a2092997d4845"
+        },
+        {
+          "name": "empty-state-empty-doc",
+          "label": "Illustration (empty doc)",
+          "pageId": "143-8707",
+          "nodeId": "755:340",
+          "exportName": "Illustration (empty doc).svg",
+          "width": 206,
+          "height": 152,
+          "file": "empty-state/empty-state-empty-doc.svg",
+          "sha256": "e2d2b2779a987808d5b28e1f2ba8a976c285de42d1e94c7550ea5aeec95806d6"
+        },
+        {
+          "name": "empty-state-save-code",
+          "label": "Illustration (Save Code)",
+          "pageId": "143-8707",
+          "nodeId": "178:9079",
+          "exportName": "Illustration (Save Code).svg",
+          "width": 206,
+          "height": 192,
+          "file": "empty-state/empty-state-save-code.svg",
+          "sha256": "825c0513dfa09ee945dfdb1270b03d54c090ddef1845153215a6217b54f94cfc"
+        },
+        {
+          "name": "empty-state-code-inspect",
+          "label": "Illustration (Code Inspect)",
+          "pageId": "143-8707",
+          "nodeId": "178:8717",
+          "exportName": "Illustration (Code Inspect).svg",
+          "width": 249,
+          "height": 211,
+          "file": "empty-state/empty-state-code-inspect.svg",
+          "sha256": "d08641a5843a1d9ff6cf213098cc16e0c50446eb3ab2d30577c3cfcfc4909f23"
+        }
+      ]
     }
   ]
 }

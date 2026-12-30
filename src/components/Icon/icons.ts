@@ -252,6 +252,11 @@ import iconEmojiPeople from "../../images/figma-icons/emoji/emoji-people.svg";
 import iconEmojiProductivity from "../../images/figma-icons/emoji/emoji-productivity.svg";
 import iconEmojiSymbols from "../../images/figma-icons/emoji/emoji-symbols.svg";
 import iconEmojiTravel from "../../images/figma-icons/emoji/emoji-travel.svg";
+import iconEmptyStateCodeInspect from "../../images/figma-icons/empty-state/empty-state-code-inspect.svg";
+import iconEmptyStateDesign from "../../images/figma-icons/empty-state/empty-state-design.svg";
+import iconEmptyStateEmptyDoc from "../../images/figma-icons/empty-state/empty-state-empty-doc.svg";
+import iconEmptyStateNewFile from "../../images/figma-icons/empty-state/empty-state-new-file.svg";
+import iconEmptyStateSaveCode from "../../images/figma-icons/empty-state/empty-state-save-code.svg";
 import iconError from "../../images/figma-icons/global/error.svg";
 import iconExport from "../../images/figma-icons/global/export.svg";
 import iconEye from "../../images/figma-icons/global/eye.svg";
@@ -981,6 +986,11 @@ export const iconNames = [
   "emoji-productivity",
   "emoji-symbols",
   "emoji-travel",
+  "empty-state-code-inspect",
+  "empty-state-design",
+  "empty-state-empty-doc",
+  "empty-state-new-file",
+  "empty-state-save-code",
   "error",
   "export",
   "eye",
@@ -1713,6 +1723,11 @@ export const figmaIcons: Record<IconName, string> = {
   "emoji-productivity": iconEmojiProductivity,
   "emoji-symbols": iconEmojiSymbols,
   "emoji-travel": iconEmojiTravel,
+  "empty-state-code-inspect": iconEmptyStateCodeInspect,
+  "empty-state-design": iconEmptyStateDesign,
+  "empty-state-empty-doc": iconEmptyStateEmptyDoc,
+  "empty-state-new-file": iconEmptyStateNewFile,
+  "empty-state-save-code": iconEmptyStateSaveCode,
   error: iconError,
   export: iconExport,
   eye: iconEye,

@@ -13,6 +13,7 @@
 }
 .emptyState-illustration {
   display: flex;
+  max-inline-size: 100%;
   align-items: center;
   justify-content: center;
   color: var(--sep-color-neutral-400, #7a869a);
