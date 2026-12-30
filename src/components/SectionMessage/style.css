@@ -1,0 +1,55 @@
+.sectionMessage {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  width: 100%;
+  padding: 16px;
+  border-radius: 6px;
+  border: 1px solid transparent;
+  box-sizing: border-box;
+}
+.sectionMessage-icon {
+  width: 24px;
+  height: 24px;
+  flex: 0 0 auto;
+  margin-top: 1px;
+}
+.sectionMessage-body {
+  flex: 1;
+  min-width: 0;
+}
+.sectionMessage-title {
+  margin: 0;
+  font-size: 16px;
+  font-weight: 600;
+  line-height: 20px;
+  color: var(--sep-color-text, #172b4d);
+}
+.sectionMessage-description {
+  margin: 4px 0 0;
+  font-size: 14px;
+  font-weight: 400;
+  line-height: 20px;
+  color: var(--sep-color-text, #172b4d);
+}
+.sectionMessage-action {
+  flex: 0 0 auto;
+  display: inline-flex;
+  align-items: center;
+}
+.sectionMessage-info {
+  background: var(--Blue-B50, var(--sep-color-primary-subtle, #deebff));
+  border-color: rgba(0, 82, 204, 0.25);
+}
+.sectionMessage-success {
+  background: var(--Green-G50, var(--sep-color-success-subtle, #e3fcef));
+  border-color: rgba(0, 135, 90, 0.25);
+}
+.sectionMessage-warning {
+  background: rgba(255, 171, 0, 0.14);
+  border-color: rgba(255, 171, 0, 0.4);
+}
+.sectionMessage-error {
+  background: rgba(222, 53, 11, 0.08);
+  border-color: rgba(222, 53, 11, 0.3);
+}
