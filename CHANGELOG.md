@@ -11,6 +11,11 @@ fixes or internal refactors as patch releases.
 
 ### Changed
 
+- Storybook demos no longer hotlink external images/icons: Avatar `Pic`
+  uses the Figma avatar tiles (Meeples/Humans/Projects, sliced losslessly
+  into `src/images/figma-avatars/` from the original strips in
+  `src/images/figma-strips/`), and Button stories use the Figma-exported
+  icons in `src/images/figma-icons/`.
 - `Avatar`: sizes remapped to the Figma Entity avatar scale (xs 24, sm 32,
   md 40, lg 96, xl 128); presence is now the Figma disc at the top-right
   perimeter (white ring, person glyph, per-size disc diameters 12/14/16/20/20)

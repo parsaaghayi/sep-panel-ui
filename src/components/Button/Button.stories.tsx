@@ -1,6 +1,9 @@
 import type { Meta, StoryObj } from "@storybook/react-webpack5";
 import Button from "./Button";
 import React from "react";
+// Figma-exported icons (user-exported from ADS Components - RTL) — no hotlinks.
+import figmaIconA from "../../images/figma-icons/frame-1000005749.svg";
+import figmaIconB from "../../images/figma-icons/frame-1000005751.svg";
 
 const meta = {
   title: "Components/Button",
@@ -36,7 +39,7 @@ const colors = ["base", "primary", "secondary", "warning", "danger", "link", "su
 export const Base: Story = {
   args: {
     label: "base button",
-    fistIconSrc: "https://www.svgrepo.com/show/532036/cloud-rain-alt.svg",
+    fistIconSrc: figmaIconA,
     disabled: false,
     onClick: onClickFunction,
     loading: false,
@@ -48,7 +51,7 @@ export const Primary: Story = {
     type: "button",
     colorType: "primary",
     loading: false,
-    lastIconSrc: "https://www.safirstores.com/assets/images/footer/product-authenticity.svg",
+    lastIconSrc: figmaIconB,
   },
 };
 export const Secondary: Story = {
@@ -57,7 +60,7 @@ export const Secondary: Story = {
     type: "button",
     colorType: "secondary",
     loading: false,
-    lastIconSrc: "https://www.safirstores.com/assets/images/footer/product-authenticity.svg",
+    lastIconSrc: figmaIconB,
   },
 };
 export const Warning: Story = {
@@ -65,7 +68,7 @@ export const Warning: Story = {
     label: "warning button",
     loading: false,
     colorType: "warning",
-    fistIconSrc: "https://www.svgrepo.com/show/532036/cloud-rain-alt.svg",
+    fistIconSrc: figmaIconA,
   },
 };
 export const Danger: Story = {
@@ -73,7 +76,7 @@ export const Danger: Story = {
     label: "danger button",
     loading: false,
     colorType: "danger",
-    fistIconSrc: "https://www.svgrepo.com/show/532036/cloud-rain-alt.svg",
+    fistIconSrc: figmaIconA,
   },
 };
 export const Link: Story = {
@@ -81,7 +84,7 @@ export const Link: Story = {
     label: "link button",
     loading: false,
     colorType: "link",
-    fistIconSrc: "https://www.svgrepo.com/show/532036/cloud-rain-alt.svg",
+    fistIconSrc: figmaIconA,
   },
 };
 export const Subtle: Story = {
@@ -89,7 +92,7 @@ export const Subtle: Story = {
     label: "subtle button",
     loading: false,
     colorType: "subtle",
-    fistIconSrc: "https://www.svgrepo.com/show/532036/cloud-rain-alt.svg",
+    fistIconSrc: figmaIconA,
   },
 };
 export const SubtelLink: Story = {
@@ -97,13 +100,13 @@ export const SubtelLink: Story = {
     label: "subtleLink button",
     loading: false,
     colorType: "subtleLink",
-    fistIconSrc: "https://www.svgrepo.com/show/532036/cloud-rain-alt.svg",
+    fistIconSrc: figmaIconA,
   },
 };
 export const Disabled: Story = {
   args: {
     label: "disabled button",
-    fistIconSrc: "https://www.svgrepo.com/show/532036/cloud-rain-alt.svg",
+    fistIconSrc: figmaIconA,
     disabled: true,
   },
 };
@@ -111,7 +114,7 @@ export const More: Story = {
   args: {
     label: "more button",
     colorType: "base",
-    fistIconSrc: "https://www.svgrepo.com/show/532036/cloud-rain-alt.svg",
+    fistIconSrc: figmaIconA,
     hasMore: true,
   },
 };
