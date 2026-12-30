@@ -22,6 +22,13 @@ fixes or internal refactors as patch releases.
   instead of a bottom dot. `away` is `#FF5630` and `offline` is `#DFE1E6`
   with a dark glyph, as on the Figma canvas.
 
+### Changed
+
+- `Banner`: rebuilt to the Figma canvas — solid bar (info slate `#42526E`,
+  warning `#FFAB00` with `#253858` text, error `#DE350B`, success green),
+  square corners, single-line height 52, centred icon+text group with a
+  Ø16 person-disc icon (knockout glyph). Was: light subtle backgrounds.
+
 ### Added
 
 - `Badge`: Figma light variants `successLight` / `dangerLight` (with new

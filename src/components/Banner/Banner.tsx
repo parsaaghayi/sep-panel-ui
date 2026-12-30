@@ -1,9 +1,5 @@
 import React from "react";
 import "./style.css";
-import Info from "./../../images/info.svg";
-import Success from "./../../images/success.svg";
-import Error from "./../../images/error.svg";
-import Warning from "./../../images/warning.svg";
 
 export type BannerKind = "info" | "success" | "warning" | "error";
 
@@ -22,12 +18,13 @@ export type BannerPropsType = {
   className?: string;
 };
 
-const ICONS: Record<BannerKind, string> = {
-  info: Info,
-  success: Success,
-  warning: Warning,
-  error: Error,
-};
+/** Figma banner icon: person glyph knocked out of a solid disc. */
+const BannerGlyph = () => (
+  <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" focusable="false">
+    <circle cx="12" cy="8" r="4" />
+    <path d="M12 13c-4 0-7 2.4-7 6v1.5h14V19c0-3.6-3-6-7-6Z" />
+  </svg>
+);
 
 /**
  * Full-width page banner (Figma: Banner / Section Message family).
@@ -51,7 +48,9 @@ const Banner: React.FC<BannerPropsType> = ({
       aria-live={isError ? "assertive" : "polite"}
       aria-atomic="true"
     >
-      <img className="banner-icon" src={ICONS[kind]} alt="" aria-hidden="true" />
+      <span className="banner-icon" aria-hidden="true">
+        <BannerGlyph />
+      </span>
       <div className="banner-body">
         {title ? <p className="banner-title">{title}</p> : null}
         {children ? <p className="banner-message">{children}</p> : null}

@@ -47,6 +47,7 @@
   --sep-color-warning: #ffab00;
   --sep-color-warning-hover: #ffc400;
   --sep-color-warning-active: #ff991f;
+  --sep-color-warning-text: #253858;
   --sep-color-success: #00875a;
   --sep-color-success-light: #36b37e;
   --sep-color-success-subtle: #e3fcef;
@@ -142,6 +143,7 @@
   --sep-color-warning: #f5cd47;
   --sep-color-warning-hover: #f8e6a0;
   --sep-color-warning-active: #e2b203;
+  --sep-color-warning-text: #253858;
   --sep-color-success: #4bce97;
   --sep-color-success-light: #7ee2b8;
   --sep-color-success-subtle: #143c2e;
