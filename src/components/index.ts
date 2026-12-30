@@ -31,6 +31,8 @@ export { default as SectionMessage } from "./SectionMessage";
 export type { SectionMessageKind, SectionMessagePropsType } from "./SectionMessage";
 export { default as Onboarding } from "./Onboarding";
 export type { OnboardingPropsType, OnboardingStepType } from "./Onboarding";
+export { default as PageTemplate } from "./PageTemplate";
+export type { PageTemplatePropsType } from "./PageTemplate";
 export { default as Breadcrumb } from "./Breadcrumb";
 export { default as Button } from "./Button";
 export { default as Checkbox } from "./Checkbox";
