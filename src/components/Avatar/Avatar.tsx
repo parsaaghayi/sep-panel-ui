@@ -8,7 +8,10 @@ export type AvatarSizeType = "xs" | "sm" | "md" | "lg" | "xl";
 export type AvatarPropsType = {
   picUrl?: string;
   className?: string;
-  /** Visual size (defaults to the historical 40px md). */
+  /**
+   * Visual size (defaults to the historical 40px md).
+   * Figma (Entity avatar) diameters: xs 24, sm 32, md 40, lg 96, xl 128.
+   */
   size?: AvatarSizeType;
   /** Two-letter initials shown when there is no image (also the fallback). */
   initials?: string;
@@ -25,6 +28,17 @@ const STATUS_CLASS: Record<NonNullable<AvatarPropsType["status"]>, string> = {
   away: "avatar-status-away",
   offline: "avatar-status-offline",
 };
+
+/**
+ * Figma presence disc glyph: a person silhouette inside the colored disc
+ * at the avatar's top-right (white on saturated discs, dark on offline).
+ */
+const StatusGlyph = () => (
+  <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" focusable="false">
+    <circle cx="12" cy="8" r="4" />
+    <path d="M12 13c-4 0-7 2.4-7 6v1.5h14V19c0-3.6-3-6-7-6Z" />
+  </svg>
+);
 
 const Avatar: React.FC<AvatarPropsType> = ({
   picUrl,
@@ -70,7 +84,9 @@ const Avatar: React.FC<AvatarPropsType> = ({
           className={`avatar-status ${STATUS_CLASS[status]}`}
           style={statusColor ? { backgroundColor: statusColor } : undefined}
           aria-hidden="true"
-        />
+        >
+          <StatusGlyph />
+        </span>
       ) : null}
     </span>
   );

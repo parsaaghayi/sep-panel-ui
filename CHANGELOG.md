@@ -9,6 +9,14 @@ fixes or internal refactors as patch releases.
 
 ## [Unreleased]
 
+### Changed
+
+- `Avatar`: sizes remapped to the Figma Entity avatar scale (xs 24, sm 32,
+  md 40, lg 96, xl 128); presence is now the Figma disc at the top-right
+  perimeter (white ring, person glyph, per-size disc diameters 12/14/16/20/20)
+  instead of a bottom dot. `away` is `#FF5630` and `offline` is `#DFE1E6`
+  with a dark glyph, as on the Figma canvas.
+
 ### Added
 
 - `Toggle`: `size="large"` variant (Figma 38×20 track, Ø16 knob, 8px start
