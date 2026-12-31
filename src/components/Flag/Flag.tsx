@@ -6,6 +6,8 @@ import Error from "../../images/figma-icons/flag/flag-error.svg";
 import Warning from "../../images/figma-icons/flag/flag-warning.svg";
 import Close from "../../images/figma-icons/flag/flag-close.svg";
 import CloseWarning from "../../images/figma-icons/flag/flag-close-warning.svg";
+import ChevronUp from "../../images/figma-icons/global/chevron-up.svg";
+import ChevronDown from "../../images/figma-icons/global/chevron-down.svg";
 
 export type FlagKind = "info" | "success" | "warning" | "error";
 
@@ -25,6 +27,12 @@ export type FlagPropsType = {
   closeLabel?: string;
   /** Auto-dismiss after N ms (0 = never; default 0). */
   autoDismiss?: number;
+  expandable?: boolean;
+  expanded?: boolean;
+  defaultExpanded?: boolean;
+  onExpandedChange?: (expanded: boolean) => void;
+  expandLabel?: string;
+  collapseLabel?: string;
   className?: string;
 };
 
@@ -50,9 +58,19 @@ const Flag: React.FC<FlagPropsType> = ({
   onClose,
   closeLabel = "بستن",
   autoDismiss = 0,
+  expandable,
+  expanded,
+  defaultExpanded,
+  onExpandedChange,
+  expandLabel = "نمایش جزئیات",
+  collapseLabel = "پنهان کردن جزئیات",
   className,
 }) => {
   const [visible, setVisible] = React.useState(true);
+  const [internalExpanded, setInternalExpanded] = React.useState(defaultExpanded ?? false);
+  const hasDisclosure = expandable ?? (expanded !== undefined || defaultExpanded !== undefined);
+  const isExpanded = expanded ?? internalExpanded;
+  const detailsId = React.useId();
 
   React.useEffect(() => {
     if (!autoDismiss) return;
@@ -70,9 +88,9 @@ const Flag: React.FC<FlagPropsType> = ({
   return (
     <div
       className={`flag flag-${kind} ${className ? className : ""}`.trim()}
-      role={isError ? "alert" : "status"}
-      aria-live={isError ? "assertive" : "polite"}
-      aria-atomic="true"
+      role={hasDisclosure ? undefined : isError ? "alert" : "status"}
+      aria-live={hasDisclosure ? undefined : isError ? "assertive" : "polite"}
+      aria-atomic={hasDisclosure ? undefined : true}
     >
       {icon !== null && icon !== false ? (
         <span className="flag-icon" aria-hidden="true">
@@ -80,10 +98,25 @@ const Flag: React.FC<FlagPropsType> = ({
         </span>
       ) : null}
       <div className="flag-body">
-        {title ? <p className="flag-title">{title}</p> : null}
-        {description ? <p className="flag-description">{description}</p> : null}
+        {title ? <p className="flag-title" role={hasDisclosure ? (isError ? "alert" : "status") : undefined}>{title}</p> : null}
+        {hasDisclosure ? (
+          <div id={detailsId} hidden={!isExpanded}>
+            {description ? <p className="flag-description">{description}</p> : null}
+            {action ? <span className="flag-action flag-disclosureAction">{action}</span> : null}
+          </div>
+        ) : description ? <p className="flag-description">{description}</p> : null}
       </div>
-      {action ? <span className="flag-action">{action}</span> : null}
+      {action && !hasDisclosure ? <span className="flag-action">{action}</span> : null}
+      {hasDisclosure ? (
+        <button type="button" className="flag-close flag-disclosure" aria-expanded={isExpanded}
+          aria-controls={detailsId} aria-label={isExpanded ? collapseLabel : expandLabel}
+          onClick={() => {
+            if (expanded === undefined) setInternalExpanded(!isExpanded);
+            onExpandedChange?.(!isExpanded);
+          }}>
+          <img src={isExpanded ? ChevronUp : ChevronDown} alt="" width={16} height={16} />
+        </button>
+      ) : null}
       {closable ? (
         <button
           type="button"

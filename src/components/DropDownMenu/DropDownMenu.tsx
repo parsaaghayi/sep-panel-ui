@@ -1,4 +1,6 @@
 import React, { useEffect, useId, useRef } from "react";
+import { createPortal } from "react-dom";
+import { useFloatingPosition } from "../../hooks/useFloatingPosition";
 import "./style.css";
 import arrowBottom from "./../../images/arrow-bottom.svg";
 import FieldStatus from "../FieldStatus";
@@ -23,6 +25,7 @@ export type DropDownMenuPropsType = AsyncStateProps & {
   closeOnOutsideClick?: boolean;
   /** Marks the menu content as empty so `emptyText` can render. */
   isEmpty?: boolean;
+  portal?: boolean;
 };
 
 const DropDownMenu = React.forwardRef<HTMLButtonElement, DropDownMenuPropsType>(({
@@ -43,9 +46,20 @@ const DropDownMenu = React.forwardRef<HTMLButtonElement, DropDownMenuPropsType>(
   onRetry,
   retryText,
   isEmpty = false,
+  portal = false,
 }, ref) => {
   const containerRef = useRef<HTMLDivElement>(null);
   const triggerRef = useRef<HTMLButtonElement>(null);
+  const bodyRef = useRef<HTMLDivElement>(null);
+  const portalled = portal && typeof document !== "undefined";
+  const floating = useFloatingPosition({
+    open: isOpen && portalled,
+    anchorRef: triggerRef,
+    floatingRef: bodyRef,
+    placement: "auto",
+    offset: 8,
+    onAnchorOutOfView: () => setIsOpen(false),
+  });
   const reactId = useId();
   const baseId = id ?? `dropdown-${reactId.replace(/:/g, "")}`;
   const triggerId = `${baseId}-trigger`;
@@ -67,7 +81,9 @@ const DropDownMenu = React.forwardRef<HTMLButtonElement, DropDownMenuPropsType>(
     if (restoreFocus) triggerRef.current?.focus();
   };
 
-  useClickOutside(containerRef, () => close(false), {
+  useClickOutside(containerRef, (event) => {
+    if (!bodyRef.current?.contains(event.target as Node)) close(false);
+  }, {
     enabled: isOpen && closeOnOutsideClick,
   });
 
@@ -76,7 +92,9 @@ const DropDownMenu = React.forwardRef<HTMLButtonElement, DropDownMenuPropsType>(
     if (typeof document === "undefined") return;
 
     const handleEscape = (event: KeyboardEvent) => {
-      if (event.key !== "Escape") return;
+      if (event.key !== "Escape" || event.defaultPrevented) return;
+      const target = event.target as Node;
+      if (containerRef.current?.contains(target) || bodyRef.current?.contains(target)) return;
       event.preventDefault();
       setIsOpen(false);
       triggerRef.current?.focus();
@@ -95,8 +113,41 @@ const DropDownMenu = React.forwardRef<HTMLButtonElement, DropDownMenuPropsType>(
     }
   };
 
+  const body = isOpen && (
+    <div
+      ref={bodyRef}
+      id={bodyId}
+      className={`DropDownMenu-body opened ${openningDirection}`}
+      data-portal={portalled || undefined}
+      data-sep-focus-anchor={portalled ? triggerId : undefined}
+      style={portalled ? { ...floating.style, maxHeight: Math.min(264, Number(floating.style.maxHeight ?? 264)) } : undefined}
+      tabIndex={portalled ? -1 : undefined}
+      aria-busy={asyncState.isLoading || undefined}
+    >
+      {asyncState.status === "content" ? children : (
+        <div className="DropDownMenu-status">
+          <FieldStatus
+            kind={asyncState.status === "loading" ? "loading" : asyncState.status === "error" ? "error" : "empty"}
+            message={asyncState.message}
+            onRetry={asyncState.status === "error" ? onRetry : undefined}
+            retryText={retryText}
+          />
+        </div>
+      )}
+    </div>
+  );
   return (
-    <div className="DropDownMenu-container" ref={containerRef}>
+    <div className="DropDownMenu-container" ref={containerRef} onKeyDown={(event) => {
+      if (!isOpen || event.defaultPrevented) return;
+      if (closeOnEscape && event.key === "Escape") {
+        event.preventDefault();
+        event.stopPropagation();
+        close(true);
+      } else if (portalled && event.key === "Tab" && !event.shiftKey && event.target === triggerRef.current) {
+        event.preventDefault();
+        bodyRef.current?.focus();
+      }
+    }}>
       <button
         ref={(node) => {
           triggerRef.current = node;
@@ -116,32 +167,7 @@ const DropDownMenu = React.forwardRef<HTMLButtonElement, DropDownMenuPropsType>(
         <img className="DropDownMenu-arrow" src={arrowBottom} alt="" aria-hidden="true" />
       </button>
 
-      {isOpen ? (
-        <div
-          id={bodyId}
-          className={`DropDownMenu-body opened ${openningDirection}`}
-          aria-busy={asyncState.isLoading || undefined}
-        >
-          {asyncState.status === "content" ? (
-            children
-          ) : (
-            <div className="DropDownMenu-status">
-              <FieldStatus
-                kind={
-                  asyncState.status === "loading"
-                    ? "loading"
-                    : asyncState.status === "error"
-                      ? "error"
-                      : "empty"
-                }
-                message={asyncState.message}
-                onRetry={asyncState.status === "error" ? onRetry : undefined}
-                retryText={retryText}
-              />
-            </div>
-          )}
-        </div>
-      ) : null}
+      {portalled && body ? createPortal(body, document.body) : body}
     </div>
   );
 });

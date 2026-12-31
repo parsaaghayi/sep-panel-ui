@@ -40,6 +40,8 @@ export interface FigmaCalendarProps {
   labels?: Partial<DatePickerLabels>;
   onSelectDate?: (date: Date) => void;
   className?: string;
+  id?: string;
+  "aria-label"?: string;
 }
 
 /**
@@ -60,6 +62,8 @@ const FigmaCalendar: React.FC<FigmaCalendarProps> = ({
   labels,
   onSelectDate,
   className,
+  id,
+  "aria-label": ariaLabel,
 }) => {
   const resolvedLabels = resolveDatePickerLabels(locale, labels);
   const initial = (): ComponentDate => {
@@ -298,6 +302,9 @@ const FigmaCalendar: React.FC<FigmaCalendarProps> = ({
 
   return (
     <div
+      id={id}
+      role={ariaLabel ? "dialog" : undefined}
+      aria-label={ariaLabel}
       className={`dp2-calendar ${actualDirection === "rtl" ? "dp2-calendar-rtl" : ""} ${
         className ? className : ""
       }`}

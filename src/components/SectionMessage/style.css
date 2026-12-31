@@ -49,6 +49,11 @@
   background: rgba(255, 171, 0, 0.14);
   border-color: rgba(255, 171, 0, 0.4);
 }
+.sectionMessage-change {
+  background: var(--Purple-P50, var(--sep-color-change-subtle, #eae6ff));
+  border-color: var(--Purple-P75, var(--sep-color-change-border, #c0b6f2));
+}
+.sectionMessage-change .sectionMessage-icon { filter: hue-rotate(35deg); }
 .sectionMessage-error {
   background: rgba(222, 53, 11, 0.08);
   border-color: rgba(222, 53, 11, 0.3);

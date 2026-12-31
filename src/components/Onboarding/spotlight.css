@@ -1,0 +1,46 @@
+.spotlight {
+  display: inline-flex;
+  position: relative;
+}
+.spotlight-trigger {
+  border: 0;
+  border-radius: var(--sep-radius-sm, 3px);
+  padding: 8px 12px;
+  min-block-size: 32px;
+  color: var(--sep-color-text, #172b4d);
+  background: var(--sep-color-surface-raised, #f4f5f7);
+  font: inherit;
+  cursor: pointer;
+}
+.spotlight-trigger[aria-expanded="true"] {
+  box-shadow: 0 0 0 3px var(--sep-color-primary, #0052cc);
+}
+.spotlight-trigger:focus-visible {
+  outline: 2px solid var(--sep-focus-ring-color, var(--sep-color-primary-light, #4c9aff));
+  outline-offset: 3px;
+}
+.spotlight-panel {
+  box-sizing: border-box;
+  position: absolute;
+  inset-block-start: calc(100% + 8px);
+  inset-inline-start: 0;
+  inline-size: min(320px, calc(100vw - 32px));
+  z-index: var(--sep-z-dropdown, 1000);
+  background: var(--sep-color-surface, #fff);
+  border-radius: var(--sep-radius-lg, 8px);
+  box-shadow: var(--sep-shadow-raised, 0 4px 12px rgba(9, 30, 66, 0.15));
+}
+.spotlight-panel[data-placement^="top"] {
+  inset-block: auto calc(100% + 8px);
+}
+.spotlight-panel[data-placement$="end"] {
+  inset-inline: auto 0;
+}
+.spotlight-panel[data-portal="true"] {
+  inset: auto;
+  overflow: auto;
+  z-index: calc(var(--sep-z-modal, 1400) + 1);
+}
+.spotlight-panel .onboarding {
+  max-inline-size: 100%;
+}

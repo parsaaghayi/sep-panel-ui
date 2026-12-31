@@ -1,0 +1,28 @@
+.datetimePicker {
+  box-sizing: border-box;
+  display: block;
+  min-inline-size: 0;
+  border: 0;
+  margin: 0;
+  padding: 0;
+}
+
+.datetimePicker-legend {
+  margin-block-end: var(--sep-space-2, 8px);
+  padding: 0;
+  font-weight: var(--sep-font-weight-semibold, 600);
+}
+
+.datetimePicker-fields {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-start;
+  gap: var(--sep-space-2, 8px);
+}
+
+.datetimePicker-fields > * {
+  flex: 1 1 150px;
+}
+.datetimePicker-fields .selectInput-container {
+  inline-size: 100%;
+}

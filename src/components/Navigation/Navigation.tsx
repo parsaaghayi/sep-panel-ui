@@ -12,6 +12,10 @@ export type NavigationItemType = {
 
 export type NavigationPropsType = {
   items: NavigationItemType[];
+  variant?: "default" | "global" | "product";
+  brand?: React.ReactNode;
+  actions?: React.ReactNode;
+  direction?: "rtl" | "ltr";
   /** Accessible name of the nav landmark. */
   "aria-label"?: string;
   className?: string;
@@ -23,6 +27,10 @@ export type NavigationPropsType = {
  */
 const Navigation: React.FC<NavigationPropsType> = ({
   items,
+  variant = "default",
+  brand,
+  actions,
+  direction,
   "aria-label": ariaLabel = "Navigation",
   className,
 }) => {
@@ -31,8 +39,11 @@ const Navigation: React.FC<NavigationPropsType> = ({
     <nav
       className={`navigation ${className ? className : ""}`.trim()}
       aria-label={ariaLabel}
+      dir={direction}
+      data-variant={variant}
       data-testid={`navigation-${baseId}`}
     >
+      {brand != null ? <div className="navigation-brand">{brand}</div> : null}
       <ul className="navigation-list">
         {items.map((item, index) => {
           const content = (
@@ -71,6 +82,7 @@ const Navigation: React.FC<NavigationPropsType> = ({
           );
         })}
       </ul>
+      {actions != null ? <div className="navigation-actions">{actions}</div> : null}
     </nav>
   );
 };

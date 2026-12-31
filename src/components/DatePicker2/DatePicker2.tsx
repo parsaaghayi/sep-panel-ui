@@ -59,6 +59,10 @@ function DatePicker2<O extends "date" | "string" = "date">(
   });
   const [open, setOpen] = useState(false);
   const [manualViewDate, setManualViewDate] = useState<Date | null>(null);
+  const inputId = React.useId();
+  const fieldId = shellProps.id ?? `date-picker-2-${inputId.replace(/:/g, "")}`;
+  const popupId = `${fieldId}-calendar`;
+  const popupOpen = open && !shellProps.disabled && !shellProps.loading && !shellProps.readOnly;
 
   const internalDate = resolveValue(value ?? null, cfg);
   const displayValue = formatForDisplay(internalDate, cfg);
@@ -66,7 +70,9 @@ function DatePicker2<O extends "date" | "string" = "date">(
   return (
     <PickerShell
       {...shellProps}
-      open={open}
+      id={fieldId}
+      popupId={popupId}
+      open={popupOpen}
       onOpenChange={setOpen}
       displayValue={displayValue}
       locale={cfg.locale}
@@ -90,8 +96,10 @@ function DatePicker2<O extends "date" | "string" = "date">(
         return phase === "change";
       }}
     >
-      {open && (
+      {popupOpen && (
         <FigmaCalendar
+          id={popupId}
+          aria-label={cfg.locale === "fa" ? "تقویم" : "Calendar"}
           calendar={cfg.calendar}
           locale={cfg.locale}
           direction={cfg.direction}
@@ -106,6 +114,7 @@ function DatePicker2<O extends "date" | "string" = "date">(
             setManualViewDate(null);
             onChange?.(makeOutput(date, cfg) as PickerOutputValue<O>);
             setOpen(false);
+            document.getElementById(fieldId)?.focus();
           }}
         />
       )}

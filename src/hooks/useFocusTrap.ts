@@ -28,7 +28,8 @@ export type UseFocusTrapOptions = {
 function getFocusable(container: HTMLElement): HTMLElement[] {
   return Array.from(container.querySelectorAll<HTMLElement>(FOCUSABLE_SELECTOR)).filter(
     (element) =>
-      !element.hasAttribute("disabled") && element.getAttribute("aria-hidden") !== "true",
+      !element.matches(":disabled, [tabindex='-1']") &&
+      !element.closest("[hidden], [inert], [aria-hidden='true']"),
   );
 }
 
@@ -70,16 +71,33 @@ export function useFocusTrap<T extends HTMLElement>(
       }
     };
 
+    const handleEscape = (event: KeyboardEvent) => {
+      if (event.key === "Escape" && !event.defaultPrevented) onEscape?.();
+    };
+
     const handleKeyDown = (event: KeyboardEvent) => {
-      if (event.key === "Escape") {
-        // An inner popover (select menu / calendar) that already handled
-        // Escape prevents the default; only close when nobody did.
-        if (!event.defaultPrevented) onEscape?.();
-        return;
-      }
-      if (event.key !== "Tab") return;
+      if (event.key !== "Tab" || event.defaultPrevented) return;
 
       const focusables = getFocusable(container);
+      const portalledFocus = new Map<HTMLElement, HTMLElement[]>();
+      for (const panel of document.querySelectorAll<HTMLElement>("[data-sep-focus-anchor]")) {
+        const anchorId = panel.dataset.sepFocusAnchor;
+        const anchor = anchorId ? document.getElementById(anchorId) : null;
+        if (anchor && focusables.includes(anchor) && !container.contains(panel)) {
+          const stops = getFocusable(panel);
+          if (stops.length) portalledFocus.set(anchor, stops);
+        }
+      }
+      if (portalledFocus.size) {
+        const order: HTMLElement[] = [];
+        for (const element of focusables) order.push(element, ...(portalledFocus.get(element) ?? []));
+        const index = order.indexOf(document.activeElement as HTMLElement);
+        if (index >= 0) {
+          event.preventDefault();
+          order[(index + (event.shiftKey ? -1 : 1) + order.length) % order.length]?.focus();
+          return;
+        }
+      }
       if (focusables.length === 0) {
         event.preventDefault();
         container.focus();
@@ -105,9 +123,11 @@ export function useFocusTrap<T extends HTMLElement>(
     focusInitial();
 
     document.addEventListener("keydown", handleKeyDown, true);
+    document.addEventListener("keydown", handleEscape);
 
     return () => {
       document.removeEventListener("keydown", handleKeyDown, true);
+      document.removeEventListener("keydown", handleEscape);
       const restoreTarget = returnFocusRef?.current ?? previouslyFocused;
       if (restoreTarget && typeof restoreTarget.focus === "function") {
         restoreTarget.focus();

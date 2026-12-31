@@ -2,6 +2,23 @@
   display: flex;
   align-items: center;
 }
+.navigation[data-variant="global"] {
+  flex-wrap: wrap;
+  gap: var(--sep-space-3, 12px);
+  padding: var(--sep-space-2, 8px) var(--sep-space-4, 16px);
+  background: var(--sep-color-surface, #fff);
+  border-block-end: 1px solid var(--sep-color-border, #dfe1e6);
+}
+.navigation[data-variant="product"] {
+  flex-direction: column;
+  align-items: stretch;
+  gap: var(--sep-space-2, 8px);
+  padding: var(--sep-space-2, 8px);
+}
+.navigation[data-variant="product"] .navigation-list { flex-direction: column; align-items: stretch; }
+.navigation[data-variant="product"] .navigation-item { box-sizing: border-box; inline-size: 100%; text-align: start; white-space: normal; }
+.navigation-brand { flex: none; font-weight: 600; }
+.navigation[data-variant="global"] .navigation-actions { margin-inline-start: auto; }
 .navigation-list {
   display: flex;
   align-items: center;

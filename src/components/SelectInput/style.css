@@ -70,6 +70,15 @@
   background: var(--sep-color-surface-raised, #f4f5f7);
 }
 
+.selectInput-container[data-spacing="compact"] .selectInput-input { padding-block: 2px; }
+.selectInput-container[data-appearance="subtle"]:not(.disabled) .selectInput-input:not(:focus):not([aria-expanded="true"]):not([aria-invalid="true"]) {
+  border-color: transparent;
+  background: transparent;
+}
+.selectInput-container[data-appearance="subtle"]:not(.disabled) .selectInput-input:hover:not(:focus):not([aria-expanded="true"]):not([aria-invalid="true"]) {
+  background: var(--sep-color-surface-sunken, #ebecf0);
+}
+
 .selectInput-input-dropdownIcon {
   width: 24px;
   height: 24px;

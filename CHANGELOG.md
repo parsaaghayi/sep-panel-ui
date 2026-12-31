@@ -9,6 +9,29 @@ fixes or internal refactors as patch releases.
 
 ## [Unreleased]
 
+## [0.32.0] - 2026-12-31
+
+### Added
+
+- `InlineMessage` with five message kinds, and `ProgressIndicator` with size,
+  spacing, appearance, and optional step controls.
+- `TimePicker` with localized 24-hour labels and `DatetimePicker` with separate
+  date and time values, built on `DatePicker2`.
+- Anchored onboarding `Spotlight` and `DropDownMenuItems` checkbox, radio, and
+  export patterns.
+- Table sorting, row selection, and date, status, and icon cells; expandable
+  Flag details; and a `change` appearance for SectionMessage.
+- Compact and subtle treatments for SelectInput and MultiSelect, global and
+  product Navigation, and an optionally collapsible PageTemplate sidebar.
+- RTL and LTR Storybook examples for the new patterns. These cover the audited
+  component gaps, not pixel-perfect parity with all Figma reference pages.
+
+### Fixed
+
+- `DatePicker2` now exposes its calendar's expanded state and supports keyboard
+  entry and focus return. Picker popups render inline by default; opt-in portals
+  support closing the popup with Escape before closing the parent Modal.
+
 ## [0.31.0] - 2026-12-30
 
 ### Added

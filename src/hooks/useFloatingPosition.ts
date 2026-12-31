@@ -22,6 +22,7 @@ export type UseFloatingPositionOptions = {
   placement?: FloatingPlacement;
   /** Gap between anchor and floating element, in pixels. */
   offset?: number;
+  matchAnchorWidth?: boolean;
   /** Minimum distance from the viewport edges, in pixels. */
   viewportPadding?: number;
   /** Called when the anchor leaves the visible area (caller should close). */
@@ -62,6 +63,7 @@ export function useFloatingPosition({
   floatingRef,
   placement = "bottom",
   offset = DEFAULT_OFFSET,
+  matchAnchorWidth = true,
   viewportPadding = DEFAULT_VIEWPORT_PADDING,
   onAnchorOutOfView,
 }: UseFloatingPositionOptions): FloatingPosition {
@@ -103,7 +105,7 @@ export function useFloatingPosition({
     outOfViewRef.current = false;
 
     const floating = floatingRef?.current;
-    const floatingWidth = rect.width;
+    const floatingWidth = matchAnchorWidth ? rect.width : floating?.offsetWidth || rect.width;
     const floatingHeight = floating?.offsetHeight || 0;
 
     const computed = window.getComputedStyle(anchor);
@@ -156,7 +158,7 @@ export function useFloatingPosition({
       position: "fixed",
       top,
       left,
-      width: floatingWidth || undefined,
+      width: matchAnchorWidth ? floatingWidth || undefined : undefined,
       maxHeight: Math.max(0, availableHeight),
       visibility: floating ? "visible" : prev.visibility,
       direction: direction as React.CSSProperties["direction"],
@@ -170,7 +172,7 @@ export function useFloatingPosition({
       color: computed.color,
       letterSpacing: computed.letterSpacing,
     }));
-  }, [anchorRef, floatingRef, placement, offset, viewportPadding]);
+  }, [anchorRef, floatingRef, placement, offset, viewportPadding, matchAnchorWidth]);
 
   useEffect(() => {
     if (!open) return;

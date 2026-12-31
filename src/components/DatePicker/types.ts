@@ -340,6 +340,7 @@ export interface PickerShellProps extends PickerInputProps {
   /** Internal: display-only formatting of manually typed text (e.g. inserting
    *  separators into compact digit entry). */
   formatManualText?: (text: string) => string;
+  popupId?: string;
 }
 
 export interface LocaleConfig {

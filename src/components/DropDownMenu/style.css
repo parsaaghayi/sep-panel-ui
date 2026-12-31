@@ -112,10 +112,46 @@
 .DropDownMenu-body.opened {
   opacity: 1;
 }
+.DropDownMenu-body[data-portal="true"] { inset: auto; transition: none; }
 .DropDownMenu-body.closed {
   opacity: 0;
   visibility: hidden;
 }
+.DropDownMenu-items {
+  display: flex;
+  flex-direction: column;
+  min-inline-size: 0;
+  border: 0;
+  margin: 0;
+  padding: 4px;
+}
+.DropDownMenu-itemsTitle {
+  color: var(--sep-color-text-secondary, #42526e);
+  font-size: 12px;
+  font-weight: 600;
+  padding: 4px 8px;
+}
+.DropDownMenu-item {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-block-size: 32px;
+  box-sizing: border-box;
+  padding: 4px 8px;
+  border: 0;
+  border-radius: 3px;
+  background: transparent;
+  color: var(--sep-color-text, #172b4d);
+  font: inherit;
+  text-align: start;
+  overflow-wrap: anywhere;
+  cursor: pointer;
+}
+.DropDownMenu-item input { margin: 0; accent-color: var(--sep-color-primary, #0052cc); }
+.DropDownMenu-item:not(:disabled, :has(:disabled)):hover { background: var(--sep-color-surface-sunken, #ebecf0); }
+.DropDownMenu-item:is(:disabled, :has(:disabled)) { opacity: 0.55; cursor: default; }
+.DropDownMenu-item:focus-visible, .DropDownMenu-item:has(:focus-visible) { outline: 2px solid var(--sep-focus-ring-color, var(--sep-color-primary-light, #4c9aff)); outline-offset: -2px; }
+.DropDownMenu-itemIcon { display: inline-flex; flex: none; }
 .DropDownMenu-status {
   display: flex;
   padding: 12px;

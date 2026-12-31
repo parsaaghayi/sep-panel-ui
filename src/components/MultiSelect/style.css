@@ -62,6 +62,18 @@
   box-shadow: 0 0 0 2px rgba(76, 154, 255, 0.2);
 }
 
+.multiSelect-container[data-spacing="compact"] .multiSelect-input {
+  min-height: 32px;
+  padding-block: 2px;
+}
+.multiSelect-container[data-appearance="subtle"]:not(.disabled) .multiSelect-input:not(:focus-within):not([aria-expanded="true"]):not([aria-invalid="true"]) {
+  border-color: transparent;
+  background: transparent;
+}
+.multiSelect-container[data-appearance="subtle"]:not(.disabled) .multiSelect-input:hover:not(:focus-within):not([aria-expanded="true"]):not([aria-invalid="true"]) {
+  background: var(--sep-color-surface-sunken, #ebecf0);
+}
+
 .multiSelect-input img {
   width: 24px;
   height: 24px;

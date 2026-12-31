@@ -35,6 +35,8 @@ type DropdownPositionType =
   | "top-end";
 
 export type MultiSelectPropsType = {
+  spacing?: "default" | "compact";
+  appearance?: "default" | "subtle";
   /** Label content; any ReactNode. */
   label?: React.ReactNode;
   /** Persistent description below the field (guidance styling, aria-describedby). */
@@ -79,6 +81,8 @@ const MultiSelect = React.forwardRef<HTMLDivElement, MultiSelectPropsType>(({
   hint,
   iconSrc,
   direction,
+  spacing,
+  appearance,
   valueDirection,
   placeholderDirection,
   placeHolder,
@@ -397,6 +401,8 @@ const MultiSelect = React.forwardRef<HTMLDivElement, MultiSelectPropsType>(({
         if (typeof ref === "function") ref(node);
         else if (ref) ref.current = node;
       }}
+      data-spacing={spacing}
+      data-appearance={appearance}
       className={`multiSelect-container ${disabled ? "disabled" : ""} ${
         className ? className : ""
       } ${

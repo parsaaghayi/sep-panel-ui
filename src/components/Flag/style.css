@@ -38,6 +38,7 @@
   display: inline-flex;
   align-items: center;
 }
+.flag-disclosureAction { margin-block-start: var(--sep-space-2, 8px); }
 .flag-close {
   display: inline-flex;
   align-items: center;

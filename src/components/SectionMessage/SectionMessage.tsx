@@ -4,8 +4,9 @@ import Info from "./../../images/info.svg";
 import Success from "./../../images/success.svg";
 import Error from "./../../images/error.svg";
 import Warning from "./../../images/warning.svg";
+import Change from "../../images/figma-icons/global/info.svg";
 
-export type SectionMessageKind = "info" | "success" | "warning" | "error";
+export type SectionMessageKind = "info" | "success" | "warning" | "error" | "change";
 
 export type SectionMessagePropsType = {
   kind?: SectionMessageKind;
@@ -21,6 +22,7 @@ const ICONS: Record<SectionMessageKind, string> = {
   success: Success,
   warning: Warning,
   error: Error,
+  change: Change,
 };
 
 /**

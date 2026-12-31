@@ -72,6 +72,8 @@ type DropdownPositionType =
   | "top-end";
 
 export type SelectInputPropsType = {
+  spacing?: "default" | "compact";
+  appearance?: "default" | "subtle";
   /** Label content; any ReactNode. */
   label?: React.ReactNode;
   /** Persistent description below the field (guidance styling, wired to aria-describedby). */
@@ -141,6 +143,8 @@ const SelectInput = React.forwardRef<HTMLDivElement, SelectInputPropsType>(({
   hint,
   iconSrc,
   direction,
+  spacing,
+  appearance,
   valueDirection,
   placeholderDirection,
   prefix,
@@ -227,6 +231,12 @@ const SelectInput = React.forwardRef<HTMLDivElement, SelectInputPropsType>(({
   const showEmpty = asyncState.status === "empty";
   const isSelectionBlocked = asyncState.isBlocked;
 
+  useEffect(() => {
+    if (portal && isOpen && searchable && hasOptions && floating.style.visibility === "visible") {
+      searchInputRef.current?.focus();
+    }
+  }, [portal, isOpen, searchable, hasOptions, floating.style.visibility]);
+
   const matchesSearch = (option: optionType) =>
     !searchable ||
     !searchQuery.trim() ||
@@ -276,6 +286,7 @@ const SelectInput = React.forwardRef<HTMLDivElement, SelectInputPropsType>(({
 
   function setSelectedOptionValue(option: optionType) {
     if (isSelectionBlocked || option.disabled) return;
+    if (searchInputRef.current === document.activeElement) inputRef.current?.focus();
     onChange(option);
     setIsOpen(false);
     setSelectedOption(option);
@@ -284,6 +295,7 @@ const SelectInput = React.forwardRef<HTMLDivElement, SelectInputPropsType>(({
 
   function setSelectedOptionValueToNull() {
     if (isSelectionBlocked) return;
+    if (searchInputRef.current === document.activeElement) inputRef.current?.focus();
     onChange(null);
     setIsOpen(false);
     setSelectedOption(null);
@@ -335,9 +347,9 @@ const SelectInput = React.forwardRef<HTMLDivElement, SelectInputPropsType>(({
         break;
 
       case "Escape":
-        event.preventDefault();
-        event.stopPropagation();
         if (isOpen) {
+          event.preventDefault();
+          event.stopPropagation();
           setIsOpen(false);
           setHighlightedIndex(-1);
           inputRef.current?.focus();
@@ -649,6 +661,7 @@ const SelectInput = React.forwardRef<HTMLDivElement, SelectInputPropsType>(({
         <div
           ref={menuRef}
           data-portal={portal || undefined}
+          data-sep-focus-anchor={portal ? triggerId : undefined}
           className={`selectInput-menu ${portal ? `selectInput-menu-portal ${effectivePosition}` : resolvedPosition}`}
           style={portal ? floating.style : undefined}
         >
@@ -668,7 +681,7 @@ const SelectInput = React.forwardRef<HTMLDivElement, SelectInputPropsType>(({
                 value={searchQuery}
                 onChange={handleSearchChange}
                 onKeyDown={handleSearchKeyDown}
-                autoFocus
+                autoFocus={!portal}
                 dir={resolvedPlaceholderDirection ?? resolvedValueDirection}
                 style={
                   resolvedPlaceholderDirection
@@ -742,6 +755,8 @@ const SelectInput = React.forwardRef<HTMLDivElement, SelectInputPropsType>(({
         if (typeof ref === "function") ref(node);
         else if (ref) ref.current = node;
       }}
+      data-spacing={spacing}
+      data-appearance={appearance}
       className={`selectInput-container ${disabled ? "disabled" : ""} ${
         className ? className : ""
       } ${

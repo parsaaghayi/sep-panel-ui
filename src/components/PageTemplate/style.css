@@ -19,6 +19,32 @@
 .pageTemplate-scrollable .pageTemplate-body {
   overflow-y: auto;
 }
+.pageTemplate-global { flex: 0 0 auto; }
+.pageTemplate-layout { display: flex; flex: 1 1 auto; min-block-size: 0; }
+.pageTemplate-content { display: flex; flex: 1 1 0; flex-direction: column; min-inline-size: 0; }
+.pageTemplate-sidebar {
+  display: flex;
+  flex: 0 1 224px;
+  flex-direction: column;
+  max-inline-size: 50%;
+  min-inline-size: 0;
+  border-inline-end: 1px solid var(--sep-color-border, #dfe1e6);
+  background: var(--sep-color-surface, #fff);
+}
+.pageTemplate-sidebar[data-collapsed="true"] { flex-basis: auto; }
+.pageTemplate-scrollable .pageTemplate-product { overflow: auto; }
+.pageTemplate-sidebarToggle {
+  margin: var(--sep-space-2, 8px);
+  padding: 6px 10px;
+  border: 0;
+  border-radius: var(--sep-radius-sm, 3px);
+  background: var(--sep-color-surface-raised, #f4f5f7);
+  color: var(--sep-color-text, #172b4d);
+  font: inherit;
+  overflow-wrap: anywhere;
+  cursor: pointer;
+}
+.pageTemplate-sidebarToggle:focus-visible { outline: 2px solid var(--sep-focus-ring-color, var(--sep-color-primary-light, #4c9aff)); }
 .pageTemplate-footer {
   flex: 0 0 auto;
   display: flex;

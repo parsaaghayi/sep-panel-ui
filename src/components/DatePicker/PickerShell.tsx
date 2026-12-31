@@ -68,6 +68,7 @@ const PickerShell: React.FC<PickerShellProps> = ({
   dropdownPosition,
   portal = false,
   labels,
+  popupId,
   children,
 }) => {
   const resolvedLabels = resolveDatePickerLabels(locale, labels);
@@ -133,20 +134,33 @@ const PickerShell: React.FC<PickerShellProps> = ({
     };
 
     const handleKeyDown = (event: KeyboardEvent) => {
-      if (event.key === "Escape") {
+      if (event.key === "Escape" && !event.defaultPrevented) {
+        if (popupId && event.target instanceof Node &&
+          !containerRef.current?.contains(event.target) &&
+          !calendarWrapRef.current?.contains(event.target) && event.target !== document) return;
         event.preventDefault();
         event.stopPropagation();
         onOpenChange(false);
+        if (popupId && document.getElementById(popupId)?.contains(document.activeElement)) {
+          inputRef.current?.focus();
+        }
       }
     };
 
     document.addEventListener("mousedown", handleClickOutside);
-    document.addEventListener("keydown", handleKeyDown);
+    document.addEventListener("keydown", handleKeyDown, Boolean(popupId));
     return () => {
       document.removeEventListener("mousedown", handleClickOutside);
-      document.removeEventListener("keydown", handleKeyDown);
+      document.removeEventListener("keydown", handleKeyDown, Boolean(popupId));
     };
-  }, [open, onOpenChange]);
+  }, [open, onOpenChange, popupId]);
+
+  const focusPopup = useRef(false);
+  useEffect(() => {
+    if (!popupId || !open || !focusPopup.current || (portal && floating.style.visibility !== "visible")) return;
+    focusPopup.current = false;
+    document.getElementById(popupId)?.querySelector<HTMLButtonElement>("button:not(:disabled)")?.focus();
+  }, [open, popupId, portal, floating.style.visibility]);
 
   const {
     valueDirection: resolvedValueDirection,
@@ -327,7 +341,10 @@ const PickerShell: React.FC<PickerShellProps> = ({
           aria-invalid={hasError || undefined}
           aria-errormessage={hasError ? errorId : undefined}
           aria-busy={loading || undefined}
-          role={role}
+          aria-haspopup={popupId ? "dialog" : undefined}
+          aria-expanded={popupId ? open && !loading : undefined}
+          aria-controls={popupId && open && !loading ? popupId : undefined}
+          role={role ?? (popupId ? "combobox" : undefined)}
           onFocus={() => setIsFocused(true)}
           onBlur={() => {
             setIsFocused(false);
@@ -362,6 +379,15 @@ const PickerShell: React.FC<PickerShellProps> = ({
             if (manualEnabled) commitManualText(text, "change");
           }}
           onKeyDown={(event) => {
+            if (popupId && canToggle && (event.key === "ArrowDown" || (event.key === "Enter" && !manualEnabled))) {
+              event.preventDefault();
+              if (open) document.getElementById(popupId)?.querySelector<HTMLButtonElement>("button:not(:disabled)")?.focus();
+              else {
+                focusPopup.current = true;
+                onOpenChange(true);
+              }
+              return;
+            }
             if (event.key === "Enter" && manualEnabled) {
               event.preventDefault();
               commitManualText(localTextRef.current, "commit");
@@ -466,6 +492,7 @@ const PickerShell: React.FC<PickerShellProps> = ({
           <div
             ref={calendarWrapRef}
             data-portal="true"
+            data-sep-focus-anchor={popupId ? baseId : undefined}
             className={`datePicker-portalWrap datePicker-dropdown-${effectivePosition}`}
             style={floating.style}
           >

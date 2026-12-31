@@ -1,0 +1,76 @@
+.progressIndicator {
+  --progressIndicator-dot-size: 8px;
+  --progressIndicator-dot-gap: 8px;
+  --progressIndicator-active: var(--sep-color-primary, #0052cc);
+  --progressIndicator-idle: var(--sep-color-neutral-400, #7a869a);
+  --progressIndicator-button: var(--sep-color-text, #172b4d);
+  display: inline-flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--progressIndicator-dot-gap);
+  max-inline-size: 100%;
+}
+
+.progressIndicator[data-size="large"] {
+  --progressIndicator-dot-size: 12px;
+}
+.progressIndicator[data-spacing="compact"] {
+  --progressIndicator-dot-gap: 4px;
+}
+.progressIndicator[data-spacing="cozy"] {
+  --progressIndicator-dot-gap: 12px;
+}
+.progressIndicator[data-appearance="primary"] {
+  --progressIndicator-button: var(--sep-color-primary, #0052cc);
+}
+.progressIndicator[data-appearance="help"] {
+  --progressIndicator-active: var(--sep-color-progress-help, #6554c0);
+  --progressIndicator-button: var(--sep-color-progress-help, #6554c0);
+}
+.progressIndicator[data-appearance="inverted"] {
+  --progressIndicator-active: var(--sep-color-progress-inverted, #fff);
+  --progressIndicator-idle: var(--sep-color-progress-inverted-muted, #b7c6de);
+  --progressIndicator-button: var(--sep-color-progress-inverted, #fff);
+}
+
+.progressIndicator-dots {
+  display: flex;
+  align-items: center;
+  gap: var(--progressIndicator-dot-gap);
+  flex-wrap: wrap;
+}
+
+.progressIndicator-dot {
+  box-sizing: border-box;
+  inline-size: var(--progressIndicator-dot-size);
+  block-size: var(--progressIndicator-dot-size);
+  border: 1px solid var(--progressIndicator-idle);
+  border-radius: 50%;
+}
+
+.progressIndicator-dot[data-current="true"] {
+  background: var(--progressIndicator-active);
+  border-color: var(--progressIndicator-active);
+}
+
+.progressIndicator-button {
+  border: 0;
+  border-radius: var(--sep-radius-sm, 3px);
+  padding-inline: var(--sep-space-2, 8px);
+  min-block-size: 32px;
+  background: transparent;
+  font: inherit;
+  color: var(--progressIndicator-button);
+  cursor: pointer;
+}
+
+.progressIndicator-button:hover:not(:disabled) {
+  text-decoration: underline;
+}
+.progressIndicator-button:disabled {
+  opacity: 0.55;
+  cursor: default;
+}
+.progressIndicator-button:focus-visible {
+  outline: 2px solid var(--sep-focus-ring-color, var(--sep-color-primary-light, #4c9aff));
+}
